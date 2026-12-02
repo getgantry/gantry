@@ -13,10 +13,13 @@ public struct ContainerCounters: Sendable, Hashable {
     public var networkTx: Int64
     public var blockRead: Int64
     public var blockWrite: Int64
+    /// Nil fields when the host does not report packets or drops.
+    public var networkPackets: NetworkPacketCounters
 
     public init(
         date: Date, cpuTotal: Int64, systemCPU: Int64, onlineCPUs: Int, memoryBytes: Int64,
-        networkRx: Int64 = 0, networkTx: Int64 = 0, blockRead: Int64 = 0, blockWrite: Int64 = 0
+        networkRx: Int64 = 0, networkTx: Int64 = 0, blockRead: Int64 = 0, blockWrite: Int64 = 0,
+        networkPackets: NetworkPacketCounters = NetworkPacketCounters()
     ) {
         self.date = date
         self.cpuTotal = cpuTotal
@@ -27,6 +30,7 @@ public struct ContainerCounters: Sendable, Hashable {
         self.networkTx = networkTx
         self.blockRead = blockRead
         self.blockWrite = blockWrite
+        self.networkPackets = networkPackets
     }
 
     public init(_ sample: ContainerStatsSample, date: Date = .now) {
@@ -39,7 +43,8 @@ public struct ContainerCounters: Sendable, Hashable {
             networkRx: sample.networkRxBytes,
             networkTx: sample.networkTxBytes,
             blockRead: sample.blockReadBytes,
-            blockWrite: sample.blockWriteBytes
+            blockWrite: sample.blockWriteBytes,
+            networkPackets: sample.networkPackets
         )
     }
 }
@@ -54,11 +59,17 @@ public struct ContainerLoadPoint: Sendable, Hashable {
     public var networkOutRate: Double
     public var diskReadRate: Double
     public var diskWriteRate: Double
+    /// Packets per second; nil when the host does not report packets.
+    public var packetInRate: Double?
+    public var packetOutRate: Double?
+    /// Received plus sent drops per second; nil when the host does not report drops.
+    public var dropRate: Double?
 
     public init(
         date: Date, cpuPercent: Double, memoryBytes: Int64,
         networkInRate: Double = 0, networkOutRate: Double = 0,
-        diskReadRate: Double = 0, diskWriteRate: Double = 0
+        diskReadRate: Double = 0, diskWriteRate: Double = 0,
+        packetInRate: Double? = nil, packetOutRate: Double? = nil, dropRate: Double? = nil
     ) {
         self.date = date
         self.cpuPercent = cpuPercent
@@ -67,9 +78,16 @@ public struct ContainerLoadPoint: Sendable, Hashable {
         self.networkOutRate = networkOutRate
         self.diskReadRate = diskReadRate
         self.diskWriteRate = diskWriteRate
+        self.packetInRate = packetInRate
+        self.packetOutRate = packetOutRate
+        self.dropRate = dropRate
     }
 
     public var networkRate: Double { networkInRate + networkOutRate }
+    public var packetRate: Double? {
+        guard packetInRate != nil || packetOutRate != nil else { return nil }
+        return (packetInRate ?? 0) + (packetOutRate ?? 0)
+    }
     public var diskRate: Double { diskReadRate + diskWriteRate }
 }
 
@@ -90,11 +108,21 @@ public enum LoadMath {
         point.networkOutRate = rate(previous.networkTx, current.networkTx, seconds)
         point.diskReadRate = rate(previous.blockRead, current.blockRead, seconds)
         point.diskWriteRate = rate(previous.blockWrite, current.blockWrite, seconds)
+        let old = previous.networkPackets, new = current.networkPackets
+        point.packetInRate = rate(old.rxPackets, new.rxPackets, seconds)
+        point.packetOutRate = rate(old.txPackets, new.txPackets, seconds)
+        point.dropRate = rate(old.totalDropped, new.totalDropped, seconds)
         return point
     }
 
     static func rate(_ old: Int64, _ new: Int64, _ seconds: TimeInterval) -> Double {
         new > old ? Double(new - old) / seconds : 0
+    }
+
+    /// Nil when either reading lacks the counter.
+    static func rate(_ old: Int64?, _ new: Int64?, _ seconds: TimeInterval) -> Double? {
+        guard let old, let new else { return nil }
+        return rate(old, new, seconds)
     }
 
     /// The sum of several container points, dated `date`.

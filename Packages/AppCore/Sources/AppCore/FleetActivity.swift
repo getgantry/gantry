@@ -89,6 +89,8 @@ public enum FleetActivity {
         public var memoryBytes: Int64? { load?.memoryBytes }
         public var networkRate: Double? { load?.networkRate }
         public var diskRate: Double? { load?.diskRate }
+        public var packetRate: Double? { load?.packetRate }
+        public var dropRate: Double? { load?.dropRate }
     }
 
     public struct UnavailableHost: Identifiable, Sendable, Hashable {
@@ -102,6 +104,11 @@ public enum FleetActivity {
         /// Hosts that are not connected, in host list order.
         public var unavailableHosts: [UnavailableHost]
         public var connectedHostCount: Int
+
+        /// The packet and drop columns show only when a row has the value:
+        /// Docker hosts report them, apple/container 1.7.1 does not.
+        public var showsPackets: Bool { rows.contains { $0.packetRate != nil } }
+        public var showsDrops: Bool { rows.contains { $0.dropRate != nil } }
 
         public init(rows: [Row] = [], unavailableHosts: [UnavailableHost] = [], connectedHostCount: Int = 0) {
             self.rows = rows
@@ -140,12 +147,12 @@ public enum FleetActivity {
 
     /// The raw value is the MCP `sort` argument.
     public enum Column: String, Sendable, Hashable, CaseIterable {
-        case host, name, image, cpu, memory, network, disk, uptime
+        case host, name, image, cpu, memory, network, packets, drops, disk, uptime
 
         public var defaultOrder: SortOrder {
             switch self {
             case .host, .name, .image: .forward
-            case .cpu, .memory, .network, .disk, .uptime: .reverse
+            case .cpu, .memory, .network, .packets, .drops, .disk, .uptime: .reverse
             }
         }
     }
@@ -175,6 +182,8 @@ public enum FleetActivity {
             case .cpu: metric(lhs.cpuPercent, rhs.cpuPercent)
             case .memory: metric(lhs.memoryBytes.map(Double.init), rhs.memoryBytes.map(Double.init))
             case .network: metric(lhs.networkRate, rhs.networkRate)
+            case .packets: metric(lhs.packetRate, rhs.packetRate)
+            case .drops: metric(lhs.dropRate, rhs.dropRate)
             case .disk: metric(lhs.diskRate, rhs.diskRate)
             case .uptime: metric(lhs.uptime, rhs.uptime)
             }

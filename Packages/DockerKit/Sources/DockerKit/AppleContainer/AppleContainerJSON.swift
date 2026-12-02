@@ -649,12 +649,7 @@ enum AppleContainerJSON {
                 "usage": int64(element["memoryUsageBytes"]),
                 "limit": int64(element["memoryLimitBytes"])
             ],
-            "networks": [
-                "eth0": [
-                    "rx_bytes": int64(element["networkRxBytes"]),
-                    "tx_bytes": int64(element["networkTxBytes"])
-                ]
-            ],
+            "networks": ["eth0": networkInterfaceBody(element)],
             "blkio_stats": [
                 "io_service_bytes_recursive": [
                     ["op": "read", "value": int64(element["blockReadBytes"])],
@@ -677,11 +672,23 @@ enum AppleContainerJSON {
                 system: system - window * Int64(cpus)
             )
         }
+        if let protocols = appleProtocolStats(element) {
+            body["network_protocols"] = protocols
+        }
         body["precpu_stats"] = [
             "cpu_usage": ["total_usage": baseline.cpuTotal],
             "system_cpu_usage": baseline.system
         ]
         return try encode(body)
+    }
+
+    /// The single synthesized interface: byte totals plus the packet, drop
+    /// and error counters the CLI reports (none on 1.7.1).
+    static func networkInterfaceBody(_ element: [String: Any]) -> [String: Int64] {
+        var interface = appleInterfaceCounters(element)
+        interface["rx_bytes"] = int64(element["networkRxBytes"])
+        interface["tx_bytes"] = int64(element["networkTxBytes"])
+        return interface
     }
 
     /// `cpuUtilization` of a stats entry (apple/container 1.7.1+): a fraction

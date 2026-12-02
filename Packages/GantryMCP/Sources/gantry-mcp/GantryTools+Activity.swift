@@ -14,8 +14,9 @@ extension GantryTools {
                 name: "fleet_activity",
                 description: """
                     Running containers of all hosts (or one host) with CPU (100 = one core), memory, \
-                    network and disk rates in bytes per second, and uptime, sorted. Takes about one \
-                    second: it samples each container twice. Hosts that fail are listed in `errors`.
+                    network and disk rates in bytes per second, packet and drop rates per second where \
+                    the host reports them (Docker hosts), and uptime, sorted. Takes about one second: \
+                    it samples each container twice. Hosts that fail are listed in `errors`.
                     """,
                 inputSchema: Schema.object(properties: [
                     "host_id": Schema.string("Gantry host id (UUID, from list_hosts). Omit to target all hosts."),
@@ -133,6 +134,9 @@ struct FleetActivityReport: Encodable {
         var networkOutBytesPerSecond: Double?
         var diskReadBytesPerSecond: Double?
         var diskWriteBytesPerSecond: Double?
+        var packetsInPerSecond: Double?
+        var packetsOutPerSecond: Double?
+        var droppedPacketsPerSecond: Double?
         var uptimeSeconds: Int?
 
         init(_ row: FleetActivity.Row) {
@@ -148,6 +152,9 @@ struct FleetActivityReport: Encodable {
                 networkOutBytesPerSecond = load.networkOutRate.rounded()
                 diskReadBytesPerSecond = load.diskReadRate.rounded()
                 diskWriteBytesPerSecond = load.diskWriteRate.rounded()
+                packetsInPerSecond = load.packetInRate.map { $0.rounded() }
+                packetsOutPerSecond = load.packetOutRate.map { $0.rounded() }
+                droppedPacketsPerSecond = load.dropRate.map { ($0 * 100).rounded() / 100 }
             }
             uptimeSeconds = row.uptime.map { Int($0) }
         }
