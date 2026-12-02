@@ -32,7 +32,8 @@
 - [x] T013 Add all new strings with 28 languages and run `python3 scripts/check-localization.py` (0 problems)
 - [x] T014 Run the DockerKit, AppCore and GantryMCP tests and build the app with `xcodebuild -jobs 3`
 - [x] T015 Live check on Apple `container` 1.7.1 with `LiveImageUpdateTests` (`GANTRY_UPD_LIVE_APPLE=1`): mark, pull, recreate, mark gone; `upd-web` and `alpine:3.21` removed
-- [ ] T015b Live check on Docker (`nettop.local`, `GANTRY_UPD_LIVE_DOCKER_SOCKET`). Open: the host had no default route and no DNS during the work. Only the `/distribution` answer shape was checked live, before the outage
+- [x] T015b Live check on Docker (`nettop.local`, Engine 29.6.2, `GANTRY_UPD_LIVE_DOCKER_SOCKET` over `ssh -L`). Done 2026-12-02: `dockerHostMarksAndUpdates` passed (mark, pull, recreate, mark gone); `upd-web` and `alpine:3.21` removed
 - [x] T016 Live check of the GUI with `scripts/gantry-ctl` snapshots in light and dark: icon in the list row, badge in the detail (Debug build with `GANTRY_HOSTS_PATH` and `GANTRY_IMAGE_UPDATES_PATH` in the build folder)
 - [ ] T016b The filter "Update Available", the confirmation and the Compose alert in the GUI. Open: no link reaches them, and clicks were not permitted
+  - 2026-12-02: still open; the screen of the Mac was locked on 2026-12-02, so `orca computer` could not click. The list icon and the "Update Available" badge of the detail showed again for a container from a retagged old `alpine:3.21`.
 - [x] T017 Open the pull request "feat: show when a newer image is available" (#84)
