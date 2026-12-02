@@ -17,7 +17,7 @@ struct LocalDomainsSettingsView: View {
             } header: {
                 Text("Local Domains")
             } footer: {
-                FooterText("Each running container with a web port gets the name container.gantry.localhost. A Compose service also gets service.project.gantry.localhost. To select the port, set the label gantry.http-port on the container.")
+                FooterText("Each running container with a web port gets the name container.gantry.localhost. A Compose service also gets service-project.gantry.localhost. To select the port, set the label gantry.http-port on the container.")
             }
             Section {
                 Toggle("Use HTTPS", isOn: $domains.isHTTPSEnabled)
@@ -31,7 +31,7 @@ struct LocalDomainsSettingsView: View {
             } header: {
                 Text("HTTPS")
             } footer: {
-                FooterText("Gantry makes a certificate authority that can sign only names under gantry.localhost. Its key stays in your Keychain. macOS asks you to approve the trust.")
+                FooterText("Gantry makes a certificate authority that can sign only names under gantry.localhost. After it signs one certificate for all these names, Gantry deletes its key. macOS asks you to approve the trust.")
             }
         }
         .formStyle(.grouped)

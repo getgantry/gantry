@@ -44,13 +44,13 @@ The user turns on "Local domains" in Settings. A running container `web` publish
 
 ### User Story 2 - Compose services get a project name (Priority: P1)
 
-A Compose project `shop` has the services `web` and `api`. The user opens `http://web.shop.gantry.localhost` and `http://api.shop.gantry.localhost`.
+A Compose project `shop` has the services `web` and `api`. The user opens `http://web-shop.gantry.localhost` and `http://api-shop.gantry.localhost`. Each name has one label below `gantry.localhost`, so one wildcard certificate covers all names (decision of 2026-12-02, which replaced `<service>.<project>`).
 
-**Independent Test**: Start a container with the labels `com.docker.compose.project=shop` and `com.docker.compose.service=web` and a published port. `curl http://web.shop.gantry.localhost/` reaches it.
+**Independent Test**: Start a container with the labels `com.docker.compose.project=shop` and `com.docker.compose.service=web` and a published port. `curl http://web-shop.gantry.localhost/` reaches it.
 
 **Acceptance Scenarios**:
 
-1. **Given** a running container with the Compose labels project `shop` and service `web`, **When** Gantry makes the names, **Then** the container gets `web.shop.gantry.localhost` and also `<container name>.gantry.localhost`. The list and the detail show the service name.
+1. **Given** a running container with the Compose labels project `shop` and service `web`, **When** Gantry makes the names, **Then** the container gets `web-shop.gantry.localhost` and also `<container name>.gantry.localhost`. The list and the detail show the service name.
 2. **Given** the service has two replicas, **When** Gantry makes the names, **Then** the service name goes to the replica with the first name in sort order.
 
 ---
@@ -68,7 +68,7 @@ A development server in a container uses a WebSocket for live reload. The connec
 
 ### User Story 4 - HTTPS with a local certificate authority (Priority: P2)
 
-The user turns on HTTPS in Settings. Gantry makes a local certificate authority (CA) "Gantry Local Domains CA" and keeps its private key in the Keychain. Gantry asks macOS to trust the CA certificate. macOS shows its own dialog, and the user approves it with a password or Touch ID. Then `https://web.gantry.localhost` opens with a valid certificate.
+The user turns on HTTPS in Settings. Gantry makes a local certificate authority (CA) "Gantry Local Domains CA". The CA signs one server certificate for `*.gantry.localhost` and `gantry.localhost`. Then Gantry discards the CA private key. The Keychain keeps only the CA certificate, the server certificate and the server key. Thus nobody can sign more certificates with the trusted CA. Gantry asks macOS to trust the CA certificate. macOS shows its own dialog, and the user approves it with a password or Touch ID. Then `https://web.gantry.localhost` opens with a valid certificate.
 
 **Why this priority**: many web features (secure cookies, service workers on other names, OAuth redirects) need HTTPS. HTTP alone is useful first.
 
@@ -77,10 +77,11 @@ The user turns on HTTPS in Settings. Gantry makes a local certificate authority 
 **Acceptance Scenarios**:
 
 1. **Given** HTTPS is off, **When** the user looks at the Keychain, **Then** Gantry has made no key and no certificate.
+6. **Given** the server certificate has expired, **When** the user clicks "Trust Certificate…", **Then** Gantry removes the old CA, makes a new CA and a new server certificate, and macOS shows the trust dialog again. Renewal and reset always need a new trust approval.
 2. **Given** the user clicks "Trust Certificate…", **When** macOS shows its trust dialog and the user cancels, **Then** Gantry does not trust the certificate in another way. HTTPS stays off and Settings says that the certificate is not trusted.
-3. **Given** the CA is trusted, **When** a browser asks for `https://api.shop.gantry.localhost`, **Then** Gantry gives a leaf certificate for exactly this name, signed by the CA.
+3. **Given** the CA is trusted, **When** a browser asks for `https://api-shop.gantry.localhost`, **Then** Gantry gives the wildcard server certificate, signed by the CA, and the browser accepts it for this name.
 4. **Given** HTTPS is on and trusted, **When** the list and the detail show the link, **Then** the link starts with `https://`.
-5. **Given** the user clicks "Remove Certificate…", **When** the user confirms, **Then** Gantry removes the trust setting, the CA certificate and the CA key from the Keychain and stops HTTPS.
+5. **Given** the user clicks "Remove Certificate…", **When** the user confirms, **Then** Gantry removes the trust setting, the CA certificate, the server certificate and the server key from the Keychain and stops HTTPS.
 
 ---
 
@@ -98,6 +99,7 @@ The user turns on HTTPS in Settings. Gantry makes a local certificate authority 
 - The `Host` header has a port (`web.gantry.localhost:8080`), upper case letters or a final dot: Gantry ignores the port, the case and the final dot.
 - A request without a `Host` header, or with a header larger than 64 KiB: status 400 or 431.
 - A connection from another computer reaches the wildcard listener: Gantry closes it before it reads data.
+- A plain container has the same name as a Compose service name (for example `api-shop`): the first claim keeps the name, and the detail of the other container says that the name is in use.
 - The setting changes from on to off: Gantry closes the listener and the open connections.
 
 ## Requirements
@@ -106,7 +108,7 @@ The user turns on HTTPS in Settings. Gantry makes a local certificate authority 
 
 - **FR-001**: Settings MUST have a "Local domains" switch. It is off by default. When it is off, Gantry MUST NOT listen on a port for this feature.
 - **FR-002**: The HTTP port MUST be configurable. The default is 80 (the research shows that a bind without root works on the wildcard address).
-- **FR-003**: Gantry MUST give each running container with a usable HTTP port the name `<container>.gantry.localhost`, and a Compose container also `<service>.<project>.gantry.localhost`. Each label of a name MUST be a valid DNS label: lower case `a-z`, `0-9` and `-`, 1 to 63 characters, no `-` at the start or end.
+- **FR-003**: Gantry MUST give each running container with a usable HTTP port the name `<container>.gantry.localhost`, and a Compose container also `<service>-<project>.gantry.localhost`. Each name MUST have exactly one label below `gantry.localhost`. Each label of a name MUST be a valid DNS label: lower case `a-z`, `0-9` and `-`, 1 to 63 characters, no `-` at the start or end.
 - **FR-004**: Gantry MUST select the upstream port as the Edge Cases say, with the label `gantry.http-port` first.
 - **FR-005**: Gantry MUST route by the `Host` header. The match ignores case, the port and a final dot.
 - **FR-006**: Gantry MUST send the request bytes to the container unchanged, and relay the bytes in both directions, so that keep-alive and protocol upgrades (WebSocket) work.
@@ -115,9 +117,9 @@ The user turns on HTTPS in Settings. Gantry makes a local certificate authority 
 - **FR-009**: Routes MUST follow the container list: a new running container gets a route, and a stopped or removed container loses it, within the refresh interval of the host.
 - **FR-010**: Gantry MUST accept connections only from the Mac itself (`127.0.0.0/8` and `::1`). On a port below 1024 Gantry binds the wildcard address and closes other connections at once. On other ports Gantry binds only the loopback addresses.
 - **FR-011**: When the listener cannot start (port in use, no permission), Settings MUST show the reason and the list MUST show no links.
-- **FR-012**: HTTPS MUST be a separate switch, off by default. Gantry MUST make the CA only when the user turns HTTPS on. The CA private key MUST stay in the Keychain.
+- **FR-012**: HTTPS MUST be a separate switch, off by default. Gantry MUST make the CA only when the user turns HTTPS on. Gantry MUST NOT keep the CA private key: it signs the server certificate once and is then discarded.
 - **FR-013**: Gantry MUST ask macOS to trust the CA through the system trust dialog, and MUST NOT change trust settings in another way. HTTPS MUST start only when the CA is trusted.
-- **FR-014**: Gantry MUST give one leaf certificate per requested name (from the TLS server name), signed by the CA, with only this name in the subject alternative names.
+- **FR-014**: Gantry MUST use one server certificate with the subject alternative names `*.gantry.localhost` and `gantry.localhost`, signed by the CA, valid for at most 825 days. The server key MUST stay in the Keychain. Renewal or reset MUST make a new CA and MUST ask for trust again.
 - **FR-015**: The HTTPS port MUST be configurable. The default is 443.
 - **FR-016**: "Remove Certificate…" MUST use the shared destructive confirmation, and MUST remove the trust setting, the certificate and the key.
 - **FR-017**: All new user-facing strings MUST be in the String Catalogs in 28 languages.
@@ -126,7 +128,7 @@ The user turns on HTTPS in Settings. Gantry makes a local certificate authority 
 
 - **Local domain route**: a host name, the container (host session and container ID), the upstream address and port, and the kind (container name or Compose service).
 - **Routing table**: all routes, with the names that are in conflict.
-- **Local CA**: a certificate and a private key in the Keychain, and its trust state.
+- **Local CA**: a CA certificate (its private key is discarded after one signature), one wildcard server certificate and its key in the Keychain, and the trust state.
 
 ## Success Criteria
 

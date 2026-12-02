@@ -18,7 +18,10 @@ struct LocalDomainNameTests {
 
     @Test func hostNames() {
         #expect(LocalDomainName.containerHost("Web_1") == "web-1.gantry.localhost")
-        #expect(LocalDomainName.serviceHost(service: "api", project: "Shop") == "api.shop.gantry.localhost")
+        #expect(LocalDomainName.serviceHost(service: "api", project: "Shop") == "api-shop.gantry.localhost")
+        #expect(LocalDomainName.serviceHost(service: "api_", project: "_shop") == "api-shop.gantry.localhost")
+        let long = LocalDomainName.serviceHost(service: String(repeating: "s", count: 40), project: String(repeating: "p", count: 40))
+        #expect(long == String(repeating: "s", count: 40) + "-" + String(repeating: "p", count: 22) + ".gantry.localhost")
         #expect(LocalDomainName.serviceHost(service: "api", project: "__") == nil)
     }
 
@@ -130,9 +133,9 @@ struct LocalDomainRoutingTests {
         let labels = ["com.docker.compose.project": "shop", "com.docker.compose.service": "web"]
         let c = candidate(docker, .localDocker, "shop-web-1", ports: [PortBinding(privatePort: 80, publicPort: 8080)], labels: labels)
         let table = LocalDomainRouting.table([c])
-        #expect(Set(table.routes.keys) == ["web.shop.gantry.localhost", "shop-web-1.gantry.localhost"])
-        #expect(table.primaryHost(for: c.key) == "web.shop.gantry.localhost")
-        #expect(table.route(forHostHeader: "WEB.shop.gantry.localhost:80")?.key == c.key)
+        #expect(Set(table.routes.keys) == ["web-shop.gantry.localhost", "shop-web-1.gantry.localhost"])
+        #expect(table.primaryHost(for: c.key) == "web-shop.gantry.localhost")
+        #expect(table.route(forHostHeader: "WEB-shop.gantry.localhost:80")?.key == c.key)
     }
 
     @Test func firstReplicaGetsTheServiceName() {
@@ -140,7 +143,7 @@ struct LocalDomainRoutingTests {
         let r2 = candidate(docker, .localDocker, "shop-web-2", ports: [PortBinding(privatePort: 80, publicPort: 8082)], labels: labels)
         let r1 = candidate(docker, .localDocker, "shop-web-1", ports: [PortBinding(privatePort: 80, publicPort: 8081)], labels: labels)
         let table = LocalDomainRouting.table([r2, r1])
-        #expect(table.routes["web.shop.gantry.localhost"]?.key == r1.key)
+        #expect(table.routes["web-shop.gantry.localhost"]?.key == r1.key)
         #expect(table.primaryHost(for: r2.key) == "shop-web-2.gantry.localhost")
         #expect(table.conflicts.isEmpty)
     }

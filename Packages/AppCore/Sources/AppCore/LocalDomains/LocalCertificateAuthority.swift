@@ -5,29 +5,34 @@ import os
 import NIOSSL
 import X509
 
-/// The CA of the local domains feature: its key and its certificate.
-public struct LocalCA: Sendable {
-    public var privateKey: Certificate.PrivateKey
-    public var certificate: Certificate
+/// The certificate of the local domains feature: the CA certificate, and one
+/// server certificate for `*.gantry.localhost` and `gantry.localhost` with its
+/// key. The private key of the CA is not kept: it signs the server certificate
+/// once and is then discarded.
+public struct LocalCertificate: Sendable {
+    public var authority: Certificate
+    public var leaf: Certificate
+    public var leafKey: P256.Signing.PrivateKey
 
-    public init(privateKey: Certificate.PrivateKey, certificate: Certificate) {
-        self.privateKey = privateKey
-        self.certificate = certificate
+    public init(authority: Certificate, leaf: Certificate, leafKey: P256.Signing.PrivateKey) {
+        self.authority = authority
+        self.leaf = leaf
+        self.leafKey = leafKey
     }
 }
 
-/// Where the CA lives, and the trust calls. The app uses
+/// Where the certificate lives, and the trust calls. The app uses
 /// ``KeychainLocalCertificateStore``; tests use an in-memory store.
 public protocol LocalCertificateStore: Sendable {
-    /// The stored CA, or nil when there is none (or only half of one).
-    func load() throws -> LocalCA?
-    /// Makes a new key, gives it to `issue` for the certificate, stores both.
-    func create(issue: (Certificate.PrivateKey) throws -> Certificate) throws -> LocalCA
-    /// Asks macOS to trust the certificate. This shows the system dialog.
-    func trust(_ certificate: Certificate) throws
-    /// True when the certificate has trust settings of this user.
-    func hasTrustSettings(_ certificate: Certificate) -> Bool
-    /// Removes the trust settings, the certificate and the key.
+    /// The stored certificate, or nil when there is none (or only part of one).
+    func load() throws -> LocalCertificate?
+    /// Stores the certificate and replaces an earlier one.
+    func save(_ certificate: LocalCertificate) throws
+    /// Asks macOS to trust the CA certificate. This shows the system dialog.
+    func trust(_ authority: Certificate) throws
+    /// True when the CA certificate has trust settings of this user.
+    func hasTrustSettings(_ authority: Certificate) -> Bool
+    /// Removes the trust settings, the certificates and the key.
     func remove() throws
     /// Anchors for the trust check: nil means the trust store of macOS.
     func evaluationAnchors() -> [Certificate]?
@@ -55,105 +60,85 @@ public enum LocalCertificateError: Error, LocalizedError, Equatable {
     }
 }
 
-/// Makes the CA on demand and the leaf certificates for each name. The CA
-/// has a critical name constraint: it can sign only names under
-/// `gantry.localhost`, so a trusted CA cannot sign other sites.
+/// The CA key exists only while it signs the one wildcard certificate, so
+/// nobody can sign more certificates with the trusted CA. The name
+/// constraint limits it to `gantry.localhost`. Renewal needs a new CA and a
+/// new trust approval.
 public final class LocalCertificateAuthority: Sendable {
     public static let commonName = "Gantry Local Domains CA"
-
-    struct Leaf {
-        var certificate: Certificate
-        var key: P256.Signing.PrivateKey
-    }
+    /// Apple accepts at most 825 days for a TLS server certificate.
+    static let leafLifetime: TimeInterval = 824 * 86_400
 
     private let store: any LocalCertificateStore
-    private let state = OSAllocatedUnfairLock<(ca: LocalCA?, leaves: [String: Leaf])>(initialState: (nil, [:]))
+    private let state = OSAllocatedUnfairLock<LocalCertificate?>(initialState: nil)
 
     public init(store: any LocalCertificateStore) {
         self.store = store
     }
 
-    /// The stored CA, without making one.
-    public func existingCA() throws -> LocalCA? {
-        if let ca = state.withLock({ $0.ca }) { return ca }
-        let ca = try store.load()
-        state.withLock { $0.ca = ca }
-        return ca
+    /// The stored certificate, without making one.
+    public func existingCertificate() throws -> LocalCertificate? {
+        if let current = state.withLock({ $0 }) { return current }
+        let loaded = try store.load()
+        state.withLock { $0 = loaded }
+        return loaded
     }
 
-    /// The CA; makes and stores one when there is none.
+    /// The certificate; makes and stores one when there is none.
     @discardableResult
-    public func ensureCA(now: Date = .now) throws -> LocalCA {
-        if let ca = try existingCA() { return ca }
-        let ca = try store.create { key in try Self.makeCACertificate(key: key, now: now) }
-        state.withLock { $0 = (ca, [:]) }
-        return ca
+    public func ensureCertificate(now: Date = .now) throws -> LocalCertificate {
+        if let current = try existingCertificate() { return current }
+        let made = try Self.issue(now: now)
+        try store.save(made)
+        state.withLock { $0 = made }
+        return made
     }
 
-    /// Asks macOS to trust the CA (system dialog), then checks the trust.
-    public func trust() throws {
-        let ca = try ensureCA()
-        try store.trust(ca.certificate)
+    /// Asks macOS to trust the CA (system dialog), then checks the trust. An
+    /// expired certificate is replaced first by a new CA.
+    public func trust(now: Date = .now) throws {
+        if let current = try existingCertificate(), current.leaf.notValidAfter <= now {
+            try remove()
+        }
+        let current = try ensureCertificate(now: now)
+        try store.trust(current.authority)
         guard isTrusted() else { throw LocalCertificateError.notTrusted }
     }
 
-    /// True when macOS accepts a leaf of this CA for a TLS server.
+    /// True when macOS accepts the server certificate for a name in the zone.
     public func isTrusted() -> Bool {
-        guard let ca = try? existingCA(), store.hasTrustSettings(ca.certificate),
-              let leaf = try? leaf(for: "probe.\(LocalDomainName.zone)") else { return false }
-        return Self.evaluate(
-            leaf: leaf.certificate, ca: ca.certificate,
-            host: "probe.\(LocalDomainName.zone)", anchors: store.evaluationAnchors()
-        )
+        guard let current = try? existingCertificate(), store.hasTrustSettings(current.authority) else { return false }
+        let host = "probe.\(LocalDomainName.zone)"
+        return Self.evaluate(leaf: current.leaf, ca: current.authority, host: host, anchors: store.evaluationAnchors())
     }
 
-    /// Removes the CA from the Keychain and forgets the leaves.
+    /// Removes the certificate from the Keychain.
     public func remove() throws {
         try store.remove()
-        state.withLock { $0 = (nil, [:]) }
+        state.withLock { $0 = nil }
     }
 
-    /// The leaf for one name, made once and kept in memory.
-    func leaf(for host: String, now: Date = .now) throws -> Leaf {
-        let name = host.lowercased()
-        if let leaf = state.withLock({ $0.leaves[name] }) { return leaf }
-        let ca = try ensureCA(now: now)
-        let key = P256.Signing.PrivateKey()
-        let certificate = try Self.makeLeafCertificate(host: name, key: key, ca: ca, now: now)
-        let leaf = Leaf(certificate: certificate, key: key)
-        state.withLock { $0.leaves[name] = leaf }
-        return leaf
-    }
-
-    /// A TLS server context that selects the leaf by the server name of the
-    /// client hello. Names outside the zone get the leaf of the zone itself.
+    /// A TLS server context with the wildcard certificate and the CA.
     public func makeServerContext() throws -> NIOSSLContext {
-        let ca = try ensureCA()
-        let fallback = try leaf(for: LocalDomainName.zone)
-        var configuration = TLSConfiguration.makeServerConfiguration(
-            certificateChain: try Self.chain(fallback, ca),
-            privateKey: .privateKey(try Self.nioKey(fallback.key))
+        let current = try ensureCertificate()
+        let configuration = TLSConfiguration.makeServerConfiguration(
+            certificateChain: try Self.chain(current),
+            privateKey: .privateKey(try Self.nioKey(current.leafKey))
         )
-        configuration.sslContextCallback = { [self] values, promise in
-            let requested = values.serverHostname.flatMap(LocalDomainName.normalizeHostHeader)
-            guard let requested, requested.hasSuffix(".\(LocalDomainName.zone)") else {
-                promise.succeed(.noChanges)
-                return
-            }
-            // Signing can wait for the Keychain: keep it off the event loop.
-            DispatchQueue.global(qos: .userInitiated).async {
-                do {
-                    let leaf = try self.leaf(for: requested)
-                    var override = NIOSSLContextConfigurationOverride()
-                    override.certificateChain = try Self.chain(leaf, ca)
-                    override.privateKey = .privateKey(try Self.nioKey(leaf.key))
-                    promise.succeed(override)
-                } catch {
-                    promise.fail(error)
-                }
-            }
-        }
         return try NIOSSLContext(configuration: configuration)
+    }
+
+    /// Makes a CA and the wildcard server certificate. The CA key is a local
+    /// value: it goes away when this function returns.
+    static func issue(now: Date) throws -> LocalCertificate {
+        let caKey = Certificate.PrivateKey(P256.Signing.PrivateKey())
+        let authority = try makeCACertificate(key: caKey, now: now)
+        let leafKey = P256.Signing.PrivateKey()
+        let leaf = try makeLeafCertificate(
+            names: ["*.\(LocalDomainName.zone)", LocalDomainName.zone],
+            key: leafKey, caKey: caKey, ca: authority, now: now
+        )
+        return LocalCertificate(authority: authority, leaf: leaf, leafKey: leafKey)
     }
 
     // MARK: - Certificates
@@ -178,7 +163,7 @@ public final class LocalCertificateAuthority: Sendable {
             serialNumber: Certificate.SerialNumber(),
             publicKey: key.publicKey,
             notValidBefore: now.addingTimeInterval(-3600),
-            notValidAfter: now.addingTimeInterval(10 * 365 * 86_400),
+            notValidAfter: now.addingTimeInterval(leafLifetime + 2 * 86_400),
             issuer: name,
             subject: name,
             signatureAlgorithm: .ecdsaWithSHA256,
@@ -187,30 +172,31 @@ public final class LocalCertificateAuthority: Sendable {
         )
     }
 
-    static func makeLeafCertificate(host: String, key: P256.Signing.PrivateKey, ca: LocalCA, now: Date) throws -> Certificate {
+    static func makeLeafCertificate(
+        names: [String], key: P256.Signing.PrivateKey, caKey: Certificate.PrivateKey, ca: Certificate, now: Date
+    ) throws -> Certificate {
         let publicKey = Certificate.PublicKey(key.publicKey)
-        let authority = SubjectKeyIdentifier(hash: ca.privateKey.publicKey).keyIdentifier
+        let authority = SubjectKeyIdentifier(hash: caKey.publicKey).keyIdentifier
         let extensions = try Certificate.Extensions {
             Critical(BasicConstraints.notCertificateAuthority)
             Critical(KeyUsage(digitalSignature: true))
             try ExtendedKeyUsage([.serverAuth])
-            SubjectAlternativeNames([.dnsName(host)])
+            SubjectAlternativeNames(names.map { .dnsName($0) })
             AuthorityKeyIdentifier(keyIdentifier: authority)
             SubjectKeyIdentifier(hash: publicKey)
         }
-        // Apple accepts at most 825 days for a TLS leaf; leaves are made per
-        // launch, so a short life is enough.
+        let start = now.addingTimeInterval(-3600)
         return try Certificate(
             version: .v3,
             serialNumber: Certificate.SerialNumber(),
             publicKey: publicKey,
-            notValidBefore: now.addingTimeInterval(-3600),
-            notValidAfter: now.addingTimeInterval(90 * 86_400),
-            issuer: ca.certificate.subject,
-            subject: try DistinguishedName { CommonName(host) },
+            notValidBefore: start,
+            notValidAfter: start.addingTimeInterval(leafLifetime),
+            issuer: ca.subject,
+            subject: try DistinguishedName { CommonName(names.first ?? LocalDomainName.zone) },
             signatureAlgorithm: .ecdsaWithSHA256,
             extensions: extensions,
-            issuerPrivateKey: ca.privateKey
+            issuerPrivateKey: caKey
         )
     }
 
@@ -218,10 +204,10 @@ public final class LocalCertificateAuthority: Sendable {
         try certificate.serializeAsPEM().derBytes
     }
 
-    static func chain(_ leaf: Leaf, _ ca: LocalCA) throws -> [NIOSSLCertificateSource] {
+    static func chain(_ current: LocalCertificate) throws -> [NIOSSLCertificateSource] {
         [
-            .certificate(try NIOSSLCertificate(bytes: try der(leaf.certificate), format: .der)),
-            .certificate(try NIOSSLCertificate(bytes: try der(ca.certificate), format: .der))
+            .certificate(try NIOSSLCertificate(bytes: try der(current.leaf), format: .der)),
+            .certificate(try NIOSSLCertificate(bytes: try der(current.authority), format: .der))
         ]
     }
 
@@ -252,43 +238,52 @@ public final class LocalCertificateAuthority: Sendable {
     }
 }
 
-/// The CA in the login Keychain: a P-256 key that cannot leave the Keychain,
-/// and the certificate, both labelled "Gantry Local Domains CA".
+/// The certificate in the login Keychain: the CA certificate as a
+/// certificate item, and the server certificate with its key as one password
+/// item. Both are labelled "Gantry Local Domains CA".
 public struct KeychainLocalCertificateStore: LocalCertificateStore {
-    static let keyTag = Data("com.andrewkomkov.Gantry.local-domains-ca".utf8)
+    static let service = "com.andrewkomkov.Gantry.local-domains"
+    static let account = "server-certificate"
     static let label = LocalCertificateAuthority.commonName
 
     public init() {}
 
-    public func load() throws -> LocalCA? {
-        guard let key = copyKey() else {
-            // A certificate without its key is useless: remove it.
-            if let certificate = copyCertificate() { deleteCertificate(certificate) }
-            return nil
-        }
-        let privateKey = try Certificate.PrivateKey(key)
-        guard let ref = copyCertificate(), let certificate = try? Certificate(ref),
-              certificate.publicKey == privateKey.publicKey else { return nil }
-        return LocalCA(privateKey: privateKey, certificate: certificate)
+    public func load() throws -> LocalCertificate? {
+        guard let ref = copyCertificate(), let authority = try? Certificate(ref),
+              let data = copyLeafData(),
+              let fields = try? PropertyListDecoder().decode(StoredLeaf.self, from: data),
+              let leaf = try? Certificate(derEncoded: Array(fields.certificate)),
+              let key = try? P256.Signing.PrivateKey(rawRepresentation: fields.key),
+              leaf.publicKey == Certificate.PublicKey(key.publicKey),
+              leaf.issuer == authority.subject,
+              authority.publicKey.isValidSignature(leaf.signature, for: leaf) else { return nil }
+        return LocalCertificate(authority: authority, leaf: leaf, leafKey: key)
     }
 
-    public func create(issue: (Certificate.PrivateKey) throws -> Certificate) throws -> LocalCA {
-        let key = try copyKey() ?? makeKey()
-        let privateKey = try Certificate.PrivateKey(key)
-        let certificate = try issue(privateKey)
+    public func save(_ certificate: LocalCertificate) throws {
         if let old = copyCertificate() { deleteCertificate(old) }
-        let ref = try LocalCertificateAuthority.secCertificate(certificate)
-        let status = SecItemAdd([
+        deleteLeaf()
+        let ref = try LocalCertificateAuthority.secCertificate(certificate.authority)
+        var status = SecItemAdd([
             kSecClass as String: kSecClassCertificate,
             kSecValueRef as String: ref,
             kSecAttrLabel as String: Self.label
         ] as CFDictionary, nil)
         guard status == errSecSuccess || status == errSecDuplicateItem else { throw LocalCertificateError.keychain(status) }
-        return LocalCA(privateKey: privateKey, certificate: certificate)
+        let stored = StoredLeaf(
+            certificate: Data(try LocalCertificateAuthority.der(certificate.leaf)),
+            key: certificate.leafKey.rawRepresentation
+        )
+        var add = leafQuery()
+        add[kSecValueData as String] = try PropertyListEncoder().encode(stored)
+        add[kSecAttrLabel as String] = Self.label
+        add[kSecAttrAccessible as String] = kSecAttrAccessibleWhenUnlocked
+        status = SecItemAdd(add as CFDictionary, nil)
+        guard status == errSecSuccess else { throw LocalCertificateError.keychain(status) }
     }
 
-    public func trust(_ certificate: Certificate) throws {
-        let ref = try LocalCertificateAuthority.secCertificate(certificate)
+    public func trust(_ authority: Certificate) throws {
+        let ref = try LocalCertificateAuthority.secCertificate(authority)
         let settings: [[String: Any]] = [[
             kSecTrustSettingsPolicy as String: SecPolicyCreateSSL(true, nil),
             kSecTrustSettingsResult as String: SecTrustSettingsResult.trustRoot.rawValue
@@ -299,8 +294,8 @@ public struct KeychainLocalCertificateStore: LocalCertificateStore {
         guard status == errSecSuccess else { throw LocalCertificateError.keychain(status) }
     }
 
-    public func hasTrustSettings(_ certificate: Certificate) -> Bool {
-        guard let ref = try? LocalCertificateAuthority.secCertificate(certificate) else { return false }
+    public func hasTrustSettings(_ authority: Certificate) -> Bool {
+        guard let ref = try? LocalCertificateAuthority.secCertificate(authority) else { return false }
         var settings: CFArray?
         return SecTrustSettingsCopyTrustSettings(ref, .user, &settings) == errSecSuccess
     }
@@ -311,46 +306,32 @@ public struct KeychainLocalCertificateStore: LocalCertificateStore {
             if status == errAuthorizationCanceled || status == errSecUserCanceled { throw LocalCertificateError.trustCancelled }
             deleteCertificate(ref)
         }
-        let status = SecItemDelete([
-            kSecClass as String: kSecClassKey,
-            kSecAttrApplicationTag as String: Self.keyTag
-        ] as CFDictionary)
-        guard status == errSecSuccess || status == errSecItemNotFound else { throw LocalCertificateError.keychain(status) }
+        deleteLeaf()
     }
 
-    private func makeKey() throws -> SecKey {
-        let attributes: [String: Any] = [
-            kSecAttrKeyType as String: kSecAttrKeyTypeECSECPrimeRandom,
-            kSecAttrKeySizeInBits as String: 256,
-            kSecAttrLabel as String: Self.label,
-            kSecAttrAccessible as String: kSecAttrAccessibleWhenUnlocked,
-            kSecPrivateKeyAttrs as String: [
-                kSecAttrIsPermanent as String: true,
-                kSecAttrApplicationTag as String: Self.keyTag,
-                kSecAttrIsExtractable as String: false
-            ]
+    private struct StoredLeaf: Codable {
+        var certificate: Data
+        var key: Data
+    }
+
+    private func leafQuery() -> [String: Any] {
+        [
+            kSecClass as String: kSecClassGenericPassword,
+            kSecAttrService as String: Self.service,
+            kSecAttrAccount as String: Self.account
         ]
-        var error: Unmanaged<CFError>?
-        // The proxy signs a leaf for each new name without a prompt, so the key
-        // has no user-presence control. It cannot be exported, and the CA name
-        // constraint limits it to gantry.localhost.
-        guard let key = SecKeyCreateRandomKey(attributes as CFDictionary, &error) else {
-            let status = error.map { OSStatus(CFErrorGetCode($0.takeRetainedValue())) } ?? errSecParam
-            throw LocalCertificateError.keychain(status)
-        }
-        return key
     }
 
-    private func copyKey() -> SecKey? {
+    private func copyLeafData() -> Data? {
+        var query = leafQuery()
+        query[kSecReturnData as String] = true
         var item: CFTypeRef?
-        let status = SecItemCopyMatching([
-            kSecClass as String: kSecClassKey,
-            kSecAttrApplicationTag as String: Self.keyTag,
-            kSecAttrKeyClass as String: kSecAttrKeyClassPrivate,
-            kSecReturnRef as String: true
-        ] as CFDictionary, &item)
-        guard status == errSecSuccess, let item, CFGetTypeID(item) == SecKeyGetTypeID() else { return nil }
-        return (item as! SecKey)
+        guard SecItemCopyMatching(query as CFDictionary, &item) == errSecSuccess else { return nil }
+        return item as? Data
+    }
+
+    private func deleteLeaf() {
+        SecItemDelete(leafQuery() as CFDictionary)
     }
 
     private func copyCertificate() -> SecCertificate? {
@@ -369,45 +350,42 @@ public struct KeychainLocalCertificateStore: LocalCertificateStore {
     }
 }
 
-/// A store in memory, for tests and previews. `trusted` is what the fake
+/// A store in memory, for tests and previews. `trustAnswer` is what the fake
 /// trust dialog answers.
 public final class InMemoryLocalCertificateStore: LocalCertificateStore, @unchecked Sendable {
     private let lock = NSLock()
-    private var ca: LocalCA?
+    private var current: LocalCertificate?
     private var trustedSerials: Set<Certificate.SerialNumber> = []
     public var trustAnswer = true
-    public private(set) var createCount = 0
+    public private(set) var saveCount = 0
 
     public init() {}
 
-    public func load() throws -> LocalCA? { lock.withLock { ca } }
+    public func load() throws -> LocalCertificate? { lock.withLock { current } }
 
-    public func create(issue: (Certificate.PrivateKey) throws -> Certificate) throws -> LocalCA {
-        let key = Certificate.PrivateKey(P256.Signing.PrivateKey())
-        let made = LocalCA(privateKey: key, certificate: try issue(key))
+    public func save(_ certificate: LocalCertificate) throws {
         lock.withLock {
-            ca = made
-            createCount += 1
+            current = certificate
+            saveCount += 1
         }
-        return made
     }
 
-    public func trust(_ certificate: Certificate) throws {
+    public func trust(_ authority: Certificate) throws {
         guard lock.withLock({ trustAnswer }) else { throw LocalCertificateError.trustCancelled }
-        lock.withLock { _ = trustedSerials.insert(certificate.serialNumber) }
+        lock.withLock { _ = trustedSerials.insert(authority.serialNumber) }
     }
 
-    public func hasTrustSettings(_ certificate: Certificate) -> Bool {
-        lock.withLock { trustedSerials.contains(certificate.serialNumber) }
+    public func hasTrustSettings(_ authority: Certificate) -> Bool {
+        lock.withLock { trustedSerials.contains(authority.serialNumber) }
     }
 
     public func evaluationAnchors() -> [Certificate]? {
-        lock.withLock { ca.map { trustedSerials.contains($0.certificate.serialNumber) ? [$0.certificate] : [] } ?? [] }
+        lock.withLock { current.map { trustedSerials.contains($0.authority.serialNumber) ? [$0.authority] : [] } ?? [] }
     }
 
     public func remove() throws {
         lock.withLock {
-            ca = nil
+            current = nil
             trustedSerials = []
         }
     }

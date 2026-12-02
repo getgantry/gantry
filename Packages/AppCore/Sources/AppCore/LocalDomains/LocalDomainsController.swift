@@ -118,7 +118,7 @@ public final class LocalDomainsController {
     public func refreshCertificateState() async {
         let authority = authority
         let result = await Task.detached { () -> (Bool, Bool) in
-            let exists = (try? authority.existingCA()) != nil
+            let exists = (try? authority.existingCertificate()) != nil
             return (exists, exists && authority.isTrusted())
         }.value
         (certificateExists, certificateTrusted) = result
@@ -149,7 +149,7 @@ public final class LocalDomainsController {
             do { try work(authority) } catch {
                 message = (error as? LocalizedError)?.errorDescription ?? error.localizedDescription
             }
-            let exists = (try? authority.existingCA()) != nil
+            let exists = (try? authority.existingCertificate()) != nil
             return (exists, exists && authority.isTrusted(), message)
         }.value
         certificateExists = result.exists
@@ -210,9 +210,9 @@ public final class LocalDomainsController {
                 httpsState = .failed(Self.message(error))
             }
         }
-        // Turning HTTPS on makes the CA (not its trust).
+        // Turning HTTPS on makes the certificate (not its trust).
         if isEnabled, isHTTPSEnabled, !certificateExists, !isWorkingOnCertificate {
-            await certificateWork { authority in try authority.ensureCA() }
+            await certificateWork { authority in try authority.ensureCertificate() }
         }
 
         if isEnabled {

@@ -293520,174 +293520,174 @@
         }
       }
     },
-    "Each running container with a web port gets the name container.gantry.localhost. A Compose service also gets service.project.gantry.localhost. To select the port, set the label gantry.http-port on the container.": {
+    "Each running container with a web port gets the name container.gantry.localhost. A Compose service also gets service-project.gantry.localhost. To select the port, set the label gantry.http-port on the container.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Each running container with a web port gets the name container.gantry.localhost. A Compose service also gets service.project.gantry.localhost. To select the port, set the label gantry.http-port on the container."
+            "value": "Each running container with a web port gets the name container.gantry.localhost. A Compose service also gets service-project.gantry.localhost. To select the port, set the label gantry.http-port on the container."
           }
         },
         "bg": {
           "stringUnit": {
             "state": "translated",
-            "value": "Всеки работещ контейнер с уеб порт получава името container.gantry.localhost. Услуга на Compose получава и service.project.gantry.localhost. За да изберете порта, задайте етикета gantry.http-port на контейнера."
+            "value": "Всеки работещ контейнер с уеб порт получава името container.gantry.localhost. Услуга на Compose получава и service-project.gantry.localhost. За да изберете порта, задайте етикета gantry.http-port на контейнера."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Každý spuštěný kontejner s webovým portem dostane název container.gantry.localhost. Služba Compose dostane také service.project.gantry.localhost. Port vyberete štítkem gantry.http-port na kontejneru."
+            "value": "Každý spuštěný kontejner s webovým portem dostane název container.gantry.localhost. Služba Compose dostane také service-project.gantry.localhost. Port vyberete štítkem gantry.http-port na kontejneru."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hver kørende container med en webport får navnet container.gantry.localhost. En Compose-tjeneste får også service.project.gantry.localhost. Vælg porten ved at sætte etiketten gantry.http-port på containeren."
+            "value": "Hver kørende container med en webport får navnet container.gantry.localhost. En Compose-tjeneste får også service-project.gantry.localhost. Vælg porten ved at sætte etiketten gantry.http-port på containeren."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jeder laufende Container mit einem Web-Port erhält den Namen container.gantry.localhost. Ein Compose-Dienst erhält zusätzlich service.project.gantry.localhost. Um den Port zu wählen, setzen Sie das Label gantry.http-port am Container."
+            "value": "Jeder laufende Container mit einem Web-Port erhält den Namen container.gantry.localhost. Ein Compose-Dienst erhält zusätzlich service-project.gantry.localhost. Um den Port zu wählen, setzen Sie das Label gantry.http-port am Container."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Κάθε κοντέινερ σε λειτουργία με θύρα web παίρνει το όνομα container.gantry.localhost. Μια υπηρεσία Compose παίρνει επίσης το service.project.gantry.localhost. Για να επιλέξετε τη θύρα, ορίστε την ετικέτα gantry.http-port στο κοντέινερ."
+            "value": "Κάθε κοντέινερ σε λειτουργία με θύρα web παίρνει το όνομα container.gantry.localhost. Μια υπηρεσία Compose παίρνει επίσης το service-project.gantry.localhost. Για να επιλέξετε τη θύρα, ορίστε την ετικέτα gantry.http-port στο κοντέινερ."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cada contenedor en ejecución con un puerto web recibe el nombre container.gantry.localhost. Un servicio de Compose también recibe service.project.gantry.localhost. Para elegir el puerto, defina la etiqueta gantry.http-port en el contenedor."
+            "value": "Cada contenedor en ejecución con un puerto web recibe el nombre container.gantry.localhost. Un servicio de Compose también recibe service-project.gantry.localhost. Para elegir el puerto, defina la etiqueta gantry.http-port en el contenedor."
           }
         },
         "et": {
           "stringUnit": {
             "state": "translated",
-            "value": "Iga töötav veebipordiga konteiner saab nime container.gantry.localhost. Compose'i teenus saab ka nime service.project.gantry.localhost. Pordi valimiseks lisage konteinerile silt gantry.http-port."
+            "value": "Iga töötav veebipordiga konteiner saab nime container.gantry.localhost. Compose'i teenus saab ka nime service-project.gantry.localhost. Pordi valimiseks lisage konteinerile silt gantry.http-port."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jokainen käynnissä oleva kontti, jolla on verkkoportti, saa nimen container.gantry.localhost. Compose-palvelu saa myös nimen service.project.gantry.localhost. Valitse portti asettamalla kontille tunniste gantry.http-port."
+            "value": "Jokainen käynnissä oleva kontti, jolla on verkkoportti, saa nimen container.gantry.localhost. Compose-palvelu saa myös nimen service-project.gantry.localhost. Valitse portti asettamalla kontille tunniste gantry.http-port."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chaque conteneur en cours d’exécution doté d’un port web reçoit le nom container.gantry.localhost. Un service Compose reçoit aussi service.project.gantry.localhost. Pour choisir le port, définissez l’étiquette gantry.http-port sur le conteneur."
+            "value": "Chaque conteneur en cours d’exécution doté d’un port web reçoit le nom container.gantry.localhost. Un service Compose reçoit aussi service-project.gantry.localhost. Pour choisir le port, définissez l’étiquette gantry.http-port sur le conteneur."
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Svaki pokrenuti kontejner s web portom dobiva naziv container.gantry.localhost. Usluga Compose dobiva i service.project.gantry.localhost. Za odabir porta postavite oznaku gantry.http-port na kontejner."
+            "value": "Svaki pokrenuti kontejner s web portom dobiva naziv container.gantry.localhost. Usluga Compose dobiva i service-project.gantry.localhost. Za odabir porta postavite oznaku gantry.http-port na kontejner."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Minden futó, webporttal rendelkező konténer a container.gantry.localhost nevet kapja. Egy Compose-szolgáltatás a service.project.gantry.localhost nevet is megkapja. A port kiválasztásához adja meg a gantry.http-port címkét a konténeren."
+            "value": "Minden futó, webporttal rendelkező konténer a container.gantry.localhost nevet kapja. Egy Compose-szolgáltatás a service-project.gantry.localhost nevet is megkapja. A port kiválasztásához adja meg a gantry.http-port címkét a konténeren."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ogni container in esecuzione con una porta web riceve il nome container.gantry.localhost. Un servizio Compose riceve anche service.project.gantry.localhost. Per scegliere la porta, imposta l’etichetta gantry.http-port sul container."
+            "value": "Ogni container in esecuzione con una porta web riceve il nome container.gantry.localhost. Un servizio Compose riceve anche service-project.gantry.localhost. Per scegliere la porta, imposta l’etichetta gantry.http-port sul container."
           }
         },
         "lt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kiekvienas veikiantis konteineris su žiniatinklio prievadu gauna pavadinimą container.gantry.localhost. Compose paslauga taip pat gauna service.project.gantry.localhost. Norėdami pasirinkti prievadą, konteineriui nustatykite etiketę gantry.http-port."
+            "value": "Kiekvienas veikiantis konteineris su žiniatinklio prievadu gauna pavadinimą container.gantry.localhost. Compose paslauga taip pat gauna service-project.gantry.localhost. Norėdami pasirinkti prievadą, konteineriui nustatykite etiketę gantry.http-port."
           }
         },
         "lv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Katrs darbojošais konteiners ar tīmekļa portu saņem nosaukumu container.gantry.localhost. Compose pakalpojums saņem arī service.project.gantry.localhost. Lai izvēlētos portu, iestatiet konteineram etiķeti gantry.http-port."
+            "value": "Katrs darbojošais konteiners ar tīmekļa portu saņem nosaukumu container.gantry.localhost. Compose pakalpojums saņem arī service-project.gantry.localhost. Lai izvēlētos portu, iestatiet konteineram etiķeti gantry.http-port."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hver kjørende container med en webport får navnet container.gantry.localhost. En Compose-tjeneste får også service.project.gantry.localhost. Velg porten ved å sette etiketten gantry.http-port på containeren."
+            "value": "Hver kjørende container med en webport får navnet container.gantry.localhost. En Compose-tjeneste får også service-project.gantry.localhost. Velg porten ved å sette etiketten gantry.http-port på containeren."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Elke actieve container met een webpoort krijgt de naam container.gantry.localhost. Een Compose-service krijgt ook service.project.gantry.localhost. Stel het label gantry.http-port in op de container om de poort te kiezen."
+            "value": "Elke actieve container met een webpoort krijgt de naam container.gantry.localhost. Een Compose-service krijgt ook service-project.gantry.localhost. Stel het label gantry.http-port in op de container om de poort te kiezen."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Każdy uruchomiony kontener z portem WWW otrzymuje nazwę container.gantry.localhost. Usługa Compose otrzymuje też service.project.gantry.localhost. Aby wybrać port, ustaw etykietę gantry.http-port na kontenerze."
+            "value": "Każdy uruchomiony kontener z portem WWW otrzymuje nazwę container.gantry.localhost. Usługa Compose otrzymuje też service-project.gantry.localhost. Aby wybrać port, ustaw etykietę gantry.http-port na kontenerze."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cada contentor em execução com uma porta web recebe o nome container.gantry.localhost. Um serviço Compose recebe também service.project.gantry.localhost. Para escolher a porta, defina a etiqueta gantry.http-port no contentor."
+            "value": "Cada contentor em execução com uma porta web recebe o nome container.gantry.localhost. Um serviço Compose recebe também service-project.gantry.localhost. Para escolher a porta, defina a etiqueta gantry.http-port no contentor."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fiecare container care rulează și are un port web primește numele container.gantry.localhost. Un serviciu Compose primește și service.project.gantry.localhost. Pentru a alege portul, setați eticheta gantry.http-port pe container."
+            "value": "Fiecare container care rulează și are un port web primește numele container.gantry.localhost. Un serviciu Compose primește și service-project.gantry.localhost. Pentru a alege portul, setați eticheta gantry.http-port pe container."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Каждый запущенный контейнер с веб-портом получает имя container.gantry.localhost. Сервис Compose также получает service.project.gantry.localhost. Чтобы выбрать порт, задайте контейнеру метку gantry.http-port."
+            "value": "Каждый запущенный контейнер с веб-портом получает имя container.gantry.localhost. Сервис Compose также получает service-project.gantry.localhost. Чтобы выбрать порт, задайте контейнеру метку gantry.http-port."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Každý spustený kontajner s webovým portom dostane názov container.gantry.localhost. Služba Compose dostane aj service.project.gantry.localhost. Port vyberiete štítkom gantry.http-port na kontajneri."
+            "value": "Každý spustený kontajner s webovým portom dostane názov container.gantry.localhost. Služba Compose dostane aj service-project.gantry.localhost. Port vyberiete štítkom gantry.http-port na kontajneri."
           }
         },
         "sl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vsak zagnan vsebnik s spletnimi vrati dobi ime container.gantry.localhost. Storitev Compose dobi tudi service.project.gantry.localhost. Za izbiro vrat vsebniku nastavite oznako gantry.http-port."
+            "value": "Vsak zagnan vsebnik s spletnimi vrati dobi ime container.gantry.localhost. Storitev Compose dobi tudi service-project.gantry.localhost. Za izbiro vrat vsebniku nastavite oznako gantry.http-port."
           }
         },
         "sr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Сваки покренути контејнер са веб портом добија назив container.gantry.localhost. Услуга Compose добија и service.project.gantry.localhost. Да бисте изабрали порт, поставите ознаку gantry.http-port на контејнер."
+            "value": "Сваки покренути контејнер са веб портом добија назив container.gantry.localhost. Услуга Compose добија и service-project.gantry.localhost. Да бисте изабрали порт, поставите ознаку gantry.http-port на контејнер."
           }
         },
         "sr-Latn": {
           "stringUnit": {
             "state": "translated",
-            "value": "Svaki pokrenuti kontejner sa veb portom dobija naziv container.gantry.localhost. Usluga Compose dobija i service.project.gantry.localhost. Da biste izabrali port, postavite oznaku gantry.http-port na kontejner."
+            "value": "Svaki pokrenuti kontejner sa veb portom dobija naziv container.gantry.localhost. Usluga Compose dobija i service-project.gantry.localhost. Da biste izabrali port, postavite oznaku gantry.http-port na kontejner."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Varje körande container med en webbport får namnet container.gantry.localhost. En Compose-tjänst får även service.project.gantry.localhost. Välj porten genom att ange etiketten gantry.http-port på containern."
+            "value": "Varje körande container med en webbport får namnet container.gantry.localhost. En Compose-tjänst får även service-project.gantry.localhost. Välj porten genom att ange etiketten gantry.http-port på containern."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Кожен запущений контейнер із вебпортом отримує назву container.gantry.localhost. Сервіс Compose також отримує service.project.gantry.localhost. Щоб вибрати порт, задайте контейнеру мітку gantry.http-port."
+            "value": "Кожен запущений контейнер із вебпортом отримує назву container.gantry.localhost. Сервіс Compose також отримує service-project.gantry.localhost. Щоб вибрати порт, задайте контейнеру мітку gantry.http-port."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "每个带有 Web 端口的运行中容器都会获得名称 container.gantry.localhost。Compose 服务还会获得 service.project.gantry.localhost。要选择端口，请在容器上设置标签 gantry.http-port。"
+            "value": "每个带有 Web 端口的运行中容器都会获得名称 container.gantry.localhost。Compose 服务还会获得 service-project.gantry.localhost。要选择端口，请在容器上设置标签 gantry.http-port。"
           }
         }
       }
@@ -294036,174 +294036,174 @@
         }
       }
     },
-    "Gantry makes a certificate authority that can sign only names under gantry.localhost. Its key stays in your Keychain. macOS asks you to approve the trust.": {
+    "Gantry makes a certificate authority that can sign only names under gantry.localhost. After it signs one certificate for all these names, Gantry deletes its key. macOS asks you to approve the trust.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gantry makes a certificate authority that can sign only names under gantry.localhost. Its key stays in your Keychain. macOS asks you to approve the trust."
+            "value": "Gantry makes a certificate authority that can sign only names under gantry.localhost. After it signs one certificate for all these names, Gantry deletes its key. macOS asks you to approve the trust."
           }
         },
         "bg": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gantry създава сертифициращ орган, който може да подписва само имена под gantry.localhost. Ключът му остава в Ключодържателя. macOS ви моли да одобрите доверието."
+            "value": "Gantry създава сертифициращ орган, който може да подписва само имена под gantry.localhost. След като подпише един сертификат за всички тези имена, Gantry изтрива ключа му. macOS ви моли да одобрите доверието."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gantry vytvoří certifikační autoritu, která může podepisovat jen názvy pod gantry.localhost. Její klíč zůstává ve vaší Klíčence. macOS vás požádá o schválení důvěry."
+            "value": "Gantry vytvoří certifikační autoritu, která může podepisovat jen názvy pod gantry.localhost. Jakmile podepíše jeden certifikát pro všechny tyto názvy, Gantry její klíč smaže. macOS vás požádá o schválení důvěry."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gantry opretter en certifikatudsteder, der kun kan signere navne under gantry.localhost. Dens nøgle bliver i din nøglering. macOS beder dig godkende tilliden."
+            "value": "Gantry opretter en certifikatudsteder, der kun kan signere navne under gantry.localhost. Når den har signeret ét certifikat til alle disse navne, sletter Gantry dens nøgle. macOS beder dig godkende tilliden."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gantry erstellt eine Zertifizierungsstelle, die nur Namen unter gantry.localhost signieren kann. Ihr Schlüssel bleibt in Ihrem Schlüsselbund. macOS fragt Sie, ob Sie dem Vertrauen zustimmen."
+            "value": "Gantry erstellt eine Zertifizierungsstelle, die nur Namen unter gantry.localhost signieren kann. Nachdem sie ein Zertifikat für alle diese Namen signiert hat, löscht Gantry ihren Schlüssel. macOS fragt Sie, ob Sie dem Vertrauen zustimmen."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Το Gantry δημιουργεί μια αρχή πιστοποίησης που μπορεί να υπογράφει μόνο ονόματα κάτω από το gantry.localhost. Το κλειδί της μένει στην Κλειδοθήκη σας. Το macOS σάς ζητά να εγκρίνετε την εμπιστοσύνη."
+            "value": "Το Gantry δημιουργεί μια αρχή πιστοποίησης που μπορεί να υπογράφει μόνο ονόματα κάτω από το gantry.localhost. Αφού υπογράψει ένα πιστοποιητικό για όλα αυτά τα ονόματα, το Gantry διαγράφει το κλειδί της. Το macOS σάς ζητά να εγκρίνετε την εμπιστοσύνη."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gantry crea una autoridad de certificación que solo puede firmar nombres bajo gantry.localhost. Su clave permanece en su llavero. macOS le pide que apruebe la confianza."
+            "value": "Gantry crea una autoridad de certificación que solo puede firmar nombres bajo gantry.localhost. Después de firmar un certificado para todos estos nombres, Gantry elimina su clave. macOS le pide que apruebe la confianza."
           }
         },
         "et": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gantry loob sertifitseerimiskeskuse, mis saab allkirjastada ainult gantry.localhost all olevaid nimesid. Selle võti jääb teie võtmerõngasse. macOS palub teil usaldus kinnitada."
+            "value": "Gantry loob sertifitseerimiskeskuse, mis saab allkirjastada ainult gantry.localhost all olevaid nimesid. Kui see on allkirjastanud ühe sertifikaadi kõigile neile nimedele, kustutab Gantry selle võtme. macOS palub teil usaldus kinnitada."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gantry luo varmentajan, joka voi allekirjoittaa vain gantry.localhost-nimen alaisia nimiä. Sen avain pysyy Avainnipussasi. macOS pyytää sinua hyväksymään luottamuksen."
+            "value": "Gantry luo varmentajan, joka voi allekirjoittaa vain gantry.localhost-nimen alaisia nimiä. Kun se on allekirjoittanut yhden varmenteen kaikille näille nimille, Gantry poistaa sen avaimen. macOS pyytää sinua hyväksymään luottamuksen."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gantry crée une autorité de certification qui ne peut signer que des noms sous gantry.localhost. Sa clé reste dans votre trousseau. macOS vous demande d’approuver la confiance."
+            "value": "Gantry crée une autorité de certification qui ne peut signer que des noms sous gantry.localhost. Une fois qu’elle a signé un certificat pour tous ces noms, Gantry supprime sa clé. macOS vous demande d’approuver la confiance."
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gantry stvara izdavatelja certifikata koji može potpisivati samo nazive pod gantry.localhost. Njegov ključ ostaje u vašem Privjesku ključeva. macOS traži da odobrite povjerenje."
+            "value": "Gantry stvara izdavatelja certifikata koji može potpisivati samo nazive pod gantry.localhost. Nakon što potpiše jedan certifikat za sve te nazive, Gantry briše njegov ključ. macOS traži da odobrite povjerenje."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "A Gantry létrehoz egy hitelesítésszolgáltatót, amely csak a gantry.localhost alatti neveket írhatja alá. A kulcsa a Kulcskarikában marad. A macOS kéri, hogy hagyja jóvá a megbízhatóságot."
+            "value": "A Gantry létrehoz egy hitelesítésszolgáltatót, amely csak a gantry.localhost alatti neveket írhatja alá. Miután aláírt egy tanúsítványt ezekhez a nevekhez, a Gantry törli a kulcsát. A macOS kéri, hogy hagyja jóvá a megbízhatóságot."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gantry crea un’autorità di certificazione che può firmare solo nomi sotto gantry.localhost. La sua chiave resta nel tuo portachiavi. macOS ti chiede di approvare l’attendibilità."
+            "value": "Gantry crea un’autorità di certificazione che può firmare solo nomi sotto gantry.localhost. Dopo che ha firmato un certificato per tutti questi nomi, Gantry ne elimina la chiave. macOS ti chiede di approvare l’attendibilità."
           }
         },
         "lt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gantry sukuria sertifikavimo įstaigą, kuri gali pasirašyti tik vardus po gantry.localhost. Jos raktas lieka jūsų Raktinėje. macOS paprašo patvirtinti pasitikėjimą."
+            "value": "Gantry sukuria sertifikavimo įstaigą, kuri gali pasirašyti tik vardus po gantry.localhost. Kai ji pasirašo vieną sertifikatą visiems šiems vardams, Gantry ištrina jos raktą. macOS paprašo patvirtinti pasitikėjimą."
           }
         },
         "lv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gantry izveido sertificēšanas iestādi, kas var parakstīt tikai nosaukumus zem gantry.localhost. Tās atslēga paliek jūsu Atslēgu piekariņā. macOS lūdz jums apstiprināt uzticēšanos."
+            "value": "Gantry izveido sertificēšanas iestādi, kas var parakstīt tikai nosaukumus zem gantry.localhost. Kad tā ir parakstījusi vienu sertifikātu visiem šiem nosaukumiem, Gantry izdzēš tās atslēgu. macOS lūdz jums apstiprināt uzticēšanos."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gantry lager en sertifiseringsinstans som bare kan signere navn under gantry.localhost. Nøkkelen blir værende i nøkkelringen din. macOS ber deg godkjenne tilliten."
+            "value": "Gantry lager en sertifiseringsinstans som bare kan signere navn under gantry.localhost. Når den har signert ett sertifikat for alle disse navnene, sletter Gantry nøkkelen. macOS ber deg godkjenne tilliten."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gantry maakt een certificeringsinstantie die alleen namen onder gantry.localhost kan ondertekenen. De sleutel blijft in uw Sleutelhanger. macOS vraagt u het vertrouwen goed te keuren."
+            "value": "Gantry maakt een certificeringsinstantie die alleen namen onder gantry.localhost kan ondertekenen. Nadat deze één certificaat voor al deze namen heeft ondertekend, verwijdert Gantry de sleutel. macOS vraagt u het vertrouwen goed te keuren."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gantry tworzy urząd certyfikacji, który może podpisywać tylko nazwy w gantry.localhost. Jego klucz pozostaje w pęku kluczy. macOS poprosi o zatwierdzenie zaufania."
+            "value": "Gantry tworzy urząd certyfikacji, który może podpisywać tylko nazwy w gantry.localhost. Po podpisaniu jednego certyfikatu dla wszystkich tych nazw Gantry usuwa jego klucz. macOS poprosi o zatwierdzenie zaufania."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Gantry cria uma autoridade de certificação que só pode assinar nomes em gantry.localhost. A respetiva chave fica no seu porta-chaves. O macOS pede-lhe que aprove a confiança."
+            "value": "O Gantry cria uma autoridade de certificação que só pode assinar nomes em gantry.localhost. Depois de assinar um certificado para todos estes nomes, o Gantry elimina a respetiva chave. O macOS pede-lhe que aprove a confiança."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gantry creează o autoritate de certificare care poate semna doar nume sub gantry.localhost. Cheia sa rămâne în portchei. macOS vă cere să aprobați încrederea."
+            "value": "Gantry creează o autoritate de certificare care poate semna doar nume sub gantry.localhost. După ce semnează un certificat pentru toate aceste nume, Gantry îi șterge cheia. macOS vă cere să aprobați încrederea."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gantry создаёт центр сертификации, который может подписывать только имена в gantry.localhost. Его ключ остаётся в вашей Связке ключей. macOS попросит вас подтвердить доверие."
+            "value": "Gantry создаёт центр сертификации, который может подписывать только имена в gantry.localhost. Он подписывает один сертификат для всех этих имён, после чего Gantry удаляет его ключ. macOS попросит вас подтвердить доверие."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gantry vytvorí certifikačnú autoritu, ktorá môže podpisovať len názvy pod gantry.localhost. Jej kľúč zostáva vo vašej Kľúčenke. macOS vás požiada o schválenie dôvery."
+            "value": "Gantry vytvorí certifikačnú autoritu, ktorá môže podpisovať len názvy pod gantry.localhost. Keď podpíše jeden certifikát pre všetky tieto názvy, Gantry jej kľúč vymaže. macOS vás požiada o schválenie dôvery."
           }
         },
         "sl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gantry ustvari overitelja potrdil, ki lahko podpisuje le imena pod gantry.localhost. Njegov ključ ostane v vašem obesku za ključe. macOS vas prosi, da odobrite zaupanje."
+            "value": "Gantry ustvari overitelja potrdil, ki lahko podpisuje le imena pod gantry.localhost. Ko podpiše eno potrdilo za vsa ta imena, Gantry izbriše njegov ključ. macOS vas prosi, da odobrite zaupanje."
           }
         },
         "sr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gantry прави издаваоца сертификата који може да потписује само називе под gantry.localhost. Његов кључ остаје у вашем привеску за кључеве. macOS тражи да одобрите поверење."
+            "value": "Gantry прави издаваоца сертификата који може да потписује само називе под gantry.localhost. Када потпише један сертификат за све ове називе, Gantry брише његов кључ. macOS тражи да одобрите поверење."
           }
         },
         "sr-Latn": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gantry pravi izdavaoca sertifikata koji može da potpisuje samo nazive pod gantry.localhost. Njegov ključ ostaje u vašem privesku za ključeve. macOS traži da odobrite poverenje."
+            "value": "Gantry pravi izdavaoca sertifikata koji može da potpisuje samo nazive pod gantry.localhost. Kada potpiše jedan sertifikat za sve ove nazive, Gantry briše njegov ključ. macOS traži da odobrite poverenje."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gantry skapar en certifikatutfärdare som bara kan signera namn under gantry.localhost. Dess nyckel stannar i din nyckelring. macOS ber dig godkänna förtroendet."
+            "value": "Gantry skapar en certifikatutfärdare som bara kan signera namn under gantry.localhost. När den har signerat ett certifikat för alla dessa namn raderar Gantry dess nyckel. macOS ber dig godkänna förtroendet."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gantry створює центр сертифікації, який може підписувати лише назви в gantry.localhost. Його ключ залишається у вашій В’язці ключів. macOS попросить вас підтвердити довіру."
+            "value": "Gantry створює центр сертифікації, який може підписувати лише назви в gantry.localhost. Він підписує один сертифікат для всіх цих назв, після чого Gantry видаляє його ключ. macOS попросить вас підтвердити довіру."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gantry 会创建一个只能为 gantry.localhost 下的名称签名的证书颁发机构。其密钥保存在你的钥匙串中。macOS 会请你批准信任。"
+            "value": "Gantry 会创建一个只能为 gantry.localhost 下的名称签名的证书颁发机构。它为所有这些名称签署一张证书后，Gantry 会删除其密钥。macOS 会请你批准信任。"
           }
         }
       }

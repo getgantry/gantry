@@ -1,8 +1,9 @@
 import Foundation
 
 /// Host names of the local domains feature: `<container>.gantry.localhost` and
-/// `<service>.<project>.gantry.localhost`. Names under `.localhost` resolve to
-/// the Mac itself, so no DNS setup is necessary.
+/// `<service>-<project>.gantry.localhost`. Names under `.localhost` resolve to
+/// the Mac itself, so no DNS setup is necessary. Each name has one label
+/// below the zone, so one wildcard certificate covers all names.
 public enum LocalDomainName {
     /// The zone below which every local domain lives.
     public static let zone = "gantry.localhost"
@@ -35,10 +36,12 @@ public enum LocalDomainName {
         label(name).map { "\($0).\(zone)" }
     }
 
-    /// `<service>.<project>.gantry.localhost` for a Compose container.
+    /// `<service>-<project>.gantry.localhost` for a Compose container. The
+    /// label is cut to 63 characters.
     public static func serviceHost(service: String, project: String) -> String? {
-        guard let service = label(service), let project = label(project) else { return nil }
-        return "\(service).\(project).\(zone)"
+        guard let service = label(service), let project = label(project),
+              let joined = label("\(service)-\(project)") else { return nil }
+        return "\(joined).\(zone)"
     }
 
     /// The host name of a `Host` header value, in lower case, without the

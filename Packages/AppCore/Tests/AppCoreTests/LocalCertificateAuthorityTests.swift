@@ -1,4 +1,5 @@
 import Foundation
+import CryptoKit
 import Testing
 import NIOCore
 import NIOPosix
@@ -8,40 +9,47 @@ import X509
 
 @Suite("Local certificate authority")
 struct LocalCertificateAuthorityTests {
-    @Test func noCAUntilAsked() throws {
+    @Test func noCertificateUntilAsked() throws {
         let store = InMemoryLocalCertificateStore()
         let authority = LocalCertificateAuthority(store: store)
-        #expect(try authority.existingCA() == nil)
+        #expect(try authority.existingCertificate() == nil)
         #expect(!authority.isTrusted())
-        #expect(store.createCount == 0)
+        #expect(store.saveCount == 0)
     }
 
     @Test func caHasConstraints() throws {
         let store = InMemoryLocalCertificateStore()
         let authority = LocalCertificateAuthority(store: store)
-        let ca = try authority.ensureCA()
-        _ = try authority.ensureCA()
-        #expect(store.createCount == 1)
-        let extensions = ca.certificate.extensions
+        let ca = try authority.ensureCertificate().authority
+        _ = try authority.ensureCertificate()
+        #expect(store.saveCount == 1)
+        let extensions = ca.extensions
         #expect(try extensions.basicConstraints == .isCertificateAuthority(maxPathLength: 0))
         #expect(extensions[oid: .X509ExtensionID.basicConstraints]?.critical == true)
         let constraints = try #require(try extensions.nameConstraints)
         #expect(Array(constraints.permittedDNSDomains) == ["gantry.localhost"])
         #expect(extensions[oid: .X509ExtensionID.nameConstraints]?.critical == true)
-        #expect(ca.certificate.subject == ca.certificate.issuer)
+        #expect(ca.subject == ca.issuer)
     }
 
-    @Test func leafHasOnlyTheRequestedName() throws {
-        let authority = LocalCertificateAuthority(store: InMemoryLocalCertificateStore())
-        let ca = try authority.ensureCA()
-        let leaf = try authority.leaf(for: "API.Shop.gantry.localhost")
-        let names = try #require(try leaf.certificate.extensions.subjectAlternativeNames)
-        #expect(Array(names) == [.dnsName("api.shop.gantry.localhost")])
-        #expect(try leaf.certificate.extensions.basicConstraints == .notCertificateAuthority)
-        #expect(leaf.certificate.issuer == ca.certificate.subject)
-        #expect(ca.certificate.publicKey.isValidSignature(leaf.certificate.signature, for: leaf.certificate))
-        // The same name gives the same leaf.
-        #expect(try authority.leaf(for: "api.shop.gantry.localhost").certificate == leaf.certificate)
+    @Test func oneWildcardLeafCoversTheZone() throws {
+        let made = try LocalCertificateAuthority(store: InMemoryLocalCertificateStore()).ensureCertificate()
+        let names = try #require(try made.leaf.extensions.subjectAlternativeNames)
+        #expect(Array(names) == [.dnsName("*.gantry.localhost"), .dnsName("gantry.localhost")])
+        #expect(try made.leaf.extensions.basicConstraints == .notCertificateAuthority)
+        #expect(made.leaf.issuer == made.authority.subject)
+        #expect(made.authority.publicKey.isValidSignature(made.leaf.signature, for: made.leaf))
+        #expect(made.leaf.publicKey == Certificate.PublicKey(made.leafKey.publicKey))
+        // Apple accepts at most 825 days for a TLS server certificate.
+        let days = made.leaf.notValidAfter.timeIntervalSince(made.leaf.notValidBefore) / 86_400
+        #expect(days <= 825)
+        #expect(made.authority.notValidAfter >= made.leaf.notValidAfter)
+        let anchors = [made.authority]
+        for host in ["web.gantry.localhost", "api-shop.gantry.localhost", "gantry.localhost"] {
+            #expect(LocalCertificateAuthority.evaluate(leaf: made.leaf, ca: made.authority, host: host, anchors: anchors))
+        }
+        // The wildcard covers one label only.
+        #expect(!LocalCertificateAuthority.evaluate(leaf: made.leaf, ca: made.authority, host: "a.b.gantry.localhost", anchors: anchors))
     }
 
     @Test func trustFollowsTheDialog() throws {
@@ -54,30 +62,43 @@ struct LocalCertificateAuthorityTests {
         try authority.trust()
         #expect(authority.isTrusted())
         try authority.remove()
-        #expect(try authority.existingCA() == nil)
+        #expect(try authority.existingCertificate() == nil)
         #expect(!authority.isTrusted())
     }
 
-    @Test func nameConstraintRejectsOtherSites() throws {
+    @Test func expiredCertificateIsReplacedByANewCA() throws {
         let store = InMemoryLocalCertificateStore()
         let authority = LocalCertificateAuthority(store: store)
-        let ca = try authority.ensureCA()
-        let good = try authority.leaf(for: "web.gantry.localhost")
-        #expect(LocalCertificateAuthority.evaluate(leaf: good.certificate, ca: ca.certificate, host: "web.gantry.localhost", anchors: [ca.certificate]))
-        // A leaf for another site, signed by the same key, must fail.
-        let evil = try LocalCertificateAuthority.makeLeafCertificate(host: "example.com", key: .init(), ca: ca, now: .now)
-        #expect(!LocalCertificateAuthority.evaluate(leaf: evil, ca: ca.certificate, host: "example.com", anchors: [ca.certificate]))
+        let old = try authority.ensureCertificate(now: .now.addingTimeInterval(-900 * 86_400))
+        try store.trust(old.authority)
+        // The old leaf has expired, so macOS does not accept it.
+        #expect(!authority.isTrusted())
+        try authority.trust()
+        let new = try #require(try authority.existingCertificate())
+        #expect(new.authority.serialNumber != old.authority.serialNumber)
+        #expect(store.saveCount == 2)
+        #expect(authority.isTrusted())
+    }
+
+    @Test func nameConstraintRejectsOtherSites() throws {
+        let caKey = Certificate.PrivateKey(P256.Signing.PrivateKey())
+        let ca = try LocalCertificateAuthority.makeCACertificate(key: caKey, now: .now)
+        let good = try LocalCertificateAuthority.makeLeafCertificate(names: ["*.gantry.localhost"], key: .init(), caKey: caKey, ca: ca, now: .now)
+        #expect(LocalCertificateAuthority.evaluate(leaf: good, ca: ca, host: "web.gantry.localhost", anchors: [ca]))
+        // A leaf for another site, signed by the same CA key, must fail.
+        let evil = try LocalCertificateAuthority.makeLeafCertificate(names: ["example.com"], key: .init(), caKey: caKey, ca: ca, now: .now)
+        #expect(!LocalCertificateAuthority.evaluate(leaf: evil, ca: ca, host: "example.com", anchors: [ca]))
     }
 
     @Test(.timeLimit(.minutes(1))) func proxyServesTLSWithTheLeafOfTheName() async throws {
         let authority = LocalCertificateAuthority(store: InMemoryLocalCertificateStore())
-        let ca = try authority.ensureCA()
+        let ca = try authority.ensureCertificate().authority
         let context = try authority.makeServerContext()
         let proxy = try await LocalDomainProxy.start(port: 0, tls: context) { _ in nil }
         defer { proxy.stop() }
 
         var client = TLSConfiguration.makeClientConfiguration()
-        client.trustRoots = .certificates([try NIOSSLCertificate(bytes: try LocalCertificateAuthority.der(ca.certificate), format: .der)])
+        client.trustRoots = .certificates([try NIOSSLCertificate(bytes: try LocalCertificateAuthority.der(ca), format: .der)])
         let clientContext = try NIOSSLContext(configuration: client)
         let host = "web.gantry.localhost"
         let channel = try await ClientBootstrap(group: MultiThreadedEventLoopGroup.singleton)
