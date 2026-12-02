@@ -125,7 +125,8 @@ extension HostSession {
     func appleArchiveReader(_ volume: VolumeEndpoint, purpose: String) throws -> AppleArchiveReader {
         guard let cli = AppleContainerControl.cliPath(override: storageCLIOverride) else { throw AppleControlError.cliNotFound }
         let job = VolumeTransferPlan.streamOut(volume)
-        return try AppleArchiveReader(cli: cli, arguments: job.appleArguments(name: HelperJob.containerName(purpose)))
+        let name = HelperJob.containerName(purpose)
+        return try AppleArchiveReader(cli: cli, arguments: job.appleArguments(name: name), containerName: name)
     }
 
     /// Creates (does not start) a helper container on a Docker host. Pulls

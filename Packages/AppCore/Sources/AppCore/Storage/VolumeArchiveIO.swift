@@ -53,11 +53,13 @@ public enum ArchivePump {
 /// The stdout of a `container run` helper that writes a tar to stdout.
 public final class AppleArchiveReader: ArchiveReading, @unchecked Sendable {
     let process: StreamingProcess
+    let helper: AppleHelperCleanup
 
-    public init(cli: String, arguments: [String]) throws {
+    public init(cli: String, arguments: [String], containerName: String) throws {
         process = try StreamingProcess(
             executable: cli, arguments: arguments, environment: AppleContainerProcessRunner.environment
         )
+        helper = AppleHelperCleanup(cli: cli, name: containerName)
     }
 
     public func next() async throws -> Data? {
@@ -67,7 +69,25 @@ public final class AppleArchiveReader: ArchiveReading, @unchecked Sendable {
         return nil
     }
 
-    public func cancel() async { process.terminate() }
+    public func cancel() async {
+        process.terminate()
+        await helper.remove()
+    }
+}
+
+/// Stopping the `container run` process does not stop its VM, so a cancel
+/// also deletes the helper container by name.
+struct AppleHelperCleanup: Sendable {
+    let cli: String
+    let name: String
+
+    func remove() async {
+        // Detached: a cancelled operation must still delete its helper.
+        let (cli, name) = (self.cli, self.name)
+        await Task.detached {
+            _ = try? await ChildProcess.run(cli, ["delete", "--force", name], environment: AppleContainerProcessRunner.environment)
+        }.value
+    }
 }
 
 /// The error of a helper that failed.
