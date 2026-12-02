@@ -403,7 +403,10 @@ struct ContentView: View {
         // The choice runs after the sheet closes, so a confirmation or
         // another sheet it opens can be shown.
         .sheet(isPresented: $showingPalette, onDismiss: runPaletteChoice) {
-            CommandPaletteView(items: PaletteSource.items(model: model), recents: paletteRecents.ids, choice: $paletteChoice)
+            CommandPaletteView(
+                items: PaletteSource.items(model: model), recents: paletteRecents.ids,
+                showsAsk: AskSettings.isEnabled, choice: $paletteChoice
+            )
         }
         .destructiveConfirmation($paletteConfirm) { action, force in
             guard let hostID = paletteConfirmHost, let session = model.session(id: hostID) else { return }
@@ -414,8 +417,10 @@ struct ContentView: View {
     private func runPaletteChoice() {
         guard let choice = paletteChoice else { return }
         paletteChoice = nil
-        paletteRecents.record(choice.item.id)
-        paletteRecents.save()
+        if !choice.item.target.hasPrefix(AskPalette.prefix) {
+            paletteRecents.record(choice.item.id)
+            paletteRecents.save()
+        }
         PaletteRunner(
             model: model,
             navigate: navigate,
@@ -428,6 +433,9 @@ struct ContentView: View {
             showAddHost: { showingAddHost = true },
             openSettings: { openSettings() },
             openHostTerminal: { openWindow(id: "hostTerminal", value: $0) },
+            openAsk: { question in
+                openWindow(id: AskRequest.windowID, value: AskRequest(question: question, hostID: selection?.hostSelection?.hostID))
+            },
             confirm: { action, hostID in
                 paletteConfirmHost = hostID
                 paletteConfirm = action
@@ -789,7 +797,7 @@ struct ContentView: View {
         case .settings:
             openSettings()
         case .snapshot, .appearance, .state, .activity, .menuBarSnapshot, .debugPull, .cancelNewestOperation,
-             .debugCompose, .debugImageSearch, .containerTab:
+             .debugCompose, .debugImageSearch, .containerTab, .debugAsk:
             break
         }
     }

@@ -35,6 +35,8 @@ struct AgentSettingsView: View {
                 mcpSection
                 Divider()
                 ExplainSettingsSection()
+                Divider()
+                AskSettingsSection()
             }
             .padding(24)
             .frame(maxWidth: .infinity, alignment: .leading)

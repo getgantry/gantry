@@ -33,6 +33,9 @@ public enum AppLink: Equatable, Sendable {
     /// Debug builds only: select a tab of the open container detail by its
     /// name in lower case, for example `changes`.
     case containerTab(String)
+    /// Debug builds only: ask Gantry a question on a host and write a PNG
+    /// of the answer, the plan and the sources. Nothing in the plan runs.
+    case debugAsk(question: String, host: String?, path: String)
 
     public enum ComposeDebugAction: String, Sendable, Hashable {
         case down, pull
@@ -43,7 +46,7 @@ public enum AppLink: Equatable, Sendable {
         switch self {
         case .open, .settings: true
         case .palette, .snapshot, .state, .appearance, .activity, .menuBarSnapshot, .debugPull,
-             .cancelNewestOperation, .debugCompose, .debugImageSearch, .containerTab: false
+             .cancelNewestOperation, .debugCompose, .debugImageSearch, .containerTab, .debugAsk: false
         }
     }
 
@@ -108,6 +111,9 @@ public enum AppLink: Equatable, Sendable {
                 let source = query["source"] ?? "hub"
                 guard ["hub", "registry"].contains(source) else { return nil }
                 return .debugImageSearch(query: text, source: source, host: nonEmpty(query["host"]), path: file)
+            case "ask":
+                guard let text = nonEmpty(query["q"]), let file = query["path"], file.hasPrefix("/") else { return nil }
+                return .debugAsk(question: text, host: nonEmpty(query["host"]), path: file)
             default:
                 return nil
             }

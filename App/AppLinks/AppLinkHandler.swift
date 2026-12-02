@@ -69,6 +69,10 @@ enum AppLinkHandler {
             #if DEBUG
             NotificationCenter.default.post(name: .gantryDebugContainerTab, object: name)
             #endif
+        case .debugAsk(let question, let host, let path):
+            #if DEBUG
+            DebugActivity.snapshotAsk(question, host: host, to: URL(fileURLWithPath: path))
+            #endif
         }
     }
 
@@ -252,6 +256,43 @@ enum DebugActivity {
             let size = hosting.fittingSize
             let window = NSWindow(
                 contentRect: NSRect(x: -10_000, y: -10_000, width: size.width, height: size.height),
+                styleMask: [.borderless], backing: .buffered, defer: false
+            )
+            window.contentView = hosting
+            window.orderFrontRegardless()
+            try? await Task.sleep(for: .milliseconds(500))
+            hosting.layoutSubtreeIfNeeded()
+            window.display()
+            if let rep = hosting.bitmapImageRepForCachingDisplay(in: hosting.bounds) {
+                hosting.cacheDisplay(in: hosting.bounds, to: rep)
+                try? rep.representation(using: .png, properties: [:])?.write(to: url)
+            }
+            window.orderOut(nil)
+        }
+    }
+
+    /// Asks a question on a host and draws the panel off screen. The plan
+    /// does not run.
+    static func snapshotAsk(_ question: String, host: String?, to url: URL) {
+        guard let model = LiveFleet.model,
+              let hostID = AppLink.resolveHost(host, in: model.sessions.map { ($0.id, $0.host.name) }) else { return }
+        let choice = AskHostChoice()
+        choice.hostID = hostID
+        let controller = AskFactory.controller(model: model, choice: choice)
+        controller.question = question
+        controller.refreshAvailability()
+        controller.ask()
+        Task {
+            await controller.wait()
+            let hosting = NSHostingView(
+                rootView: AskPanel(controller: controller, choice: choice)
+                    .environment(model)
+                    .frame(width: 640, height: 560)
+                    .background(Color(nsColor: .windowBackgroundColor))
+            )
+            hosting.frame = NSRect(x: 0, y: 0, width: 640, height: 560)
+            let window = NSWindow(
+                contentRect: NSRect(x: -10_000, y: -10_000, width: 640, height: 560),
                 styleMask: [.borderless], backing: .buffered, defer: false
             )
             window.contentView = hosting

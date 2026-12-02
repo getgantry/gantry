@@ -99,6 +99,13 @@ struct GantryApp: App {
         }
         .defaultSize(width: 600, height: 620)
 
+        // Ask Gantry: one window per question and host.
+        WindowGroup(id: AskRequest.windowID, for: AskRequest.self) { $request in
+            AskGantryWindow(request: request)
+                .environment(model)
+        }
+        .defaultSize(width: 640, height: 560)
+
         WindowGroup(id: ExplainTerminalRequest.windowID, for: ExplainTerminalRequest.self) { $request in
             ExplainTerminalWindow(request: request)
                 .environment(model)

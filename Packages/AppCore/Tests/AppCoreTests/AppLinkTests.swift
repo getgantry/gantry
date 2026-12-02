@@ -60,6 +60,11 @@ struct AppLinkTests {
         #expect(parse("gantry://debug/tab?name=Changes") == .containerTab("changes"))
         #expect(parse("gantry://debug/tab?name=changes")?.closesPalette == false)
         #expect(parse("gantry://debug/tab") == nil)
+        #expect(parse("gantry://debug/ask?q=stop%20web&host=Apple&path=/tmp/a.png")
+            == .debugAsk(question: "stop web", host: "Apple", path: "/tmp/a.png"))
+        #expect(parse("gantry://debug/ask?q=x&path=/tmp/a.png")?.closesPalette == false)
+        #expect(parse("gantry://debug/ask?path=/tmp/a.png") == nil)
+        #expect(parse("gantry://debug/ask?q=x&path=a.png") == nil)
     }
 
     @Test func placesClosePaletteButPaletteAndDebugLinksKeepIt() {
