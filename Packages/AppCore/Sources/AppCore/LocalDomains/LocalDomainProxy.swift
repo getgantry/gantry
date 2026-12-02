@@ -107,7 +107,9 @@ public final class LocalDomainProxy: Sendable {
                         }
                         group.addTask { try? await handle(connection, lookup: lookup) }
                     }
-                } catch {}
+                } catch {
+                    // The listener closed: stop the open connections below.
+                }
                 group.cancelAll()
             }
         }
@@ -165,7 +167,9 @@ public final class LocalDomainProxy: Sendable {
                         while let buffer = try await iterator.next() {
                             try await remoteOutbound.write(buffer)
                         }
-                    } catch {}
+                    } catch {
+                        // The client went away: finish the upstream side below.
+                    }
                     remoteOutbound.finish()
                     try await group.waitForAll()
                 }

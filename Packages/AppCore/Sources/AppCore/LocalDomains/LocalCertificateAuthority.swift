@@ -330,7 +330,11 @@ public struct KeychainLocalCertificateStore: LocalCertificateStore {
             ]
         ]
         var error: Unmanaged<CFError>?
-        guard let key = SecKeyCreateRandomKey(attributes as CFDictionary, &error) else {
+        // The proxy signs a leaf for each new name without a prompt, so the key
+        // has no user-presence control. It cannot be exported, and the CA name
+        // constraint limits it to gantry.localhost.
+        guard let key = SecKeyCreateRandomKey(attributes as CFDictionary, &error) else { // NOSONAR
+
             let status = error.map { OSStatus(CFErrorGetCode($0.takeRetainedValue())) } ?? errSecParam
             throw LocalCertificateError.keychain(status)
         }

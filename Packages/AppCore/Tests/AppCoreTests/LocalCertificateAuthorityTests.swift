@@ -94,7 +94,9 @@ struct LocalCertificateAuthorityTests {
             var text = ""
             do {
                 for try await buffer in inbound { text += String(buffer: buffer) }
-            } catch {}
+            } catch {
+                // A TLS close without close_notify ends the read: keep the text.
+            }
             return text
         }
         // The handshake passed hostname verification, and the proxy answered.

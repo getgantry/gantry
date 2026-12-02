@@ -26,7 +26,9 @@ private final class TestUpstream: Sendable {
                         for try await connection in inbound {
                             group.addTask { try? await Self.serve(connection) }
                         }
-                    } catch {}
+                    } catch {
+                        // The test closed the upstream listener.
+                    }
                 }
             }
         }
