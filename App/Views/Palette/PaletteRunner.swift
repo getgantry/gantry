@@ -94,7 +94,7 @@ enum PaletteSource {
             kind: .host, title: host.name, hostID: host.id, target: "host",
             status: session.accessibilityStatus, isActive: connected, systemImage: host.badgeSystemImage
         )]
-        items += HostSection.sections(for: host, clusters: session.supportsClusters).map { section in
+        items += HostSection.sections(for: host, clusters: session.supportsClusters, models: session.supportsModels).map { section in
             PaletteItem(kind: .section, title: section.title, hostID: host.id, hostName: host.name,
                         target: section.rawValue, systemImage: section.systemImage)
         }

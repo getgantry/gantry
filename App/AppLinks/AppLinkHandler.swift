@@ -110,6 +110,8 @@ enum AppLinkItem {
             return session.machines.first { same($0.id) }.map { .machine($0.id) }
         case .clusters:
             return session.clusters.first { same($0.name) }.map { .cluster($0.name) }
+        case .models:
+            return session.models.first { same($0.id) || same($0.reference) || same($0.displayName) }.map { .model($0.id) }
         case .system:
             return .appleSystem(item)
         default:

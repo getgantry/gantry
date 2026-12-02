@@ -39,6 +39,8 @@ public struct DestructiveAction: Identifiable, Equatable, Sendable {
         case updateContainer
         /// Remove a container and make it again with new limits.
         case recreateContainer
+        /// Remove a local model of Docker Model Runner (spec 030).
+        case removeModel
     }
 
     /// What else happens when the action runs.
@@ -102,7 +104,7 @@ public struct DestructiveAction: Identifiable, Equatable, Sendable {
     /// Whether `engine` can force this kind of action.
     public static func supportsForce(_ kind: Kind, engine: Engine) -> Bool {
         switch kind {
-        case .removeContainer, .removeImage: true
+        case .removeContainer, .removeImage, .removeModel: true
         case .removeVolume: engine == .docker
         default: false
         }
@@ -220,6 +222,11 @@ public struct DestructiveAction: Identifiable, Equatable, Sendable {
     /// Updates a container to the new image of its tag; `targets` holds its id.
     public static func updateContainer(_ container: ContainerSummary) -> DestructiveAction {
         DestructiveAction(kind: .updateContainer, targets: [container.id], names: [container.displayName])
+    }
+
+    /// Removes a Docker Model Runner model; `targets` holds the reference.
+    public static func removeModel(_ model: ModelRunnerModel) -> DestructiveAction {
+        DestructiveAction(kind: .removeModel, targets: [model.reference], names: [model.displayName], forceAvailable: true)
     }
 
     /// Removes the Gantry build records of a host; `targets` holds the host id.

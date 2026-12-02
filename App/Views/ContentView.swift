@@ -8,6 +8,7 @@ enum HostSection: String, Hashable, CaseIterable, Identifiable {
     case containers
     case images
     case builds
+    case models
     case volumes
     case networks
     case machines
@@ -23,6 +24,7 @@ enum HostSection: String, Hashable, CaseIterable, Identifiable {
         case .containers: String(localized: "Containers")
         case .images: String(localized: "Images")
         case .builds: String(localized: "Builds")
+        case .models: String(localized: "Models")
         case .volumes: String(localized: "Volumes")
         case .networks: String(localized: "Networks")
         case .machines: String(localized: "Machines")
@@ -38,6 +40,7 @@ enum HostSection: String, Hashable, CaseIterable, Identifiable {
         case .containers: "shippingbox"
         case .images: "square.stack.3d.up"
         case .builds: "hammer"
+        case .models: "brain"
         case .volumes: "externaldrive"
         case .networks: "network"
         case .machines: "cube.transparent"
@@ -51,20 +54,22 @@ enum HostSection: String, Hashable, CaseIterable, Identifiable {
     /// sidebar instead of leaving an empty detail column.
     var isFullWidth: Bool {
         switch self {
-        case .overview, .builds, .hostFiles, .system: true
+        case .overview, .builds, .models, .hostFiles, .system: true
         default: false
         }
     }
 
     /// Sections shown for a host: SFTP-backed host file browsing exists only
     /// for SSH hosts; `container machine` exists only for apple/container, and
-    /// `container cluster` only when its CLI is 1.5 or later.
-    static func sections(for host: DockerHost, clusters: Bool = false) -> [HostSection] {
+    /// `container cluster` only when its CLI is 1.5 or later; Models only on
+    /// Docker hosts where Docker Model Runner answered.
+    static func sections(for host: DockerHost, clusters: Bool = false, models: Bool = false) -> [HostSection] {
         allCases.filter { section in
             switch section {
             case .hostFiles: host.isSSH
             case .machines: host.isAppleContainer
             case .clusters: host.isAppleContainer && clusters
+            case .models: !host.isAppleContainer && models
             case .system: host.isAppleContainer
             default: true
             }
@@ -123,6 +128,8 @@ enum DetailSelection: Hashable {
     case volume(String)
     case network(String)
     case machine(String)
+    /// A Docker Model Runner model, by its id (digest).
+    case model(String)
     case cluster(String)
     case appleSystem(String)
     /// Several items of one list; the detail column shows a summary.
@@ -132,7 +139,7 @@ enum DetailSelection: Hashable {
     var resourceID: String? {
         switch self {
         case .container(let id), .image(let id), .volume(let id), .network(let id),
-             .machine(let id), .cluster(let id):
+             .machine(let id), .cluster(let id), .model(let id):
             id
         case .appleSystem, .many:
             nil
@@ -522,6 +529,7 @@ struct ContentView: View {
         case .network: return session.networks.map(\.id)
         case .machine: return session.machines.map(\.id)
         case .cluster: return session.clusters.map(\.name)
+        case .model: return session.models.map(\.id)
         case .appleSystem: return []
         case .many(let resource, _): return bulkIDs(resource, in: session)
         }
@@ -665,7 +673,7 @@ struct ContentView: View {
 
             ForEach(model.sessions) { session in
                 Section(isExpanded: expansionBinding(for: session.host.id)) {
-                    ForEach(HostSection.sections(for: session.host, clusters: session.supportsClusters)) { section in
+                    ForEach(HostSection.sections(for: session.host, clusters: session.supportsClusters, models: session.supportsModels)) { section in
                         Label(section.title, systemImage: section.systemImage)
                             .tag(SidebarItem.host(SidebarSelection(hostID: session.host.id, section: section)))
                     }
@@ -856,6 +864,8 @@ struct ContentView: View {
             ImageListView(session: session, selection: imageSelectionBinding)
         case .builds:
             BuildHistoryView(session: session)
+        case .models:
+            ModelsView(session: session, selection: modelSelectionBinding)
         case .volumes:
             VolumeListView(session: session, selection: volumeSelectionBinding)
         case .networks:
@@ -969,6 +979,9 @@ struct ContentView: View {
             }
         case .appleSystem(let pane):
             AppleSystemDetailView(paneID: pane, session: session)
+        case .model:
+            // The Models section is full width and shows its own detail.
+            nothingSelected
         case .many(let resource, let ids):
             BulkSummaryView(session: session, resource: resource, ids: ids)
         }
@@ -1006,6 +1019,13 @@ struct ContentView: View {
         Binding(
             get: { detailSelection?.ids(for: .networks) ?? [] },
             set: { detailSelection = .from($0, resource: .networks) }
+        )
+    }
+
+    private var modelSelectionBinding: Binding<String?> {
+        Binding(
+            get: { if case .model(let id) = detailSelection { id } else { nil } },
+            set: { detailSelection = $0.map(DetailSelection.model) }
         )
     }
 

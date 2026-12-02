@@ -5,7 +5,7 @@ import Foundation
 /// Wraps a `DockerTransport` (unix socket or SSH dial-stdio), handles API
 /// version negotiation, JSON decoding and uniform error mapping.
 public actor DockerClient {
-    private let transport: DockerTransport
+    let transport: DockerTransport
     private var versionPrefix = "/v1.47"
     private let decoder = JSONDecoder()
 

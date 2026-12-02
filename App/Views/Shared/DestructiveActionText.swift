@@ -34,6 +34,7 @@ enum DestructiveActionText {
         case .clearBuildHistory: return String(localized: "Clear the build history of “\(name)”?")
         case .updateContainer: return String(localized: "Update “\(name)” to the new image?")
         case .recreateContainer: return String(localized: "Recreate “\(name)” with the new resources?")
+        case .removeModel: return String(localized: "Remove model “\(name)”?")
         }
     }
 
@@ -86,7 +87,7 @@ enum DestructiveActionText {
 
     static func confirmLabel(_ action: DestructiveAction) -> String {
         switch action.kind {
-        case .removeContainer, .removeImage, .removeVolume, .removeNetwork: String(localized: "Remove")
+        case .removeContainer, .removeImage, .removeVolume, .removeNetwork, .removeModel: String(localized: "Remove")
         case .deleteMachine, .deleteCluster, .deleteDomain, .deleteKubeResource: String(localized: "Delete")
         case .forgetCredential: String(localized: "Forget")
         case .deleteSecret: String(localized: "Delete")
@@ -152,6 +153,8 @@ enum DestructiveActionText {
             String(localized: "Gantry pulls the new image, removes the container and makes it again with the same settings. A running container restarts. Data that is not in a volume is lost.")
         case .recreateContainer:
             String(localized: "apple/container cannot change a container that exists. Gantry removes the container and makes it again with the new values. The container restarts. Data that is not in a volume is lost.")
+        case .removeModel:
+            String(localized: "Docker Model Runner deletes the model files from this host. Force Remove also deletes a model that has more tags.")
         case .stopGroup, .restartGroup, .cancelClusterCreation: nil
         }
     }

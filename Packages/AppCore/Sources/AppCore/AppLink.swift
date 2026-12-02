@@ -51,7 +51,7 @@ public enum AppLink: Equatable, Sendable {
     public static let globalTargets: Set<String> = ["dashboard", "kubernetes", "usage"]
     /// Host section names, the same as `HostSection.rawValue` in the app.
     public static let sectionTargets: Set<String> = [
-        "overview", "containers", "images", "builds", "volumes", "networks",
+        "overview", "containers", "images", "builds", "models", "volumes", "networks",
         "machines", "clusters", "hostFiles", "system",
     ]
 
