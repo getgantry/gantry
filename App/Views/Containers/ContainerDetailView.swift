@@ -25,6 +25,7 @@ struct ContainerDetailView: View {
         case files = "Files"
         case changes = "Changes"
         case processes = "Processes"
+        case checkpoints = "Checkpoints"
         case inspect = "Inspect"
         var id: String { rawValue }
 
@@ -37,6 +38,7 @@ struct ContainerDetailView: View {
             case .files: String(localized: "Files")
             case .changes: String(localized: "Changes")
             case .processes: String(localized: "Processes")
+            case .checkpoints: String(localized: "Checkpoints")
             case .inspect: String(localized: "Inspect")
             }
         }
@@ -44,9 +46,16 @@ struct ContainerDetailView: View {
 
     private var isRunning: Bool { container.state.isRunning }
 
-    /// The tabs that the host supports: Apple hosts have no file changes.
+    /// The tabs that the host supports: Apple hosts have no file changes,
+    /// and checkpoints need an experimental Docker daemon.
     private var visibleTabs: [DetailTab] {
-        DetailTab.allCases.filter { $0 != .changes || session.host.capabilities.containerChanges }
+        DetailTab.allCases.filter { tab in
+            switch tab {
+            case .changes: session.host.capabilities.containerChanges
+            case .checkpoints: session.checkpointSupport.isSupported
+            default: true
+            }
+        }
     }
 
     /// The selected tab, or Overview when this host does not have it: the
@@ -292,6 +301,8 @@ struct ContainerDetailView: View {
             ContainerChangesView(session: session, container: container)
         case .processes:
             ProcessesView(session: session, container: container)
+        case .checkpoints:
+            ContainerCheckpointsView(session: session, container: container)
         case .inspect:
             InspectJSONView {
                 await session.rawInspectContainer(id: container.id)

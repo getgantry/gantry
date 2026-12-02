@@ -9080,6 +9080,178 @@
         }
       }
     },
+    "A checkpoint with this name exists.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A checkpoint with this name exists."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вече има контролна точка с това име."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrolní bod s tímto názvem již existuje."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der findes allerede et checkpoint med dette navn."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Checkpoint mit diesem Namen existiert bereits."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Υπάρχει ήδη σημείο ελέγχου με αυτό το όνομα."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ya existe un punto de control con este nombre."
+          }
+        },
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selle nimega kontrollpunkt on juba olemas."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tämänniminen tarkistuspiste on jo olemassa."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un point de contrôle portant ce nom existe déjà."
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrolna točka s tim nazivom već postoji."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Már létezik ilyen nevű ellenőrzőpont."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esiste già un checkpoint con questo nome."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrolinis taškas tokiu pavadinimu jau yra."
+          }
+        },
+        "lv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrolpunkts ar šādu nosaukumu jau pastāv."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Det finnes allerede et sjekkpunkt med dette navnet."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Er bestaat al een checkpoint met deze naam."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Punkt kontrolny o tej nazwie już istnieje."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Já existe um ponto de controlo com este nome."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Există deja un punct de control cu acest nume."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Контрольная точка с таким именем уже есть."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrolný bod s týmto názvom už existuje."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrolna točka s tem imenom že obstaja."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Контролна тачка са тим називом већ постоји."
+          }
+        },
+        "sr-Latn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrolna tačka sa tim nazivom već postoji."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Det finns redan en kontrollpunkt med det här namnet."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Контрольна точка з такою назвою вже існує."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已存在同名检查点。"
+          }
+        }
+      }
+    },
     "A cluster named “%@” already exists.": {
       "localizations": {
         "en": {
@@ -11488,6 +11660,350 @@
         }
       }
     },
+    "CRIU could not save or restore the container.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CRIU could not save or restore the container."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CRIU не успя да запише или възстанови контейнера."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CRIU nemohl uložit ani obnovit kontejner."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CRIU kunne ikke gemme eller gendanne containeren."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CRIU konnte den Container nicht sichern oder wiederherstellen."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το CRIU δεν μπόρεσε να αποθηκεύσει ή να επαναφέρει το κοντέινερ."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CRIU no ha podido guardar ni restaurar el contenedor."
+          }
+        },
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CRIU ei saanud konteinerit salvestada ega taastada."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CRIU ei voinut tallentaa tai palauttaa konttia."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CRIU n’a pas pu enregistrer ni restaurer le conteneur."
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CRIU nije mogao spremiti ni vratiti kontejner."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A CRIU nem tudta menteni vagy visszaállítani a konténert."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CRIU non è riuscito a salvare o ripristinare il container."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CRIU nepavyko įrašyti ar atkurti konteinerio."
+          }
+        },
+        "lv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CRIU nevarēja saglabāt vai atjaunot konteineru."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CRIU kunne ikke lagre eller gjenopprette containeren."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CRIU kan de container niet bewaren of herstellen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CRIU nie mógł zapisać ani przywrócić kontenera."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O CRIU não conseguiu guardar nem restaurar o contentor."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CRIU nu a putut salva sau restaura containerul."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CRIU не удалось сохранить или восстановить контейнер."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CRIU nemohol uložiť ani obnoviť kontajner."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CRIU ni mogel shraniti ali obnoviti vsebnika."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CRIU није могао да сачува ни да врати контејнер."
+          }
+        },
+        "sr-Latn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CRIU nije mogao da sačuva ni da vrati kontejner."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CRIU kunde inte spara eller återställa containern."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CRIU не вдалося зберегти або відновити контейнер."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CRIU 无法保存或恢复容器。"
+          }
+        }
+      }
+    },
+    "CRIU is not installed on the Docker host. Install the criu package on the host, then try again.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CRIU is not installed on the Docker host. Install the criu package on the host, then try again."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CRIU не е инсталиран на хоста на Docker. Инсталирайте пакета criu на хоста и опитайте отново."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Na hostiteli Dockeru není nainstalován CRIU. Nainstalujte na hostitele balíček criu a zkuste to znovu."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CRIU er ikke installeret på Docker-værten. Installer pakken criu på værten, og prøv igen."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CRIU ist auf dem Docker-Host nicht installiert. Installiere das Paket criu auf dem Host und versuche es dann erneut."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το CRIU δεν είναι εγκατεστημένο στον host του Docker. Εγκαταστήστε το πακέτο criu στον host και δοκιμάστε ξανά."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CRIU no está instalado en el host de Docker. Instala el paquete criu en el host y vuelve a intentarlo."
+          }
+        },
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CRIU pole Dockeri hostis installitud. Installige hostis pakett criu ja proovige uuesti."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CRIU:ta ei ole asennettu Docker-isännälle. Asenna criu-paketti isännälle ja yritä uudelleen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CRIU n’est pas installé sur l’hôte Docker. Installez le paquet criu sur l’hôte, puis réessayez."
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CRIU nije instaliran na Docker hostu. Instalirajte paket criu na host, a zatim pokušajte ponovno."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A CRIU nincs telepítve a Docker-gazdagépen. Telepítse a criu csomagot a gazdagépre, majd próbálja újra."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CRIU non è installato sull’host Docker. Installa il pacchetto criu sull’host, quindi riprova."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CRIU neįdiegtas Docker serveryje. Įdiekite paketą criu serveryje ir bandykite dar kartą."
+          }
+        },
+        "lv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CRIU nav instalēts Docker resursdatorā. Instalējiet resursdatorā pakotni criu un mēģiniet vēlreiz."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CRIU er ikke installert på Docker-verten. Installer pakken criu på verten, og prøv igjen."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CRIU is niet geïnstalleerd op de Docker-host. Installeer het pakket criu op de host en probeer het opnieuw."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CRIU nie jest zainstalowany na hoście Dockera. Zainstaluj pakiet criu na hoście i spróbuj ponownie."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O CRIU não está instalado no host Docker. Instale o pacote criu no host e tente novamente."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CRIU nu este instalat pe gazda Docker. Instalați pachetul criu pe gazdă, apoi încercați din nou."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CRIU не установлен на хосте Docker. Установите пакет criu на хост и повторите попытку."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Na hostiteľovi Dockeru nie je nainštalovaný CRIU. Nainštalujte na hostiteľa balík criu a skúste to znova."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CRIU ni nameščen na gostitelju Docker. Na gostitelja namestite paket criu in poskusite znova."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CRIU није инсталиран на Docker хосту. Инсталирајте пакет criu на хост, па покушајте поново."
+          }
+        },
+        "sr-Latn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CRIU nije instaliran na Docker hostu. Instalirajte paket criu na host, pa pokušajte ponovo."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CRIU är inte installerat på Docker-värden. Installera paketet criu på värden och försök igen."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CRIU не інстальовано на хості Docker. Інсталюйте пакет criu на хост і спробуйте ще раз."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Docker 主机上未安装 CRIU。请在主机上安装 criu 软件包，然后重试。"
+          }
+        }
+      }
+    },
     "Gantry could not inspect the image, so the file also repeats the image defaults.": {
       "localizations": {
         "en": {
@@ -11828,6 +12344,178 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gantry 无法读取容器的检查数据。"
+          }
+        }
+      }
+    },
+    "Only a running container can be saved to a checkpoint.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only a running container can be saved to a checkpoint."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Само работещ контейнер може да се запише в контролна точка."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Do kontrolního bodu lze uložit jen spuštěný kontejner."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kun en kørende container kan gemmes i et checkpoint."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur ein laufender Container kann in einem Checkpoint gesichert werden."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Μόνο ένα κοντέινερ σε εκτέλεση μπορεί να αποθηκευτεί σε σημείο ελέγχου."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo un contenedor en ejecución se puede guardar en un punto de control."
+          }
+        },
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrollpunkti saab salvestada ainult töötava konteineri."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vain käynnissä olevan kontin voi tallentaa tarkistuspisteeseen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seul un conteneur en cours d’exécution peut être enregistré dans un point de contrôle."
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Samo pokrenuti kontejner može se spremiti u kontrolnu točku."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Csak futó konténer menthető ellenőrzőpontba."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo un container in esecuzione può essere salvato in un checkpoint."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Į kontrolinį tašką galima įrašyti tik veikiantį konteinerį."
+          }
+        },
+        "lv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrolpunktā var saglabāt tikai darbojošos konteineru."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bare en container som kjører, kan lagres i et sjekkpunkt."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alleen een actieve container kan in een checkpoint worden bewaard."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "W punkcie kontrolnym można zapisać tylko działający kontener."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apenas um contentor em execução pode ser guardado num ponto de controlo."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doar un container care rulează poate fi salvat într-un punct de control."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В контрольную точку можно сохранить только работающий контейнер."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Do kontrolného bodu možno uložiť iba spustený kontajner."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "V kontrolno točko je mogoče shraniti samo vsebnik, ki se izvaja."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Само покренут контејнер може да се сачува у контролну тачку."
+          }
+        },
+        "sr-Latn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Samo pokrenut kontejner može da se sačuva u kontrolnu tačku."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Endast en container som körs kan sparas i en kontrollpunkt."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Зберегти в контрольну точку можна лише запущений контейнер."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "只有正在运行的容器才能保存到检查点。"
           }
         }
       }
@@ -12516,6 +13204,178 @@
           "stringUnit": {
             "state": "translated",
             "value": "该容器使用容器 %@ 的网络，但该容器不在导出范围内。"
+          }
+        }
+      }
+    },
+    "The Docker daemon is not in experimental mode. Checkpoints need experimental mode.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Docker daemon is not in experimental mode. Checkpoints need experimental mode."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Демонът на Docker не е в експериментален режим. Контролните точки изискват експериментален режим."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Démon Dockeru neběží v experimentálním režimu. Kontrolní body experimentální režim vyžadují."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Docker-daemonen er ikke i eksperimentel tilstand. Checkpoints kræver eksperimentel tilstand."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Docker-Daemon ist nicht im experimentellen Modus. Checkpoints brauchen den experimentellen Modus."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ο daemon του Docker δεν είναι σε πειραματική λειτουργία. Τα σημεία ελέγχου χρειάζονται πειραματική λειτουργία."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El daemon de Docker no está en modo experimental. Los puntos de control necesitan el modo experimental."
+          }
+        },
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dockeri deemon ei ole eksperimentaalrežiimis. Kontrollpunktid vajavad eksperimentaalrežiimi."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Docker-daemon ei ole kokeellisessa tilassa. Tarkistuspisteet vaativat kokeellisen tilan."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le daemon Docker n’est pas en mode expérimental. Les points de contrôle nécessitent le mode expérimental."
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Docker daemon nije u eksperimentalnom načinu rada. Kontrolne točke zahtijevaju eksperimentalni način rada."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Docker-démon nem kísérleti módban fut. Az ellenőrzőpontokhoz kísérleti mód kell."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il daemon Docker non è in modalità sperimentale. I checkpoint richiedono la modalità sperimentale."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Docker tarnyba neveikia eksperimentiniu režimu. Kontroliniams taškams reikia eksperimentinio režimo."
+          }
+        },
+        "lv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Docker dēmons nav eksperimentālajā režīmā. Kontrolpunktiem ir nepieciešams eksperimentālais režīms."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Docker-daemonen er ikke i eksperimentell modus. Sjekkpunkter krever eksperimentell modus."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De Docker-daemon staat niet in experimentele modus. Checkpoints vereisen de experimentele modus."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Demon Dockera nie działa w trybie eksperymentalnym. Punkty kontrolne wymagają trybu eksperymentalnego."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O daemon Docker não está em modo experimental. Os pontos de controlo requerem o modo experimental."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daemonul Docker nu este în mod experimental. Punctele de control necesită modul experimental."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Демон Docker не в экспериментальном режиме. Для контрольных точек нужен экспериментальный режим."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Démon Dockeru nebeží v experimentálnom režime. Kontrolné body vyžadujú experimentálny režim."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Demon Docker ni v preizkusnem načinu. Kontrolne točke potrebujejo preizkusni način."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Docker демон није у експерименталном режиму. Контролне тачке захтевају експериментални режим."
+          }
+        },
+        "sr-Latn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Docker demon nije u eksperimentalnom režimu. Kontrolne tačke zahtevaju eksperimentalni režim."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Docker-daemonen är inte i experimentellt läge. Kontrollpunkter kräver experimentellt läge."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Демон Docker не в експериментальному режимі. Для контрольних точок потрібен експериментальний режим."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Docker 守护进程未处于实验模式。检查点需要实验模式。"
           }
         }
       }
@@ -29248,6 +30108,178 @@
         }
       }
     },
+    "Type a name for the checkpoint.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type a name for the checkpoint."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Въведете име за контролната точка."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zadejte název kontrolního bodu."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skriv et navn til checkpointet."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gib einen Namen für den Checkpoint ein."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Πληκτρολογήστε ένα όνομα για το σημείο ελέγχου."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escribe un nombre para el punto de control."
+          }
+        },
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sisestage kontrollpunkti nimi."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kirjoita tarkistuspisteen nimi."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saisissez un nom pour le point de contrôle."
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upišite naziv kontrolne točke."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adjon nevet az ellenőrzőpontnak."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Digita un nome per il checkpoint."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Įveskite kontrolinio taško pavadinimą."
+          }
+        },
+        "lv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ierakstiet kontrolpunkta nosaukumu."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skriv inn et navn på sjekkpunktet."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Typ een naam voor het checkpoint."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wpisz nazwę punktu kontrolnego."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Introduza um nome para o ponto de controlo."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Introduceți un nume pentru punctul de control."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Введите имя контрольной точки."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zadajte názov kontrolného bodu."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vnesite ime kontrolne točke."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Унесите назив контролне тачке."
+          }
+        },
+        "sr-Latn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unesite naziv kontrolne tačke."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skriv ett namn på kontrollpunkten."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Введіть назву контрольної точки."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请输入检查点名称。"
+          }
+        }
+      }
+    },
     "Update %@": {
       "localizations": {
         "en": {
@@ -29760,6 +30792,178 @@
           "stringUnit": {
             "state": "translated",
             "value": "Используйте буквы, цифры, «_», «.» и «-», первый символ — буква или цифра."
+          }
+        }
+      }
+    },
+    "Use letters, digits, “_”, “.” and “-”. Start with a letter or a digit.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use letters, digits, “_”, “.” and “-”. Start with a letter or a digit."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Използвайте букви, цифри, „_“, „.“ и „-“. Започнете с буква или цифра."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Použijte písmena, číslice, „_“, „.“ a „-“. Začněte písmenem nebo číslicí."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brug bogstaver, tal, “_”, “.” og “-”. Start med et bogstav eller et tal."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verwende Buchstaben, Ziffern, „_“, „.“ und „-“. Beginne mit einem Buchstaben oder einer Ziffer."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Χρησιμοποιήστε γράμματα, ψηφία, «_», «.» και «-». Ξεκινήστε με γράμμα ή ψηφίο."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usa letras, dígitos, “_”, “.” y “-”. Empieza con una letra o un dígito."
+          }
+        },
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kasutage tähti, numbreid ning märke „_“, „.“ ja „-“. Alustage tähe või numbriga."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Käytä kirjaimia, numeroita sekä merkkejä ”_”, ”.” ja ”-”. Aloita kirjaimella tai numerolla."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utilisez des lettres, des chiffres, « _ », « . » et « - ». Commencez par une lettre ou un chiffre."
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koristite slova, znamenke, „_”, „.” i „-”. Počnite slovom ili znamenkom."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Használjon betűket, számjegyeket, valamint a „_”, „.” és „-” karaktert. Betűvel vagy számjeggyel kezdje."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usa lettere, cifre, “_”, “.” e “-”. Inizia con una lettera o una cifra."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Naudokite raides, skaitmenis, „_“, „.“ ir „-“. Pradėkite raide arba skaitmeniu."
+          }
+        },
+        "lv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Izmantojiet burtus, ciparus, „_”, „.” un „-”. Sāciet ar burtu vai ciparu."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bruk bokstaver, sifre, «_», «.» og «-». Start med en bokstav eller et siffer."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gebruik letters, cijfers, “_”, “.” en “-”. Begin met een letter of een cijfer."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Używaj liter, cyfr, „_”, „.” i „-”. Zacznij od litery lub cyfry."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utilize letras, algarismos, “_”, “.” e “-”. Comece com uma letra ou um algarismo."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folosiți litere, cifre, „_”, „.” și „-”. Începeți cu o literă sau o cifră."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Используйте буквы, цифры, «_», «.» и «-». Первый символ — буква или цифра."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Použite písmená, číslice, „_“, „.“ a „-“. Začnite písmenom alebo číslicou."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uporabite črke, števke, „_“, „.“ in „-“. Začnite s črko ali števko."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Користите слова, цифре, „_“, „.“ и „-“. Почните словом или цифром."
+          }
+        },
+        "sr-Latn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koristite slova, cifre, „_“, „.“ i „-“. Počnite slovom ili cifrom."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Använd bokstäver, siffror, ”_”, ”.” och ”-”. Börja med en bokstav eller en siffra."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Використовуйте літери, цифри, «_», «.» і «-». Перший символ — літера або цифра."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请使用字母、数字、“_”、“.”和“-”，并以字母或数字开头。"
           }
         }
       }

@@ -34,6 +34,7 @@ enum DestructiveActionText {
         case .clearBuildHistory: return String(localized: "Clear the build history of “\(name)”?")
         case .updateContainer: return String(localized: "Update “\(name)” to the new image?")
         case .recreateContainer: return String(localized: "Recreate “\(name)” with the new resources?")
+        case .deleteCheckpoint: return String(localized: "Delete checkpoint “\(name)”?")
         }
     }
 
@@ -104,6 +105,7 @@ enum DestructiveActionText {
         case .clearBuildHistory: String(localized: "Clear History")
         case .updateContainer: String(localized: "Update")
         case .recreateContainer: String(localized: "Recreate")
+        case .deleteCheckpoint: String(localized: "Delete")
         }
     }
 
@@ -152,6 +154,8 @@ enum DestructiveActionText {
             String(localized: "Gantry pulls the new image, removes the container and makes it again with the same settings. A running container restarts. Data that is not in a volume is lost.")
         case .recreateContainer:
             String(localized: "apple/container cannot change a container that exists. Gantry removes the container and makes it again with the new values. The container restarts. Data that is not in a volume is lost.")
+        case .deleteCheckpoint:
+            String(localized: "The saved state of the container is deleted. The container does not change.")
         case .stopGroup, .restartGroup, .cancelClusterCreation: nil
         }
     }

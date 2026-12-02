@@ -30,6 +30,8 @@ public final class HostSession: Identifiable {
     /// `container machine` environments (apple/container 1.0+); empty elsewhere.
     public private(set) var machines: [ContainerMachine] = []
     public private(set) var info: SystemInfo?
+    /// Whether this host can make container checkpoints; set after `/info`.
+    public internal(set) var checkpointSupport: CheckpointSupport = .unknown
 
     /// Why the last machine listing failed; nil after a listing that worked.
     /// Lets the Machines section tell "no machines" from "cannot list them".
@@ -925,6 +927,7 @@ public final class HostSession: Identifiable {
         if let value = await volumesResult { volumes = value }
         if let value = await networksResult { networks = value }
         if let value = await infoResult { info = value }
+        await refreshCheckpointSupport()
 
         if supportsMachines { await refreshMachines() }
         if host.isAppleContainer {

@@ -95,6 +95,10 @@ public struct HostCapabilities: Hashable, Sendable {
     /// engine that can start a sidecar sharing the target's namespaces;
     /// apple/container gives each container its own VM and cannot.
     public var debugShell: Bool
+    /// Container checkpoints with CRIU. Docker shows them only when the daemon
+    /// is in experimental mode (see `CheckpointSupport`); apple/container has
+    /// no checkpoint or restore command.
+    public var checkpoints: Bool
 
     /// Docker engine: everything on.
     public static let docker = HostCapabilities(
@@ -109,7 +113,8 @@ public struct HostCapabilities: Hashable, Sendable {
         imageHistory: true,
         containerFileTransfer: true,
         containerUpload: true,
-        debugShell: true
+        debugShell: true,
+        checkpoints: true
     )
 
     /// apple/container: lifecycle, logs, exec, stats, commit, images, volumes
@@ -135,7 +140,8 @@ public struct HostCapabilities: Hashable, Sendable {
         // Each apple/container container is its own lightweight VM and the CLI
         // exposes no namespace sharing, so a debug sidecar has nothing to
         // attach to. Hidden rather than offered in a degraded form.
-        debugShell: false
+        debugShell: false,
+        checkpoints: false
     )
 }
 

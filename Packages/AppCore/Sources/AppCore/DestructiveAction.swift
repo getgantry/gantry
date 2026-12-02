@@ -39,6 +39,8 @@ public struct DestructiveAction: Identifiable, Equatable, Sendable {
         case updateContainer
         /// Remove a container and make it again with new limits.
         case recreateContainer
+        /// Delete a CRIU checkpoint of a container (spec 031).
+        case deleteCheckpoint
     }
 
     /// What else happens when the action runs.
@@ -220,6 +222,11 @@ public struct DestructiveAction: Identifiable, Equatable, Sendable {
     /// Updates a container to the new image of its tag; `targets` holds its id.
     public static func updateContainer(_ container: ContainerSummary) -> DestructiveAction {
         DestructiveAction(kind: .updateContainer, targets: [container.id], names: [container.displayName])
+    }
+
+    /// Deletes a checkpoint; `targets` holds the container id and the name.
+    public static func deleteCheckpoint(_ name: String, containerID: String) -> DestructiveAction {
+        DestructiveAction(kind: .deleteCheckpoint, targets: [containerID, name], names: [name])
     }
 
     /// Removes the Gantry build records of a host; `targets` holds the host id.
