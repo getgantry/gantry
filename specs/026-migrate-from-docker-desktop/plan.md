@@ -64,7 +64,7 @@ counts as the socket that `DockerSocketDiscovery.discover()` finds. SSH compares
   taken. The default selection is empty (volumes can be large).
 - `HostSession.copyImage(_:to:progress:)`: needs a Docker source and an Apple target. It
   reads `client.saveImages(references: [ref])` as a `ByteStreamArchiveReader` and writes into
-  `AppleImageLoadWriter` (`StreamingProcess` of `container image load` with stdin). Then it
+  `AppleImageLoadWriter` (both in `HostSession+Migration.swift`) (`StreamingProcess` of `container image load` with stdin). Then it
   refreshes the target images. `ArchivePump` of spec 022 moves the chunks.
 - Volumes: `HostSession.copyVolume(name, to: target, as: name, progress:)` (spec 022).
 - `MigrationActions` (App) starts one `LongOperationRunner.run(.storage, …)` for each item,
@@ -81,9 +81,12 @@ for a local socket source and a file that exists.
 - `App/Views/Migration/MigrationAssistantSheet.swift`: step header, Back and Next buttons, three step
   views in small files (`MigrationHostsStep`, `MigrationCopyStep`, `MigrationComposeStep`).
 - `App/Views/Migration/MigrationWelcomeCard.swift`: on the dashboard, when detection finds a
-  tool and the card is not dismissed.
+  tool and the card is not dismissed. The dashboard runs the detection, because a `.task` on
+  an empty view does not run.
 - File menu: `CommandGroup(after: .importExport)` "Move from Docker Desktop or OrbStack…".
-- Link `gantry://migrate` opens the sheet (for `gantry-ctl` checks). Debug link
+- Link `gantry://migrate?step=hosts|copy|compose` opens the sheet at a step (for `gantry-ctl`
+  checks). ContentView uses `.sheet(item:)` with the step. `debug/snapshot` also writes an open
+  sheet to `<name>-sheet.png`. Debug link
   `gantry://debug/migrate?images=…&volumes=…&host=…&target=…` starts the copies without the
   sheet.
 
@@ -116,9 +119,8 @@ for a local socket source and a file that exists.
 ## Files
 
 - `Packages/AppCore/Sources/AppCore/Migration/{MigrationDetector,MigrationHostPlan,MigrationCopyPlan,MigrationComposeSummary,HostSession+Migration}.swift`
-- `Packages/AppCore/Sources/AppCore/Storage/VolumeArchiveIO.swift` (add `ByteStreamArchiveReader`, `AppleImageLoadWriter`)
 - `Packages/AppCore/Sources/AppCore/AppLink.swift`, `App/AppLinks/AppLinkHandler.swift`
 - `Packages/AppCore/Tests/AppCoreTests/MigrationTests.swift`
-- `App/Views/Migration/*.swift`, `App/Views/Dashboard/FleetDashboardView.swift`, `App/GantryApp.swift`, `App/Views/ContentView.swift`
+- `App/Views/Migration/*.swift`, `App/Views/Dashboard/FleetDashboardView.swift`, `App/GantryApp.swift`, `App/Views/ContentView.swift`, `App/Views/Shared/AppNotifications.swift`, `App/Views/Volumes/VolumeCopySheets.swift` (the volume copy returns its operation)
 - `App/Localizable.xcstrings`, `Packages/AppCore/Sources/AppCore/Resources/Localizable.xcstrings`
 - `docs/automation.md`

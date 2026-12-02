@@ -16,10 +16,13 @@ struct FleetDashboardView: View {
     @Environment(AppModel.self) private var model
     /// Jumps to a sidebar section of a host, optionally selecting a detail item.
     let navigate: (UUID, HostSection, DetailSelection?) -> Void
+    /// Docker tools on this Mac, for the welcome card (spec 026).
+    @State private var migrationTools: [DockerTool] = []
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.m) {
+                MigrationWelcomeCard(tools: migrationTools)
                 fleetBanner
                 FleetIssuesView(navigate: navigate)
                 LazyVGrid(columns: hostColumns, spacing: Spacing.m) {
@@ -33,6 +36,7 @@ struct FleetDashboardView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .navigationTitle("Dashboard")
+        .task { migrationTools = await MigrationWelcomeCard.detect() }
     }
 
     /// One host fills the width. Several hosts share it, at least 380 pt each.

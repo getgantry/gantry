@@ -3,7 +3,7 @@
 
 **Feature Branch**: `feat/migrate` (stacked on `feat/volume-clone-import`, PR #91)
 **Created**: 2026-12-02
-**Status**: Draft
+**Status**: Implemented (live check T020 is open, see tasks.md)
 
 **Input**: User description: "A 'Move from Docker Desktop or OrbStack' assistant, from the welcome card and the File menu. It finds Docker Desktop, OrbStack, Colima and Rancher Desktop by app bundles, sockets and `~/.docker/contexts`, also when the app does not run. Step 1: add each Docker context as a Gantry host, skip duplicates. Step 2 (optional): copy the selected images and volumes from that Docker engine to an Apple `container` host, with progress in Activity. Step 3: show the Compose projects and how to run them in Gantry. No step deletes data from the source."
 
