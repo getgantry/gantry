@@ -68,6 +68,14 @@ struct AppLinkTests {
         #expect(parse("gantry://debug/tab?name=Changes") == .containerTab("changes"))
         #expect(parse("gantry://debug/tab?name=changes")?.closesPalette == false)
         #expect(parse("gantry://debug/tab") == nil)
+        #expect(parse("gantry://migrate") == .migrate(step: "hosts"))
+        #expect(parse("gantry://migrate?step=copy") == .migrate(step: "copy"))
+        #expect(parse("gantry://migrate?step=other") == nil)
+        #expect(parse("gantry://migrate")?.closesPalette == true)
+        #expect(parse("gantry://debug/migrate?host=nettop&target=Apple&images=a:1,%20b:2&volumes=db")
+            == .debugMigrate(host: "nettop", target: "Apple", images: ["a:1", "b:2"], volumes: ["db"]))
+        #expect(parse("gantry://debug/migrate?volumes=db") == .debugMigrate(host: nil, target: nil, images: [], volumes: ["db"]))
+        #expect(parse("gantry://debug/migrate?host=nettop") == nil)
     }
 
     @Test func parsesWindowSizeDebugLink() {
