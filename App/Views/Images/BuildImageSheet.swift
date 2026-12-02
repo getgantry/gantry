@@ -223,7 +223,7 @@ struct BuildImageSheet: View {
             .font(.caption.weight(.medium))
             .foregroundStyle(color)
             .padding(8)
-            .background(.regularMaterial, in: Capsule())
+            .floatingGlass(in: .capsule)
             .padding(12)
     }
 

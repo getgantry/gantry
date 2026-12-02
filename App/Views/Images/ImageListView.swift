@@ -154,7 +154,7 @@ struct ImageListView: View {
         )
         .animation(.snappy, value: filtered)
         .navigationTitle("Images")
-        .safeAreaInset(edge: .bottom) {
+        .safeAreaBar(edge: .bottom) {
             DiskUsageFooter(usage: diskUsage, loaded: diskUsageLoaded)
         }
         .searchable(text: $searchText, prompt: "Filter by tag or ID")
@@ -163,6 +163,7 @@ struct ImageListView: View {
                 ToolbarItem(placement: .primaryAction) {
                     BulkToolbarMenu(session: session, resource: .images, ids: selection, removeAction: $removeAction)
                 }
+                .toolbarPriority(.high)
             }
             ToolbarItem(placement: .primaryAction) {
                 Button {
@@ -171,6 +172,7 @@ struct ImageListView: View {
                     Label("Pull Image…", systemImage: "arrow.down.circle")
                 }
             }
+            .toolbarPriority(.high)
             ToolbarItem(placement: .primaryAction) {
                 Button {
                     showingSearch = true
@@ -194,6 +196,7 @@ struct ImageListView: View {
                     Label("Refresh", systemImage: "arrow.clockwise")
                 }
             }
+            .toolbarPriority(.low)
             ToolbarItem(placement: .primaryAction) {
                 Menu {
                     if session.usesLocalPaths {
@@ -206,6 +209,7 @@ struct ImageListView: View {
                     Label("More", systemImage: "ellipsis")
                 }
             }
+            .toolbarPriority(.low)
         }
         .onSectionCommand(.pullImage, .images, host: session.host.id) { showingPull = true }
         .onSectionCommand(.newItem, .images, host: session.host.id) { chooseDockerfile() }
@@ -264,7 +268,7 @@ struct ImageListView: View {
                 }
                 .padding(.horizontal, 12)
                 .padding(.vertical, 8)
-                .background(.regularMaterial, in: Capsule())
+                .floatingGlass(in: .capsule)
                 .padding(.bottom, 40)
             }
         }
@@ -346,7 +350,6 @@ private struct DiskUsageFooter: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal)
         .padding(.vertical, 6)
-        .background(.bar)
     }
 }
 

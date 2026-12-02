@@ -105,7 +105,7 @@ struct HostFilesView: View {
                         Text(transferStatus).font(.caption)
                     }
                     .padding(8)
-                    .background(.regularMaterial, in: .capsule)
+                    .floatingGlass(in: .capsule)
                     .padding(.bottom, 12)
                 }
             }

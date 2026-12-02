@@ -87,6 +87,7 @@ struct NetworkListView: View {
                 ToolbarItem(placement: .primaryAction) {
                     BulkToolbarMenu(session: session, resource: .networks, ids: selection, removeAction: $removeAction)
                 }
+                .toolbarPriority(.high)
             }
             ToolbarItem(placement: .primaryAction) {
                 Button {
@@ -95,6 +96,7 @@ struct NetworkListView: View {
                     Label("New Network…", systemImage: "plus")
                 }
             }
+            .toolbarPriority(.high)
             ToolbarItem(placement: .primaryAction) {
                 Button {
                     Task { await session.refreshNetworks() }
@@ -102,6 +104,7 @@ struct NetworkListView: View {
                     Label("Refresh", systemImage: "arrow.clockwise")
                 }
             }
+            .toolbarPriority(.low)
             ToolbarItem(placement: .primaryAction) {
                 Menu {
                     Button("Prune Unused Networks…") { pruneConfirm = true }
@@ -109,6 +112,7 @@ struct NetworkListView: View {
                     Label("More", systemImage: "ellipsis")
                 }
             }
+            .toolbarPriority(.low)
         }
         .onSectionCommand(.newItem, .networks, host: session.host.id) { showingNew = true }
         .onSectionCommand(.refresh, .networks) { Task { await session.refreshNetworks() } }
