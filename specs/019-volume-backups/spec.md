@@ -48,7 +48,7 @@ When a backup fails (the disk is not connected, not enough free space, the host 
 - A run fails in the middle. Gantry writes into a hidden `.partial` file first and removes it on a failure, so no broken archive gets the name of a backup.
 - At launch the host is still connecting. Gantry waits up to 60 seconds before it says that the host is offline.
 - On an Apple host, a volume that a running container uses cannot attach to the helper container (one volume per running VM). The run fails with the CLI error, and Gantry notifies the user.
-- On an Apple host, the helper VM needs the macOS access of Gantry to the folder. Without it the run fails after a wait, and Gantry notifies the user.
+- On an Apple host, the helper VM does not mount the folder: it writes the tar to stdout and Gantry writes the file. So a folder on an external disk needs only the macOS access of Gantry itself, which the disk check of spec 004 asks for. A helper job that still mounts a folder on a disk without access fails with a clear text that tells the user to allow Gantry in Files and Folders (Removable Volumes) or Full Disk Access.
 - The host was removed. The run fails with "The host is not in Gantry".
 - A failed run does not run again each minute. It runs again at the next scheduled time or with "Back Up Now".
 

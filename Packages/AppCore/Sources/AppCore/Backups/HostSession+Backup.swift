@@ -24,9 +24,11 @@ extension HostSession {
         }
         let path = StoragePaths.normalized(folder) + "/" + fileName
         if host.isAppleContainer {
-            try await runHelperJob(
-                VolumeTransferPlan.exportTar(.named(name), toFolder: folder, fileName: fileName), purpose: "backup"
-            )
+            // Gantry writes the file. A helper mount of the folder needs a
+            // sandbox extension that macOS refuses on an external disk
+            // when Gantry has no access to it.
+            let reader = try appleArchiveReader(.named(name), purpose: "backup")
+            try await ArchivePump.run(from: reader, to: try FileArchiveWriter(path: path))
             return
         }
         try await streamDockerBackup(volume: name, to: path)

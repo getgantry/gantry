@@ -93,7 +93,14 @@ extension HostSession {
     public func runHelperJob(_ job: HelperJob, purpose: String) async throws {
         let name = HelperJob.containerName(purpose)
         if host.isAppleContainer {
-            _ = try await AppleContainerControl.runContainer(job.appleArguments(name: name), cliOverride: storageCLIOverride)
+            do {
+                _ = try await AppleContainerControl.runContainer(job.appleArguments(name: name), cliOverride: storageCLIOverride)
+            } catch {
+                let disk = job.mounts.map(\.source).first { StoragePaths.volumeMountPoint(of: $0) != nil }
+                let text = (error as? LocalizedError)?.errorDescription ?? "\(error)"
+                if let access = DiskAccessExplanation.message(for: text, path: disk) { throw OperationFailure(access) }
+                throw error
+            }
             return
         }
         let (client, id) = try await createDockerHelper(job, name: name)
@@ -111,6 +118,14 @@ extension HostSession {
             throw error
         }
         try? await client.removeContainer(id: id, force: true)
+    }
+
+    /// Starts a helper that writes the volume as a tar to stdout, for an
+    /// Apple host. Gantry reads it with ``ArchiveReading/next()``.
+    func appleArchiveReader(_ volume: VolumeEndpoint, purpose: String) throws -> AppleArchiveReader {
+        guard let cli = AppleContainerControl.cliPath(override: storageCLIOverride) else { throw AppleControlError.cliNotFound }
+        let job = VolumeTransferPlan.streamOut(volume)
+        return try AppleArchiveReader(cli: cli, arguments: job.appleArguments(name: HelperJob.containerName(purpose)))
     }
 
     /// Creates (does not start) a helper container on a Docker host. Pulls

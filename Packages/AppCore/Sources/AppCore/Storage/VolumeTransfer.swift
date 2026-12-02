@@ -91,6 +91,12 @@ public enum VolumeTransferPlan {
         )
     }
 
+    /// Writes the volume as a tar to stdout. Gantry reads the stream, so the
+    /// helper needs no mount of a folder on this Mac.
+    public static func streamOut(_ volume: VolumeEndpoint) -> HelperJob {
+        HelperJob(mounts: [.init(source: volume.mountSource, target: "/from", readOnly: true)], script: "tar -cf - -C /from .")
+    }
+
     /// Unpacks the tar archive at `file` into the volume.
     public static func importTar(file: String, into volume: VolumeEndpoint) -> HelperJob {
         let path = StoragePaths.normalized(file)

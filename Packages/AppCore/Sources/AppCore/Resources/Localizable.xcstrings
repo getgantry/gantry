@@ -78327,6 +78327,350 @@
           }
         }
       }
+    },
+    "Gantry has no access to the disk “%@”. In System Settings > Privacy & Security, allow Gantry in Files and Folders (Removable Volumes) or in Full Disk Access, then try again.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry has no access to the disk “%@”. In System Settings > Privacy & Security, allow Gantry in Files and Folders (Removable Volumes) or in Full Disk Access, then try again."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry няма достъп до диска „%@“. В Системни настройки > Поверителност и сигурност разрешете Gantry във Файлове и папки (Сменяеми томове) или в Пълен достъп до диска и опитайте отново."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry nemá přístup k disku „%@“. V Nastavení systému > Soukromí a zabezpečení povolte Gantry v části Soubory a složky (Vyměnitelné svazky) nebo Plný přístup k disku a pak to zkuste znovu."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry har ikke adgang til disken “%@”. I Systemindstillinger > Anonymitet & sikkerhed skal du tillade Gantry under Arkiver og mapper (Flytbare enheder) eller under Fuld diskadgang og derefter prøve igen."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry hat keinen Zugriff auf das Laufwerk „%@“. Erlaube Gantry in „Systemeinstellungen“ > „Datenschutz & Sicherheit“ unter „Dateien und Ordner“ (Wechselmedien) oder unter „Festplattenvollzugriff“ und versuche es dann erneut."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το Gantry δεν έχει πρόσβαση στον δίσκο «%@». Στις Ρυθμίσεις συστήματος > Απόρρητο και ασφάλεια, επιτρέψτε το Gantry στα Αρχεία και φάκελοι (Αφαιρούμενοι τόμοι) ή στην Πλήρη πρόσβαση στον δίσκο και δοκιμάστε ξανά."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry no tiene acceso al disco “%@”. En Ajustes del Sistema > Privacidad y seguridad, permite Gantry en Archivos y carpetas (Volúmenes extraíbles) o en Acceso total al disco y vuelve a intentarlo."
+          }
+        },
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantryl pole juurdepääsu kettale „%@”. Luba Gantry jaotises System Settings > Privacy & Security kohas Files and Folders (Removable Volumes) või Full Disk Access ja proovi uuesti."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantrylla ei ole pääsyä levylle ”%@”. Salli Gantry kohdassa Järjestelmäasetukset > Tietosuoja ja turvallisuus > Tiedostot ja kansiot (Irrotettavat taltiot) tai kohdassa Täysi levyn käyttöoikeus ja yritä sitten uudelleen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry n’a pas accès au disque « %@ ». Dans Réglages Système > Confidentialité et sécurité, autorisez Gantry dans Fichiers et dossiers (Volumes amovibles) ou dans Accès complet au disque, puis réessayez."
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry nema pristup disku „%@”. U Postavkama sustava > Privatnost i sigurnost dopustite Gantry u odjeljku Datoteke i mape (Uklonjivi volumeni) ili Potpuni pristup disku pa pokušajte ponovno."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Gantry nem fér hozzá a(z) „%@” lemezhez. A Rendszerbeállítások > Adatvédelem és biztonság részben engedélyezze a Gantryt a Fájlok és mappák (Cserélhető kötetek) vagy a Teljes lemezhozzáférés alatt, majd próbálja újra."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry non ha accesso al disco “%@”. In Impostazioni di Sistema > Privacy e sicurezza, consenti Gantry in File e cartelle (Volumi rimovibili) o in Accesso completo al disco, poi riprova."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„Gantry“ neturi prieigos prie disko „%@“. Skiltyje „System Settings“ > „Privacy & Security“ leiskite „Gantry“ dalyje „Files and Folders“ („Removable Volumes“) arba „Full Disk Access“ ir bandykite dar kartą."
+          }
+        },
+        "lv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry nav piekļuves diskam “%@”. Sadaļā System Settings > Privacy & Security atļaujiet Gantry sadaļā Files and Folders (Removable Volumes) vai Full Disk Access un mēģiniet vēlreiz."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry har ikke tilgang til disken «%@». I Systeminnstillinger > Personvern og sikkerhet gir du Gantry tilgang under Filer og mapper (Flyttbare volumer) eller under Full disktilgang. Prøv deretter på nytt."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry heeft geen toegang tot de schijf ‘%@’. Sta Gantry in Systeeminstellingen > Privacy en beveiliging toe bij Bestanden en mappen (Verwijderbare volumes) of bij Volledige schijftoegang en probeer het opnieuw."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry nie ma dostępu do dysku „%@”. W Ustawieniach systemowych > Prywatność i ochrona zezwól na Gantry w sekcji Pliki i foldery (Woluminy wymienne) lub Pełny dostęp do dysku, a potem spróbuj ponownie."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Gantry não tem acesso ao disco “%@”. Em Definições do Sistema > Privacidade e segurança, permita o Gantry em Ficheiros e pastas (Volumes amovíveis) ou em Acesso total ao disco e tente novamente."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry nu are acces la discul „%@”. În Configurări sistem > Confidențialitate și securitate, permite Gantry în Fișiere și dosare (Volume amovibile) sau în Acces complet la disc, apoi încearcă din nou."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "У Gantry нет доступа к диску «%@». В Системных настройках > Конфиденциальность и безопасность разрешите Gantry в разделе «Файлы и папки» (Съемные тома) или «Полный доступ к диску», затем повторите попытку."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry nemá prístup k disku „%@“. V Systémových nastaveniach > Súkromie a bezpečnosť povoľte Gantry v časti Súbory a priečinky (Vymeniteľné zväzky) alebo Úplný prístup k disku a potom to skúste znova."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry nima dostopa do diska »%@«. V Sistemskih nastavitvah > Zasebnost in varnost dovolite Gantry v razdelku Datoteke in mape (Izmenljivi nosilci) ali Polni dostop do diska in poskusite znova."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry нема приступ диску „%@“. У Системским подешавањима > Приватност и безбедност дозволите Gantry у одељку Фајлови и фасцикле (Преносиви волумени) или Пун приступ диску, па покушајте поново."
+          }
+        },
+        "sr-Latn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry nema pristup disku „%@“. U Sistemskim podešavanjima > Privatnost i bezbednost dozvolite Gantry u odeljku Fajlovi i fascikle (Prenosivi volumeni) ili Pun pristup disku, pa pokušajte ponovo."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry har inte åtkomst till skivan ”%@”. I Systeminställningar > Integritet och säkerhet tillåter du Gantry under Filer och mappar (Flyttbara volymer) eller under Fullständig skivåtkomst. Försök sedan igen."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry не має доступу до диска «%@». У Системних параметрах > Приватність і безпека дозвольте Gantry у розділі Файли й папки (Знімні томи) або Повний доступ до диска, а потім спробуйте ще раз."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry 无法访问磁盘“%@”。请在“系统设置”>“隐私与安全性”中，在“文件与文件夹”（可移除的宗卷）或“完全磁盘访问权限”中允许 Gantry，然后重试。"
+          }
+        }
+      }
+    },
+    "Gantry has no access to the disk. In System Settings > Privacy & Security, allow Gantry in Files and Folders (Removable Volumes) or in Full Disk Access, then try again.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry has no access to the disk. In System Settings > Privacy & Security, allow Gantry in Files and Folders (Removable Volumes) or in Full Disk Access, then try again."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry няма достъп до диска. В Системни настройки > Поверителност и сигурност разрешете Gantry във Файлове и папки (Сменяеми томове) или в Пълен достъп до диска и опитайте отново."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry nemá přístup k disku. V Nastavení systému > Soukromí a zabezpečení povolte Gantry v části Soubory a složky (Vyměnitelné svazky) nebo Plný přístup k disku a pak to zkuste znovu."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry har ikke adgang til disken. I Systemindstillinger > Anonymitet & sikkerhed skal du tillade Gantry under Arkiver og mapper (Flytbare enheder) eller under Fuld diskadgang og derefter prøve igen."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry hat keinen Zugriff auf das Laufwerk. Erlaube Gantry in „Systemeinstellungen“ > „Datenschutz & Sicherheit“ unter „Dateien und Ordner“ (Wechselmedien) oder unter „Festplattenvollzugriff“ und versuche es dann erneut."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το Gantry δεν έχει πρόσβαση στον δίσκο. Στις Ρυθμίσεις συστήματος > Απόρρητο και ασφάλεια, επιτρέψτε το Gantry στα Αρχεία και φάκελοι (Αφαιρούμενοι τόμοι) ή στην Πλήρη πρόσβαση στον δίσκο και δοκιμάστε ξανά."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry no tiene acceso al disco. En Ajustes del Sistema > Privacidad y seguridad, permite Gantry en Archivos y carpetas (Volúmenes extraíbles) o en Acceso total al disco y vuelve a intentarlo."
+          }
+        },
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantryl pole juurdepääsu kettale. Luba Gantry jaotises System Settings > Privacy & Security kohas Files and Folders (Removable Volumes) või Full Disk Access ja proovi uuesti."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantrylla ei ole pääsyä levylle. Salli Gantry kohdassa Järjestelmäasetukset > Tietosuoja ja turvallisuus > Tiedostot ja kansiot (Irrotettavat taltiot) tai kohdassa Täysi levyn käyttöoikeus ja yritä sitten uudelleen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry n’a pas accès au disque. Dans Réglages Système > Confidentialité et sécurité, autorisez Gantry dans Fichiers et dossiers (Volumes amovibles) ou dans Accès complet au disque, puis réessayez."
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry nema pristup disku. U Postavkama sustava > Privatnost i sigurnost dopustite Gantry u odjeljku Datoteke i mape (Uklonjivi volumeni) ili Potpuni pristup disku pa pokušajte ponovno."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Gantry nem fér hozzá a lemezhez. A Rendszerbeállítások > Adatvédelem és biztonság részben engedélyezze a Gantryt a Fájlok és mappák (Cserélhető kötetek) vagy a Teljes lemezhozzáférés alatt, majd próbálja újra."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry non ha accesso al disco. In Impostazioni di Sistema > Privacy e sicurezza, consenti Gantry in File e cartelle (Volumi rimovibili) o in Accesso completo al disco, poi riprova."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„Gantry“ neturi prieigos prie disko. Skiltyje „System Settings“ > „Privacy & Security“ leiskite „Gantry“ dalyje „Files and Folders“ („Removable Volumes“) arba „Full Disk Access“ ir bandykite dar kartą."
+          }
+        },
+        "lv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry nav piekļuves diskam. Sadaļā System Settings > Privacy & Security atļaujiet Gantry sadaļā Files and Folders (Removable Volumes) vai Full Disk Access un mēģiniet vēlreiz."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry har ikke tilgang til disken. I Systeminnstillinger > Personvern og sikkerhet gir du Gantry tilgang under Filer og mapper (Flyttbare volumer) eller under Full disktilgang. Prøv deretter på nytt."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry heeft geen toegang tot de schijf. Sta Gantry in Systeeminstellingen > Privacy en beveiliging toe bij Bestanden en mappen (Verwijderbare volumes) of bij Volledige schijftoegang en probeer het opnieuw."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry nie ma dostępu do dysku. W Ustawieniach systemowych > Prywatność i ochrona zezwól na Gantry w sekcji Pliki i foldery (Woluminy wymienne) lub Pełny dostęp do dysku, a potem spróbuj ponownie."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Gantry não tem acesso ao disco. Em Definições do Sistema > Privacidade e segurança, permita o Gantry em Ficheiros e pastas (Volumes amovíveis) ou em Acesso total ao disco e tente novamente."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry nu are acces la disc. În Configurări sistem > Confidențialitate și securitate, permite Gantry în Fișiere și dosare (Volume amovibile) sau în Acces complet la disc, apoi încearcă din nou."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "У Gantry нет доступа к диску. В Системных настройках > Конфиденциальность и безопасность разрешите Gantry в разделе «Файлы и папки» (Съемные тома) или «Полный доступ к диску», затем повторите попытку."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry nemá prístup k disku. V Systémových nastaveniach > Súkromie a bezpečnosť povoľte Gantry v časti Súbory a priečinky (Vymeniteľné zväzky) alebo Úplný prístup k disku a potom to skúste znova."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry nima dostopa do diska. V Sistemskih nastavitvah > Zasebnost in varnost dovolite Gantry v razdelku Datoteke in mape (Izmenljivi nosilci) ali Polni dostop do diska in poskusite znova."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry нема приступ диску. У Системским подешавањима > Приватност и безбедност дозволите Gantry у одељку Фајлови и фасцикле (Преносиви волумени) или Пун приступ диску, па покушајте поново."
+          }
+        },
+        "sr-Latn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry nema pristup disku. U Sistemskim podešavanjima > Privatnost i bezbednost dozvolite Gantry u odeljku Fajlovi i fascikle (Prenosivi volumeni) ili Pun pristup disku, pa pokušajte ponovo."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry har inte åtkomst till skivan. I Systeminställningar > Integritet och säkerhet tillåter du Gantry under Filer och mappar (Flyttbara volymer) eller under Fullständig skivåtkomst. Försök sedan igen."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry не має доступу до диска. У Системних параметрах > Приватність і безпека дозвольте Gantry у розділі Файли й папки (Знімні томи) або Повний доступ до диска, а потім спробуйте ще раз."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry 无法访问磁盘。请在“系统设置”>“隐私与安全性”中，在“文件与文件夹”（可移除的宗卷）或“完全磁盘访问权限”中允许 Gantry，然后重试。"
+          }
+        }
+      }
     }
   }
 }
