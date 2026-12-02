@@ -150,6 +150,7 @@ struct GantryApp: App {
     private func configureNotifications() {
         guard !notificationsConfigured else { return }
         notificationsConfigured = true
+        appDelegate.pendingRemovals = model.pendingRemovals
         ContainerNotifier.shared.start()
         SystemIntegration.shared.attach(model)
         DiskMountWatcher.shared.start(model: model)

@@ -292659,6 +292659,694 @@
           }
         }
       }
+    },
+    "Removed %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Removed %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已移除 %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entfernt: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimé : %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminado: %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rimosso: %@"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Removido: %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verwijderd: %@"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borttaget: %@"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fjernet: %@"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fjernet: %@"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poistettu: %@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usunięto: %@"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odstraněno: %@"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odstránené: %@"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eltávolítva: %@"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminat: %@"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Премахнато: %@"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αφαιρέθηκε: %@"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uklonjeno: %@"
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odstranjeno: %@"
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Уклоњено: %@"
+          }
+        },
+        "sr-Latn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uklonjeno: %@"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pašalinta: %@"
+          }
+        },
+        "lv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noņemts: %@"
+          }
+        },
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eemaldatud: %@"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вилучено: %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Удалено: %@"
+          }
+        }
+      }
+    },
+    "Undo the remove": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Undo the remove"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "撤销移除"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Entfernen widerrufen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annuler la suppression"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deshacer la eliminación"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annulla la rimozione"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desfazer a remoção"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het verwijderen herstellen"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ångra borttagningen"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fortryd fjernelsen"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Angre fjerningen"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kumoa poisto"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cofnij usunięcie"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odvolat odstranění"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odvolať odstránenie"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Az eltávolítás visszavonása"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anulează eliminarea"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отмени премахването"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αναίρεση της αφαίρεσης"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poništi uklanjanje"
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Razveljavi odstranitev"
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Опозови уклањање"
+          }
+        },
+        "sr-Latn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opozovi uklanjanje"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atšaukti šalinimą"
+          }
+        },
+        "lv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atsaukt noņemšanu"
+          }
+        },
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Võta eemaldamine tagasi"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Відмінити вилучення"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отменить удаление"
+          }
+        }
+      }
+    },
+    "Allow Undo after a remove": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow Undo after a remove"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移除后允许撤销"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Widerrufen nach dem Entfernen erlauben"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autoriser l’annulation après une suppression"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permitir deshacer tras eliminar"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consenti l’annullamento dopo una rimozione"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permitir desfazer após remover"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Herstellen na verwijderen toestaan"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tillåt Ångra efter borttagning"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tillad Fortryd efter fjernelse"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tillat Angre etter fjerning"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salli kumoaminen poiston jälkeen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zezwalaj na cofnięcie po usunięciu"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Povolit odvolání po odstranění"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Povoliť odvolanie po odstránení"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visszavonás engedélyezése eltávolítás után"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permite anularea după eliminare"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разрешавай отмяна след премахване"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Να επιτρέπεται η αναίρεση μετά από αφαίρεση"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dopusti poništavanje nakon uklanjanja"
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dovoli razveljavitev po odstranitvi"
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дозволи опозив после уклањања"
+          }
+        },
+        "sr-Latn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dozvoli opoziv posle uklanjanja"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leisti atšaukti po šalinimo"
+          }
+        },
+        "lv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atļaut atsaukšanu pēc noņemšanas"
+          }
+        },
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luba pärast eemaldamist tagasivõtmine"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дозволяти відміну після вилучення"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разрешать отмену после удаления"
+          }
+        }
+      }
+    },
+    "Gantry waits 6 seconds before it removes a stopped container, or an image, volume or network that is not in use. Until then, choose Undo or press ⌘Z. When this is off, Gantry asks for a confirmation and removes at once.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry waits 6 seconds before it removes a stopped container, or an image, volume or network that is not in use. Until then, choose Undo or press ⌘Z. When this is off, Gantry asks for a confirmation and removes at once."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry 会等待 6 秒，然后才移除已停止的容器，或未使用的镜像、卷或网络。在此之前，可选择“撤销”或按 ⌘Z。关闭此项后，Gantry 会先请求确认，然后立即移除。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry wartet 6 Sekunden, bevor es einen gestoppten Container oder ein nicht verwendetes Image, Volume oder Netzwerk entfernt. Bis dahin wähle „Widerrufen“ oder drücke ⌘Z. Ist dies aus, fragt Gantry nach einer Bestätigung und entfernt sofort."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry attend 6 secondes avant de supprimer un conteneur arrêté, ou une image, un volume ou un réseau inutilisé. D’ici là, choisissez Annuler ou appuyez sur ⌘Z. Si cette option est désactivée, Gantry demande une confirmation et supprime immédiatement."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry espera 6 segundos antes de eliminar un contenedor detenido, o una imagen, un volumen o una red sin uso. Hasta entonces, elige Deshacer o pulsa ⌘Z. Si esta opción está desactivada, Gantry pide una confirmación y elimina al momento."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry attende 6 secondi prima di rimuovere un container fermo, o un’immagine, un volume o una rete non in uso. Fino ad allora, scegli Annulla o premi ⌘Z. Se l’opzione è disattivata, Gantry chiede una conferma e rimuove subito."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Gantry aguarda 6 segundos antes de remover um contentor parado, ou uma imagem, um volume ou uma rede sem uso. Até lá, escolha Desfazer ou prima ⌘Z. Com esta opção desativada, o Gantry pede uma confirmação e remove de imediato."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry wacht 6 seconden voordat een gestopte container, of een ongebruikte image, volume of netwerk wordt verwijderd. Kies tot dan Herstel of druk op ⌘Z. Als dit uit staat, vraagt Gantry om een bevestiging en verwijdert direct."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry väntar 6 sekunder innan en stoppad container, eller en image, volym eller ett nätverk som inte används, tas bort. Välj Ångra eller tryck på ⌘Z innan dess. När detta är av ber Gantry om en bekräftelse och tar bort direkt."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry venter 6 sekunder, før en stoppet container eller et ubrugt image, volume eller netværk fjernes. Indtil da kan du vælge Fortryd eller trykke på ⌘Z. Når dette er slået fra, beder Gantry om en bekræftelse og fjerner med det samme."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry venter 6 sekunder før en stoppet container, eller et ubrukt image, volum eller nettverk, fjernes. Til da kan du velge Angre eller trykke ⌘Z. Når dette er av, ber Gantry om en bekreftelse og fjerner med en gang."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry odottaa 6 sekuntia ennen kuin se poistaa pysäytetyn kontin tai käyttämättömän levykuvan, taltion tai verkon. Sitä ennen voit valita Kumoa tai painaa ⌘Z. Kun tämä on pois päältä, Gantry pyytää vahvistuksen ja poistaa heti."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry czeka 6 sekund, zanim usunie zatrzymany kontener albo nieużywany obraz, wolumin lub sieć. Do tego czasu wybierz Cofnij lub naciśnij ⌘Z. Gdy ta opcja jest wyłączona, Gantry prosi o potwierdzenie i usuwa od razu."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry čeká 6 sekund, než odstraní zastavený kontejner nebo nepoužívaný image, svazek či síť. Do té doby zvolte Odvolat nebo stiskněte ⌘Z. Když je tato volba vypnutá, Gantry požádá o potvrzení a odstraní hned."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry čaká 6 sekúnd, kým odstráni zastavený kontajner alebo nepoužívaný obraz, zväzok či sieť. Dovtedy zvoľte Odvolať alebo stlačte ⌘Z. Keď je táto voľba vypnutá, Gantry požiada o potvrdenie a odstráni hneď."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Gantry 6 másodpercet vár, mielőtt eltávolít egy leállított konténert, vagy egy nem használt image-et, kötetet vagy hálózatot. Addig válaszd a Visszavonást, vagy nyomd meg a ⌘Z-t. Ha ez ki van kapcsolva, a Gantry megerősítést kér, és azonnal eltávolít."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry așteaptă 6 secunde înainte să elimine un container oprit, sau o imagine, un volum ori o rețea nefolosită. Până atunci, alege Anulează sau apasă ⌘Z. Când opțiunea este dezactivată, Gantry cere o confirmare și elimină imediat."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry изчаква 6 секунди, преди да премахне спрян контейнер или неизползван образ, том или мрежа. Дотогава изберете „Отмени“ или натиснете ⌘Z. Когато това е изключено, Gantry иска потвърждение и премахва веднага."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το Gantry περιμένει 6 δευτερόλεπτα πριν αφαιρέσει ένα σταματημένο κοντέινερ ή μια εικόνα, έναν τόμο ή ένα δίκτυο που δεν χρησιμοποιείται. Μέχρι τότε, επιλέξτε Αναίρεση ή πατήστε ⌘Z. Όταν αυτό είναι ανενεργό, το Gantry ζητά επιβεβαίωση και αφαιρεί αμέσως."
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry čeka 6 sekundi prije nego što ukloni zaustavljeni kontejner ili sliku, volumen ili mrežu koji se ne koriste. Do tada odaberite Poništi ili pritisnite ⌘Z. Kad je ovo isključeno, Gantry traži potvrdu i odmah uklanja."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry počaka 6 sekund, preden odstrani ustavljen vsebnik ali sliko, nosilec ali omrežje, ki ni v uporabi. Do takrat izberite Razveljavi ali pritisnite ⌘Z. Ko je to izklopljeno, Gantry zahteva potrditev in takoj odstrani."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry чека 6 секунди пре него што уклони заустављени контејнер или слику, волумен или мрежу који се не користе. До тада изаберите „Опозови“ или притисните ⌘Z. Када је ово искључено, Gantry тражи потврду и одмах уклања."
+          }
+        },
+        "sr-Latn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry čeka 6 sekundi pre nego što ukloni zaustavljeni kontejner ili sliku, volumen ili mrežu koji se ne koriste. Do tada izaberite „Opozovi“ ili pritisnite ⌘Z. Kada je ovo isključeno, Gantry traži potvrdu i odmah uklanja."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry laukia 6 sekundes, prieš pašalindama sustabdytą konteinerį arba nenaudojamą atvaizdą, tomą ar tinklą. Iki tol pasirinkite Atšaukti arba paspauskite ⌘Z. Kai tai išjungta, Gantry paprašo patvirtinimo ir pašalina iš karto."
+          }
+        },
+        "lv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry gaida 6 sekundes, pirms noņem apturētu konteineru vai neizmantotu attēlu, sējumu vai tīklu. Līdz tam izvēlieties Atsaukt vai nospiediet ⌘Z. Kad šī opcija ir izslēgta, Gantry prasa apstiprinājumu un noņem uzreiz."
+          }
+        },
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry ootab 6 sekundit, enne kui eemaldab peatatud konteineri või kasutamata tõmmise, köite või võrgu. Seni vali „Võta tagasi“ või vajuta ⌘Z. Kui see on väljas, küsib Gantry kinnitust ja eemaldab kohe."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry чекає 6 секунд, перш ніж вилучити зупинений контейнер або образ, том чи мережу, які не використовуються. До того виберіть «Відмінити» або натисніть ⌘Z. Коли це вимкнено, Gantry просить підтвердження і вилучає одразу."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry ждёт 6 секунд, прежде чем удалить остановленный контейнер или неиспользуемый образ, том или сеть. До этого выберите «Отменить» или нажмите ⌘Z. Когда это выключено, Gantry запрашивает подтверждение и удаляет сразу."
+          }
+        }
+      }
     }
   }
 }

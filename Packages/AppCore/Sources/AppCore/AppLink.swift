@@ -33,6 +33,12 @@ public enum AppLink: Equatable, Sendable {
     /// Debug builds only: select a tab of the open container detail by its
     /// name in lower case, for example `changes`.
     case containerTab(String)
+    /// Debug builds only: `delete` (the Delete key of the list with a
+    /// selection), `undo` or `redo` (Edit > Undo / Redo of the window).
+    case responderAction(String)
+
+    /// The responder actions that `debug/action?name=` accepts.
+    public static let responderActions: Set<String> = ["delete", "undo", "redo"]
 
     public enum ComposeDebugAction: String, Sendable, Hashable {
         case down, pull
@@ -43,7 +49,7 @@ public enum AppLink: Equatable, Sendable {
         switch self {
         case .open, .settings: true
         case .palette, .snapshot, .state, .appearance, .activity, .menuBarSnapshot, .debugPull,
-             .cancelNewestOperation, .debugCompose, .debugImageSearch, .containerTab: false
+             .cancelNewestOperation, .debugCompose, .debugImageSearch, .containerTab, .responderAction: false
         }
     }
 
@@ -99,6 +105,9 @@ public enum AppLink: Equatable, Sendable {
             case "tab":
                 guard let name = nonEmpty(query["name"]?.lowercased()) else { return nil }
                 return .containerTab(name)
+            case "action":
+                guard let name = query["name"], responderActions.contains(name) else { return nil }
+                return .responderAction(name)
             case "compose":
                 guard let action = query["action"].flatMap(ComposeDebugAction.init(rawValue:)),
                       let project = nonEmpty(query["project"]) else { return nil }

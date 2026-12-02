@@ -133,6 +133,29 @@ import Testing
         #expect(center.operations.isEmpty)
     }
 
+    @Test func waitedRemoveUsesThePlainPathForOneItemAndBulkForSeveral() async {
+        let (session, transport) = await connectedSession { t in
+            t.on(.get, "/volumes", json: #"{"Volumes":[{"Name":"v1"},{"Name":"v2"},{"Name":"v3"}]}"#)
+            for name in ["v1", "v2", "v3"] { t.on(.delete, "/volumes/\(name)", status: 204, json: "") }
+        }
+        await session.refreshVolumes()
+        let center = OperationCenter()
+        session.operations = center
+        let host = session.id
+        func removal(_ ids: [String]) -> PendingRemoval {
+            PendingRemoval(id: UUID(), hostID: host, resource: .volumes,
+                           items: ids.map { BulkItem(id: $0, name: $0) }, state: .running)
+        }
+
+        await session.performRemoval(removal(["v1"]))
+        #expect(center.operations.isEmpty)
+        await session.performRemoval(removal(["v2", "v3"]))
+        #expect(center.operations.count == 1)
+        let deletes = transport.executed.filter { $0.method == .delete }
+        #expect(deletes.count == 3)
+        #expect(deletes.allSatisfy { !$0.query.contains { $0.name == "force" && $0.value == "true" } })
+    }
+
     @Test func removeImagesVolumesAndNetworksWithForce() async {
         let (session, transport) = await connectedSession { t in
             t.on(.get, "/images/json", json: #"[{"Id":"i1","RepoTags":["a:1"]},{"Id":"i2","RepoTags":["b:1"]}]"#)

@@ -39,6 +39,7 @@ scripts/gantry-ctl 'debug/compose?action=pull&project=web&host=nettop'    # Comp
 scripts/gantry-ctl 'debug/imagesearch?query=nginx&host=nettop&path=/path/search.png'   # search, select the first result, PNG of the sheet
 scripts/gantry-ctl 'debug/imagesearch?query=ghcr.io/o/i&source=registry&path=/path/tags.png'   # tags of a repository on a registry
 scripts/gantry-ctl 'debug/tab?name=changes'                               # select a tab of the open container (overview, logs, files, changes, …)
+scripts/gantry-ctl 'debug/action?name=delete'                             # Delete key on the focused list (also undo, redo: Edit > Undo / Redo)
 ```
 
 `GANTRY_APP` selects the copy when more than one runs. Its value is a part of the path to the `.app`.

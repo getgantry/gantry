@@ -49,9 +49,10 @@ struct ImageListView: View {
     }
 
     private var filtered: [ImageSummary] {
-        guard !searchText.isEmpty else { return session.images }
+        let images = model.pendingRemovals.visible(session.images, hostID: session.id, resource: .images, id: \.id)
+        guard !searchText.isEmpty else { return images }
         let needle = searchText.lowercased()
-        return session.images.filter {
+        return images.filter {
             $0.displayName.lowercased().contains(needle)
                 || $0.id.lowercased().contains(needle)
         }
@@ -268,7 +269,9 @@ struct ImageListView: View {
                 .padding(.bottom, 40)
             }
         }
-        .destructiveConfirmation($removeAction, onDelete: deleteSelected) { action, force in
+        .destructiveConfirmation(
+            $removeAction, onDelete: deleteSelected, deferral: RemovalDeferral(session: session, resource: .images)
+        ) { action, force in
             if action.targets.count > 1 {
                 await session.runBulk(.remove(force: force), on: .images, ids: Set(action.targets))?.wait()
             } else {

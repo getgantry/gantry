@@ -10,6 +10,8 @@ extension Notification.Name {
     static let gantryDumpState = Notification.Name("gantryDumpState")
     /// Debug builds only: the container detail selects a tab. Object: its name.
     static let gantryDebugContainerTab = Notification.Name("gantryDebugContainerTab")
+    /// Debug: the Delete key of the list that has a selection.
+    static let gantryDebugDelete = Notification.Name("gantryDebugDelete")
 }
 
 /// Runs `gantry://` links (see ``AppLink``). Window changes go to ContentView;
@@ -68,6 +70,15 @@ enum AppLinkHandler {
         case .containerTab(let name):
             #if DEBUG
             NotificationCenter.default.post(name: .gantryDebugContainerTab, object: name)
+            #endif
+        case .responderAction(let name):
+            #if DEBUG
+            // A locked screen has no key window, so no first responder.
+            switch name {
+            case "undo": AppLinkTarget.window?.undoManager?.undo()
+            case "redo": AppLinkTarget.window?.undoManager?.redo()
+            default: NotificationCenter.default.post(name: .gantryDebugDelete, object: nil)
+            }
             #endif
         }
     }
