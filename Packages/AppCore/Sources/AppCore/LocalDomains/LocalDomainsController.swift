@@ -175,7 +175,7 @@ public final class LocalDomainsController {
         if checkCertificate { await refreshCertificateState() }
 
         let wantHTTP = isEnabled ? httpPort : nil
-        if let running = http, running.port != wantHTTP || httpState != .running(port: running.port) {
+        if let running = http, !Self.serves(running, wantHTTP) || httpState != .running(port: running.port) {
             running.stop()
             http = nil
             httpState = .off
@@ -192,7 +192,7 @@ public final class LocalDomainsController {
         }
 
         let wantHTTPS = (isEnabled && isHTTPSEnabled && certificateTrusted) ? httpsPort : nil
-        if let running = https, running.port != wantHTTPS {
+        if let running = https, !Self.serves(running, wantHTTPS) {
             running.stop()
             https = nil
             httpsState = .off
@@ -227,6 +227,12 @@ public final class LocalDomainsController {
     private var lookup: LocalDomainProxy.Lookup {
         let routes = routes
         return { host in routes.withLock { $0.route(forHostHeader: host)?.upstream } }
+    }
+
+    /// Port 0 asks the system for a free port, so any port serves it.
+    private static func serves(_ proxy: LocalDomainProxy, _ wanted: Int?) -> Bool {
+        guard let wanted else { return false }
+        return wanted == 0 || proxy.port == wanted
     }
 
     private static func message(_ error: Error) -> String {
