@@ -68,24 +68,23 @@ public final class UnixSocketTransport: DockerTransport, Sendable {
             throw DockerError.connectionFailed(String(describing: error))
         }
 
+        // The body sequence of AsyncHTTPClient reads the socket on demand, so
+        // a full queue also stops the reads from the socket.
         let body = response.body
-        let bytes = AsyncThrowingStream<Data, Error> { continuation in
-            let task = Task {
-                do {
-                    for try await buffer in body {
-                        continuation.yield(Data(buffer.readableBytesView))
-                    }
-                    continuation.finish()
-                } catch is CancellationError {
-                    continuation.finish(throwing: DockerError.cancelled)
-                } catch {
-                    continuation.finish(throwing: error)
+        let queue = BoundedByteQueue()
+        let task = Task {
+            do {
+                for try await buffer in body {
+                    try await queue.send(Data(buffer.readableBytesView))
                 }
-            }
-            continuation.onTermination = { _ in
-                task.cancel()
+                await queue.finish()
+            } catch is CancellationError {
+                await queue.finish(throwing: DockerError.cancelled)
+            } catch {
+                await queue.finish(throwing: error)
             }
         }
+        let bytes = queue.stream(onClose: { task.cancel() })
 
         return DockerByteStream(
             status: Int(response.status.code),
