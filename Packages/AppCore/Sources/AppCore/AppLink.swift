@@ -33,6 +33,9 @@ public enum AppLink: Equatable, Sendable {
     /// Debug builds only: select a tab of the open container detail by its
     /// name in lower case, for example `changes`.
     case containerTab(String)
+    /// Debug builds only: open the dev container sheet for a folder. With
+    /// `start`, run it on `host`; with `shot`, write a PNG of the sheet.
+    case debugDevContainer(path: String, host: String?, start: Bool, shot: String?)
 
     public enum ComposeDebugAction: String, Sendable, Hashable {
         case down, pull
@@ -43,7 +46,7 @@ public enum AppLink: Equatable, Sendable {
         switch self {
         case .open, .settings: true
         case .palette, .snapshot, .state, .appearance, .activity, .menuBarSnapshot, .debugPull,
-             .cancelNewestOperation, .debugCompose, .debugImageSearch, .containerTab: false
+             .cancelNewestOperation, .debugCompose, .debugImageSearch, .containerTab, .debugDevContainer: false
         }
     }
 
@@ -108,6 +111,13 @@ public enum AppLink: Equatable, Sendable {
                 let source = query["source"] ?? "hub"
                 guard ["hub", "registry"].contains(source) else { return nil }
                 return .debugImageSearch(query: text, source: source, host: nonEmpty(query["host"]), path: file)
+            case "devcontainer":
+                guard let folder = query["path"], folder.hasPrefix("/") else { return nil }
+                let shot = query["shot"]
+                if let shot, !shot.hasPrefix("/") { return nil }
+                return .debugDevContainer(
+                    path: folder, host: nonEmpty(query["host"]), start: query["start"] == "1", shot: shot
+                )
             default:
                 return nil
             }

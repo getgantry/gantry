@@ -58,14 +58,25 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         #endif
     }
 
-    /// "Open With → Gantry" / double-click on a registered file: a Dockerfile
-    /// goes to the Build Image flow, anything else to Compose Up.
+    /// "Open With → Gantry" / double-click on a registered file: a folder with
+    /// a dev container configuration goes to the dev container sheet, a
+    /// Dockerfile to the Build Image flow, anything else to Compose Up.
     func application(_ application: NSApplication, open urls: [URL]) {
         for url in urls {
             if let link = AppLink.parse(url, scheme: SharedIdentifiers.urlScheme) {
                 AppLinkHandler.handle(link)
             } else if ControlRequestHandler.handles(url) {
                 ControlRequestHandler.handle(url)
+            } else if DevContainerOpen.hasConfiguration(url) {
+                DevContainerOpen.open(url)
+            } else if url.hasDirectoryPath {
+                // A folder on the Dock icon: build its Dockerfile, or explain
+                // in the dev container sheet what is missing.
+                if let dockerfile = DockerfileDetector.resolveDockerfile(at: url) {
+                    Self.openDockerfile(dockerfile)
+                } else {
+                    DevContainerOpen.open(url)
+                }
             } else if DockerfileDetector.isDockerfile(url) {
                 Self.openDockerfile(url)
             } else {

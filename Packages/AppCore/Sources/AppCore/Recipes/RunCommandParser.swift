@@ -81,6 +81,24 @@ public enum RunCommandParser {
         )
     }
 
+    /// Reads `docker run` options with no program and no image, as the
+    /// `runArgs` of `devcontainer.json` give them. The image and the command
+    /// of the result are empty; a bare word is reported as unsupported.
+    public static func parseOptions(_ words: [String]) throws(ParseError) -> Result {
+        var state = State()
+        state.recipe.detach = true
+        let marker = "\u{1}gantry-image"
+        try parseArguments(words + ["--", marker], state: &state)
+        if state.recipe.image != marker {
+            let raw = ([state.recipe.image] + state.recipe.command.filter { $0 != marker && $0 != "--" })
+                .joined(separator: " ")
+            state.reject(raw, String(localized: "Not supported by the New Container form.", bundle: .module))
+        }
+        state.recipe.image = ""
+        state.recipe.command = []
+        return Result(recipe: state.recipe, dialect: .docker, unsupported: state.unsupported, notes: state.notes)
+    }
+
     // MARK: - State
 
     struct State {

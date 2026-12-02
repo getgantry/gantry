@@ -69,6 +69,10 @@ enum AppLinkHandler {
             #if DEBUG
             NotificationCenter.default.post(name: .gantryDebugContainerTab, object: name)
             #endif
+        case .debugDevContainer(let path, let host, let start, let shot):
+            #if DEBUG
+            DebugActivity.openDevContainer(path: path, host: host, start: start, shot: shot)
+            #endif
         }
     }
 

@@ -29,6 +29,18 @@
 	<array>
 		<dict>
 			<key>CFBundleTypeName</key>
+			<string>Dev Container Folder</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSHandlerRank</key>
+			<string>Alternate</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>public.folder</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeName</key>
 			<string>Docker Compose file</string>
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>

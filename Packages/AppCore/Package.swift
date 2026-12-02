@@ -36,7 +36,8 @@ let package = Package(
             dependencies: [
                 "AppCore", "DockerKit", "SSHKit", "GantryShared", "Yams",
                 .product(name: "NIOCore", package: "swift-nio")
-            ]
+            ],
+            resources: [.copy("Fixtures")]
         )
     ]
 )

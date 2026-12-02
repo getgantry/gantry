@@ -58,6 +58,11 @@ struct AppLinkTests {
         #expect(parse("gantry://debug/compose?action=up&project=web") == nil)
         #expect(parse("gantry://debug/compose?action=down") == nil)
         #expect(parse("gantry://debug/tab?name=Changes") == .containerTab("changes"))
+        #expect(parse("gantry://debug/devcontainer?path=/p/app&host=Local&start=1&shot=/tmp/d.png")
+            == .debugDevContainer(path: "/p/app", host: "Local", start: true, shot: "/tmp/d.png"))
+        #expect(parse("gantry://debug/devcontainer?path=/p/app") == .debugDevContainer(path: "/p/app", host: nil, start: false, shot: nil))
+        #expect(parse("gantry://debug/devcontainer?path=app") == nil)
+        #expect(parse("gantry://debug/devcontainer?path=/p&shot=d.png") == nil)
         #expect(parse("gantry://debug/tab?name=changes")?.closesPalette == false)
         #expect(parse("gantry://debug/tab") == nil)
     }

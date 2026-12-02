@@ -183,6 +183,7 @@ struct ContentView: View {
     @State private var composeRequest: ComposeFileRequest?
     /// A Dockerfile dropped/opened, awaiting the Build Image sheet.
     @State private var buildRequest: DockerfileBuildRequest?
+    @State private var devContainerRequest: DevContainerRequest?
     @State private var rejectedDrop: RejectedDockerfile?
     /// Whether a drag is currently hovering a valid drop over the window.
     @State private var isDropTargeted = false
@@ -306,6 +307,18 @@ struct ContentView: View {
                 buildRequest = DockerfileBuildRequest(url: url)
             }
         }
+        .sheet(item: $devContainerRequest) { request in
+            DevContainerSheet(model: request.model ?? DevContainerModel(url: request.url))
+                .environment(model)
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .gantryOpenDevContainer)) { note in
+            _ = PendingDevContainerOpens.drain()
+            if let request = note.object as? DevContainerRequest {
+                devContainerRequest = request
+            } else if let url = note.object as? URL {
+                devContainerRequest = DevContainerRequest(url: url)
+            }
+        }
         .onDrop(of: [.fileURL], isTargeted: $isDropTargeted) { providers in
             handleDrop(providers)
         }
@@ -328,6 +341,7 @@ struct ContentView: View {
             // via Finder).
             for url in PendingComposeOpens.drain() { composeRequest = ComposeFileRequest(url: url) }
             for url in PendingDockerfileOpens.drain() { buildRequest = DockerfileBuildRequest(url: url) }
+            for url in PendingDevContainerOpens.drain() { devContainerRequest = DevContainerRequest(url: url) }
             if let jump = PendingContainerJump.take() { selectContainer(jump) }
         }
     }
@@ -789,7 +803,7 @@ struct ContentView: View {
         case .settings:
             openSettings()
         case .snapshot, .appearance, .state, .activity, .menuBarSnapshot, .debugPull, .cancelNewestOperation,
-             .debugCompose, .debugImageSearch, .containerTab:
+             .debugCompose, .debugImageSearch, .containerTab, .debugDevContainer:
             break
         }
     }
@@ -816,6 +830,9 @@ struct ContentView: View {
                     .foregroundStyle(.tint)
                 Text("Drop a Dockerfile to build an image")
                     .font(.headline)
+                Text("Drop a project folder to open its dev container")
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
             }
             .padding(28)
             .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
@@ -824,7 +841,8 @@ struct ContentView: View {
         .ignoresSafeArea()
     }
 
-    /// Resolves the first dropped item to a Dockerfile (file or a directory
+    /// Opens a dropped folder with a dev container configuration in the dev
+    /// container sheet; else resolves it to a Dockerfile (file or a directory
     /// containing one) and opens the Build Image sheet. Returns true when an
     /// item was accepted for loading.
     private func handleDrop(_ providers: [NSItemProvider]) -> Bool {
@@ -833,9 +851,12 @@ struct ContentView: View {
         }
         _ = provider.loadObject(ofClass: URL.self) { url, _ in
             guard let url else { return }
-            let dockerfile = DockerfileDetector.resolveDockerfile(at: url)
+            let isDevContainer = DevContainerOpen.hasConfiguration(url)
+            let dockerfile = isDevContainer ? nil : DockerfileDetector.resolveDockerfile(at: url)
             Task { @MainActor in
-                if let dockerfile {
+                if isDevContainer {
+                    devContainerRequest = DevContainerRequest(url: url)
+                } else if let dockerfile {
                     buildRequest = DockerfileBuildRequest(url: dockerfile)
                 } else {
                     rejectedDrop = RejectedDockerfile(url: url)
