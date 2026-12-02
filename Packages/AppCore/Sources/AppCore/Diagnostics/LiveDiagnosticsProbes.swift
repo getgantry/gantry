@@ -1,6 +1,5 @@
 import Foundation
 import Network
-import OSLog
 import SystemConfiguration
 
 /// The real probes: `container` CLI, `sysctl`, a TCP connection and the
@@ -52,50 +51,45 @@ public struct LiveDiagnosticsProbes: DiagnosticsProbes {
         return sections
     }
 
-    public func portIsOpen(host: String, port: Int, timeout: Duration) async -> Bool {
-        guard let nwPort = NWEndpoint.Port(rawValue: UInt16(clamping: port)) else { return false }
+    public func checkPort(host: String, port: Int, timeout: Duration) async -> String {
+        guard let nwPort = NWEndpoint.Port(rawValue: UInt16(clamping: port)) else { return "not a valid port" }
         let connection = NWConnection(host: NWEndpoint.Host(host), port: nwPort, using: .tcp)
-        let once = ResumeOnce<Bool>()
+        let once = ResumeOnce<String>()
         let result = await withCheckedContinuation { continuation in
             once.set(continuation)
             connection.stateUpdateHandler = { state in
                 switch state {
-                case .ready: once.resume(true)
-                case .failed, .waiting, .cancelled: once.resume(false)
+                case .ready: once.resume("open")
+                // `waiting` names the cause, for example no Local Network access.
+                case .waiting(let error), .failed(let error): once.resume("not reachable: \(error.localizedDescription)")
+                case .cancelled: once.resume("not reachable")
                 default: break
                 }
             }
             connection.start(queue: .global())
             Task {
                 try? await Task.sleep(for: timeout)
-                once.resume(false)
+                once.resume("no answer in \(timeout.components.seconds) seconds")
             }
         }
         connection.cancel()
         return result
     }
 
+    /// `log show` reads the persisted and the in-memory entries of every
+    /// Gantry process in a few seconds. `OSLogStore` of the current process
+    /// took more than a minute in a running app.
     public func logEntries(since: Date) async throws -> [DiagnosticsSnapshot.LogEntry] {
-        let store = try OSLogStore(scope: .currentProcessIdentifier)
-        let predicate = NSPredicate(format: "subsystem == %@", Self.logSubsystem)
-        let entries = try store.getEntries(at: store.position(date: since), matching: predicate)
-        return entries.compactMap { entry in
-            guard let log = entry as? OSLogEntryLog else { return nil }
-            return DiagnosticsSnapshot.LogEntry(
-                date: log.date, level: Self.levelName(log.level), category: log.category, message: log.composedMessage
-            )
+        let minutes = max(1, Int(Date().timeIntervalSince(since) / 60))
+        let result = await AppleContainerControl.run("/usr/bin/log", [
+            "show", "--last", "\(minutes)m", "--info", "--style", "ndjson",
+            "--predicate", "subsystem == \"\(Self.logSubsystem)\"",
+        ])
+        guard result.exitCode == 0 else {
+            let message = result.stderr.trimmingCharacters(in: .whitespacesAndNewlines)
+            throw OperationFailure(message.isEmpty ? "log show failed with exit \(result.exitCode)" : message)
         }
-    }
-
-    static func levelName(_ level: OSLogEntryLog.Level) -> String {
-        switch level {
-        case .debug: "debug"
-        case .info: "info"
-        case .notice: "notice"
-        case .error: "error"
-        case .fault: "fault"
-        default: "default"
-        }
+        return DiagnosticsLogParser.parse(ndjson: result.stdout)
     }
 
     static func sysctlString(_ name: String) -> String? {

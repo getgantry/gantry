@@ -6,7 +6,8 @@ import DockerKit
 public protocol DiagnosticsProbes: Sendable {
     func system() async -> DiagnosticsSnapshot.System
     func appleSections(cliOverride: String?) async -> [DiagnosticsSnapshot.Section]
-    func portIsOpen(host: String, port: Int, timeout: Duration) async -> Bool
+    /// "open", or why the port is not reachable.
+    func checkPort(host: String, port: Int, timeout: Duration) async -> String
     func logEntries(since: Date) async throws -> [DiagnosticsSnapshot.LogEntry]
 }
 
@@ -40,10 +41,32 @@ public struct DiagnosticsTarget: Sendable {
     }
 }
 
+/// Reads the `log show --style ndjson` output.
+public enum DiagnosticsLogParser {
+    public static func parse(ndjson: String) -> [DiagnosticsSnapshot.LogEntry] {
+        let format = DateFormatter()
+        format.locale = Locale(identifier: "en_US_POSIX")
+        format.dateFormat = "yyyy-MM-dd HH:mm:ss.SSSSSSZ"
+        return ndjson.split(whereSeparator: \.isNewline).compactMap { line in
+            guard let object = try? JSONSerialization.jsonObject(with: Data(line.utf8)) as? [String: Any],
+                  object["eventType"] as? String == "logEvent",
+                  let stamp = object["timestamp"] as? String, let date = format.date(from: stamp) else { return nil }
+            return DiagnosticsSnapshot.LogEntry(
+                date: date,
+                level: (object["messageType"] as? String ?? "default").lowercased(),
+                category: object["category"] as? String ?? "",
+                message: object["eventMessage"] as? String ?? "",
+                processID: object["processID"] as? Int
+            )
+        }
+    }
+}
+
 public enum DiagnosticsCollector {
     public static let hostTimeout: Duration = .seconds(10)
     public static let logWindow: TimeInterval = 3600
     public static let logEntryLimit = 1000
+    public static let logTimeout: Duration = .seconds(20)
 
     /// Collects all hosts at the same time; each has its own time limit.
     public static func collect(
@@ -70,11 +93,15 @@ public enum DiagnosticsCollector {
             createdAt: now, app: app, system: await system, hosts: hosts,
             operations: Array(operations.prefix(DiagnosticsReport.operationLimit))
         )
-        do {
-            let entries = try await probes.logEntries(since: now.addingTimeInterval(-logWindow))
-            snapshot.logEntries = Array(entries.suffix(logEntryLimit))
-        } catch {
-            snapshot.logProblem = error.localizedDescription
+        let since = now.addingTimeInterval(-logWindow)
+        let log = await withTimeout(logTimeout) { () -> Result<[DiagnosticsSnapshot.LogEntry], OperationFailure> in
+            do { return .success(try await probes.logEntries(since: since)) }
+            catch { return .failure(OperationFailure(error.localizedDescription)) }
+        }
+        switch log {
+        case .success(let entries)?: snapshot.logEntries = Array(entries.suffix(logEntryLimit))
+        case .failure(let error)?: snapshot.logProblem = error.message
+        case nil: snapshot.logProblem = "no answer in \(logTimeout.components.seconds) seconds"
         }
         return snapshot
     }
@@ -90,8 +117,8 @@ public enum DiagnosticsCollector {
             host.otherNames += facts.otherNames
         }
         if let sshHost = host.sshHost, let port = target.sshPort {
-            let open = await probes.portIsOpen(host: sshHost, port: port, timeout: .seconds(5))
-            host.sections.append(.init("SSH reachability", "TCP port \(port): \(open ? "open" : "not reachable")"))
+            let result = await probes.checkPort(host: sshHost, port: port, timeout: .seconds(5))
+            host.sections.append(.init("SSH reachability", "TCP port \(port): \(result)"))
         }
         return host
     }

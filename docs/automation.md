@@ -39,6 +39,8 @@ scripts/gantry-ctl 'debug/compose?action=pull&project=web&host=nettop'    # Comp
 scripts/gantry-ctl 'debug/imagesearch?query=nginx&host=nettop&path=/path/search.png'   # search, select the first result, PNG of the sheet
 scripts/gantry-ctl 'debug/imagesearch?query=ghcr.io/o/i&source=registry&path=/path/tags.png'   # tags of a repository on a registry
 scripts/gantry-ctl 'debug/tab?name=changes'                               # select a tab of the open container (overview, logs, files, changes, …)
+scripts/gantry-ctl 'debug/diagnostics?path=/path/report.zip'              # collect a diagnostics report and write the zip
+scripts/gantry-ctl 'debug/diagnostics?path=/path/sheet.png&hostnames=1&ips=mask'   # PNG of the report sheet; options as in the sheet
 ```
 
 `GANTRY_APP` selects the copy when more than one runs. Its value is a part of the path to the `.app`.

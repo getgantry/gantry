@@ -83,6 +83,7 @@ struct GantryApp: App {
 
             SectionCommands(openComposeFile: openComposeFile, openDockerfile: openDockerfile)
             LogCommands()
+            DiagnosticsCommands()
         }
 
         // Standalone host shell windows (one per open request).

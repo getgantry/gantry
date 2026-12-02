@@ -10,7 +10,7 @@ AppCore gets a `Diagnostics` folder with four parts:
 - `DiagnosticsRedactor`: pure text redaction. It masks env values, secret keys and labels, token patterns, URL credentials and private key blocks. It also masks host names, SSH users, the home folder user, and IP addresses as an option.
 - `DiagnosticsSnapshot`: the raw data that Gantry collects (app, system, hosts, log entries, operations). It is plain `Sendable` values.
 - `DiagnosticsReport`: makes the report files and the summary from a snapshot and the redaction options. It also makes the GitHub new-issue URL. All of this is pure, so the sheet can change an option without a new collection.
-- `DiagnosticsCollector`: collects a snapshot from the `AppModel` sessions and the `OperationCenter`. The side effects are behind the `DiagnosticsProbes` protocol (`container` CLI, TCP check of the SSH port, unified log, system facts). Each host has a 10-second limit.
+- `DiagnosticsCollector`: collects a snapshot from the `AppModel` sessions and the `OperationCenter`. The side effects are behind the `DiagnosticsProbes` protocol (`container` CLI, TCP check of the SSH port, `log show`, system facts). Each host has a 10-second limit.
 - `StoredZip`: writes a zip with stored entries and CRC-32. It needs no external tool.
 
 The app gets `DiagnosticsSheet` (file list, text preview, two options, Copy Summary, Report an Issue, Save…), a Help menu item, and the Debug link `debug/diagnostics`.
@@ -20,7 +20,7 @@ The app gets `DiagnosticsSheet` (file list, text preview, two options, Copy Summ
 - apple/container 1.7.1: `container --version` prints `container CLI version 1.7.1 (build: release, commit: a15b460)`. `container system status --format json` prints `{"status":"unregistered"}` and exits 1 when the services are not registered. `container system df --format json` fails with an XPC error when the services are stopped. The report keeps the CLI text of each failure.
 - Kernel state comes from `AppleContainerControl.defaultKernel()`. Builder state comes from `builderStatus()`.
 - Docker hosts: the connected `DockerClient` gives `/version`, `/info` and `/system/df`. A disconnected host gets its last status. Gantry does not connect it for the report.
-- Unified log: `OSLogStore(scope: .currentProcessIdentifier)` needs no extra rights. The `.system` scope needs admin rights, so the report reads the current process only. The filter is the subsystem `com.andrewkomkov.Gantry`.
+- Unified log: `OSLogStore(scope: .currentProcessIdentifier)` needs no extra rights, but in the running app it took about 90 seconds (the sample shows `OSLogCurrentProcessEnumerator init`). `/usr/bin/log show --last 60m --info --style ndjson --predicate 'subsystem == "com.andrewkomkov.Gantry"'` took about 2 seconds on this Mac. Gantry uses `log show` with a 20-second limit. The parser has a test with lines from macOS 27.2.
 - Hardware model: `sysctlbyname("hw.model")`.
 - Zip: Foundation has no zip writer. `ditto` is a process. A small stored-zip writer is about 80 lines and is testable. `unzip -t` in a test checks it.
 
@@ -37,7 +37,8 @@ The app gets `DiagnosticsSheet` (file list, text preview, two options, Copy Summ
 - `Packages/AppCore/Sources/AppCore/Diagnostics/DiagnosticsRedactor.swift` (new)
 - `Packages/AppCore/Sources/AppCore/Diagnostics/DiagnosticsSnapshot.swift` (new)
 - `Packages/AppCore/Sources/AppCore/Diagnostics/DiagnosticsReport.swift` (new)
-- `Packages/AppCore/Sources/AppCore/Diagnostics/DiagnosticsCollector.swift` (new)
+- `Packages/AppCore/Sources/AppCore/Diagnostics/DiagnosticsCollector.swift` (new, with `DiagnosticsLogParser`)
+- `Packages/AppCore/Sources/AppCore/Diagnostics/LiveDiagnosticsProbes.swift` (new)
 - `Packages/AppCore/Sources/AppCore/Diagnostics/StoredZip.swift` (new)
 - `Packages/AppCore/Sources/AppCore/AppLink.swift` (`debugDiagnostics`)
 - `Packages/AppCore/Tests/AppCoreTests/DiagnosticsTests.swift` (new)

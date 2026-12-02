@@ -140,14 +140,15 @@ public struct DiagnosticsReport: Sendable, Equatable {
     }
 
     static func logText(_ snapshot: DiagnosticsSnapshot) -> String {
-        var lines = ["Gantry log entries of the last hour (this app process)", ""]
+        var lines = ["Gantry log entries of the last hour (all Gantry processes)", ""]
         if let problem = snapshot.logProblem {
             lines.append("The log could not be read: \(problem)")
         } else if snapshot.logEntries.isEmpty {
             lines.append("No entries.")
         }
         for entry in snapshot.logEntries {
-            lines.append("\(stamp(entry.date)) [\(entry.level)] \(entry.category): \(entry.message)")
+            let process = entry.processID.map { " pid \($0)" } ?? ""
+            lines.append("\(stamp(entry.date))\(process) [\(entry.level)] \(entry.category): \(entry.message)")
         }
         return lines.joined(separator: "\n") + "\n"
     }

@@ -5,7 +5,7 @@
 
 **Created**: 2026-12-02
 
-**Status**: Draft
+**Status**: Implemented (the click checks of the sheet are open, see tasks.md T018)
 
 **Input**: User description: "Help > Create Diagnostics Report… and the automation link `debug/diagnostics`. One zip with: app version and build, macOS version, hardware model, the host list with kinds and reachability (no credentials, no keys, no env values; host names masked unless the user ticks Include host names); for Apple hosts `container system status`, `container --version`, kernel and builder state, disk use; for Docker hosts `/version`, an `/info` summary (redacted) and SSH reachability; Gantry log lines of the last hour from the unified log; the last 20 operation results from Activity. A preview sheet shows exactly what is in the report before the save, and Copy Summary gives a short text for a GitHub issue. Strict redaction with AppCore tests: env vars, labels that look like secrets, tokens, IPs as an option. Report an Issue opens a prefilled GitHub new-issue URL (no upload of the file)."
 
@@ -78,7 +78,7 @@ A maintainer or a test script runs `scripts/gantry-ctl "debug/diagnostics?path=/
 - **FR-002**: The report MUST hold these files: `summary.md` (app version and build, macOS version, hardware model, architecture, host list with kind and reachability), one `hosts/<alias>.txt` per host, `gantry-log.txt` and `activity.txt`.
 - **FR-003**: For an Apple host, the file MUST hold `container --version`, `container system status --format json`, the default kernel state, the builder state and `container system df --format json`, when the CLI gives them.
 - **FR-004**: For a Docker host, the file MUST hold the `/version` fields, a summary of `/info` (counts, OS, architecture, CPUs, memory, server version, swarm state) and the system disk use. For an SSH host it MUST also hold a TCP reachability check of the SSH port.
-- **FR-005**: The log file MUST hold the Gantry log entries of the last hour from the app process, with time, level and category.
+- **FR-005**: The log file MUST hold the Gantry log entries of the last hour (all Gantry processes), with time, process ID, level and category.
 - **FR-006**: The activity file MUST hold the newest 20 finished operations: kind, title, host alias, state, time, and the error text for failures.
 - **FR-007**: Every text in the report MUST go through the redactor of User Story 2. The redactor MUST live in AppCore and have unit tests.
 - **FR-008**: The report MUST NOT hold SSH identity file paths, passwords, registry credentials, kubeconfig data or environment values.
@@ -104,6 +104,6 @@ A maintainer or a test script runs `scripts/gantry-ctl "debug/diagnostics?path=/
 ## Assumptions
 
 - The report is a zip with stored (not compressed) entries. The files are small text files, so compression is not necessary, and Gantry needs no external tool.
-- The log comes from the current app process only (the unified log scope that needs no extra rights). Entries of earlier app runs are not in the report.
+- The log comes from `log show` for the Gantry subsystem, with info entries. It also holds entries of earlier app runs in the last hour. A Mac that refuses `log show` gives a report with the reason in the log file.
 - The redactor is careful but not perfect. The preview is the last check, so the user sees all text before it leaves the Mac.
 - The report shows image and container names in the operation titles. These are not secrets.

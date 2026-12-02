@@ -96,12 +96,14 @@ public struct DiagnosticsSnapshot: Sendable, Equatable {
         public var level: String
         public var category: String
         public var message: String
+        public var processID: Int?
 
-        public init(date: Date, level: String, category: String, message: String) {
+        public init(date: Date, level: String, category: String, message: String, processID: Int? = nil) {
             self.date = date
             self.level = level
             self.category = category
             self.message = message
+            self.processID = processID
         }
     }
 
