@@ -78671,6 +78671,694 @@
           }
         }
       }
+    },
+    "The target volume is not empty. Select a new or an empty volume.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The target volume is not empty. Select a new or an empty volume."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Целевият том не е празен. Изберете нов или празен том."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cílový svazek není prázdný. Vyberte nový nebo prázdný svazek."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Målvolumenet er ikke tomt. Vælg et nyt eller et tomt volumen."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Ziel-Volume ist nicht leer. Wähle ein neues oder ein leeres Volume."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ο τόμος προορισμού δεν είναι κενός. Επιλέξτε νέο ή κενό τόμο."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El volumen de destino no está vacío. Selecciona un volumen nuevo o vacío."
+          }
+        },
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sihtköide pole tühi. Vali uus või tühi köide."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kohdetaltio ei ole tyhjä. Valitse uusi tai tyhjä taltio."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le volume cible n’est pas vide. Sélectionnez un volume nouveau ou vide."
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ciljni volumen nije prazan. Odaberite novi ili prazan volumen."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A célkötet nem üres. Válasszon új vagy üres kötetet."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il volume di destinazione non è vuoto. Seleziona un volume nuovo o vuoto."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paskirties tomas nėra tuščias. Pasirinkite naują arba tuščią tomą."
+          }
+        },
+        "lv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mērķa sējums nav tukšs. Atlasiet jaunu vai tukšu sējumu."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Målvolumet er ikke tomt. Velg et nytt eller et tomt volum."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het doelvolume is niet leeg. Selecteer een nieuw of leeg volume."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wolumin docelowy nie jest pusty. Wybierz nowy lub pusty wolumin."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O volume de destino não está vazio. Selecione um volume novo ou vazio."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volumul țintă nu este gol. Selectează un volum nou sau gol."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Целевой том не пуст. Выберите новый или пустой том."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cieľový zväzok nie je prázdny. Vyberte nový alebo prázdny zväzok."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ciljni nosilec ni prazen. Izberite nov ali prazen nosilec."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Циљни волумен није празан. Изаберите нови или празан волумен."
+          }
+        },
+        "sr-Latn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ciljni volumen nije prazan. Izaberite novi ili prazan volumen."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Målvolymen är inte tom. Välj en ny eller tom volym."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Цільовий том не порожній. Виберіть новий або порожній том."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目标卷不为空。请选择新卷或空卷。"
+          }
+        }
+      }
+    },
+    "A volume with the name %@ already exists on the host.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A volume with the name %@ already exists on the host."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На хоста вече има том с име %@."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Svazek s názvem %@ už na hostiteli existuje."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der findes allerede et volumen med navnet %@ på værten."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf dem Host gibt es bereits ein Volume mit dem Namen %@."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Υπάρχει ήδη τόμος με το όνομα %@ στο host."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ya existe un volumen con el nombre %@ en el host."
+          }
+        },
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hostil on juba köide nimega %@."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Isännällä on jo taltio nimeltä %@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un volume nommé %@ existe déjà sur l’hôte."
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volumen s nazivom %@ već postoji na hostu."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A gazdagépen már van %@ nevű kötet."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sull’host esiste già un volume con il nome %@."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serveryje jau yra tomas pavadinimu %@."
+          }
+        },
+        "lv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resursdatorā jau ir sējums ar nosaukumu %@."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Det finnes allerede et volum med navnet %@ på verten."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Er bestaat al een volume met de naam %@ op de host."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wolumin o nazwie %@ już istnieje na hoście."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Já existe um volume com o nome %@ no host."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pe gazdă există deja un volum cu numele %@."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На хосте уже есть том с именем %@."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zväzok s názvom %@ už na hostiteľovi existuje."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nosilec z imenom %@ na gostitelju že obstaja."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Волумен са називом %@ већ постоји на хосту."
+          }
+        },
+        "sr-Latn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volumen sa nazivom %@ već postoji na hostu."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Det finns redan en volym med namnet %@ på värden."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На хості вже є том з назвою %@."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "主机上已存在名为 %@ 的卷。"
+          }
+        }
+      }
+    },
+    "“%@” is not a valid volume name. Use letters, digits, “_”, “.” and “-”, and start with a letter or digit.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” is not a valid volume name. Use letters, digits, “_”, “.” and “-”, and start with a letter or digit."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ не е валидно име на том. Използвайте букви, цифри, „_“, „.“ и „-“ и започнете с буква или цифра."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ není platný název svazku. Použijte písmena, číslice, „_“, „.“ a „-“ a začněte písmenem nebo číslicí."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” er ikke et gyldigt volumennavn. Brug bogstaver, tal, “_”, “.” og “-”, og start med et bogstav eller et tal."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ ist kein gültiger Volume-Name. Verwende Buchstaben, Ziffern, „_“, „.“ und „-“ und beginne mit einem Buchstaben oder einer Ziffer."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το «%@» δεν είναι έγκυρο όνομα τόμου. Χρησιμοποιήστε γράμματα, ψηφία, «_», «.» και «-» και ξεκινήστε με γράμμα ή ψηφίο."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” no es un nombre de volumen válido. Usa letras, dígitos, “_”, “.” y “-”, y empieza con una letra o un dígito."
+          }
+        },
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@” pole sobiv köite nimi. Kasuta tähti, numbreid, „_”, „.” ja „-” ning alusta tähe või numbriga."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "”%@” ei ole kelvollinen taltion nimi. Käytä kirjaimia, numeroita sekä merkkejä ”_”, ”.” ja ”-” ja aloita kirjaimella tai numerolla."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "« %@ » n’est pas un nom de volume valide. Utilisez des lettres, des chiffres, « _ », « . » et « - », et commencez par une lettre ou un chiffre."
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@” nije valjan naziv volumena. Koristite slova, znamenke, „_”, „.” i „-” te počnite slovom ili znamenkom."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A(z) „%@” nem érvényes kötetnév. Használjon betűket, számjegyeket, „_”, „.” és „-” karaktert, és betűvel vagy számjeggyel kezdje."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” non è un nome di volume valido. Usa lettere, cifre, “_”, “.” e “-” e inizia con una lettera o una cifra."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ nėra tinkamas tomo pavadinimas. Naudokite raides, skaitmenis, „_“, „.“ ir „-“ ir pradėkite raide arba skaitmeniu."
+          }
+        },
+        "lv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” nav derīgs sējuma nosaukums. Izmantojiet burtus, ciparus, “_”, “.” un “-” un sāciet ar burtu vai ciparu."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«%@» er ikke et gyldig volumnavn. Bruk bokstaver, sifre, «_», «.» og «-», og start med en bokstav eller et siffer."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‘%@’ is geen geldige volumenaam. Gebruik letters, cijfers, ‘_’, ‘.’ en ‘-’ en begin met een letter of cijfer."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@” nie jest prawidłową nazwą woluminu. Użyj liter, cyfr, „_”, „.” i „-” i zacznij od litery lub cyfry."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” não é um nome de volume válido. Utilize letras, algarismos, “_”, “.” e “-” e comece com uma letra ou um algarismo."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@” nu este un nume de volum valid. Folosește litere, cifre, „_”, „.” și „-” și începe cu o literă sau o cifră."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«%@» — недопустимое имя тома. Используйте буквы, цифры, «_», «.» и «-» и начинайте с буквы или цифры."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ nie je platný názov zväzku. Použite písmená, číslice, „_“, „.“ a „-“ a začnite písmenom alebo číslicou."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "»%@« ni veljavno ime nosilca. Uporabite črke, števke, »_«, ».« in »-« ter začnite s črko ali števko."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ није исправан назив волумена. Користите слова, цифре, „_“, „.“ и „-“ и почните словом или цифром."
+          }
+        },
+        "sr-Latn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ nije ispravan naziv volumena. Koristite slova, cifre, „_“, „.“ i „-“ i počnite slovom ili cifrom."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "”%@” är inte ett giltigt volymnamn. Använd bokstäver, siffror, ”_”, ”.” och ”-” och börja med en bokstav eller siffra."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«%@» — неприпустима назва тому. Використовуйте літери, цифри, «_», «.» і «-» та починайте з літери або цифри."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@”不是有效的卷名称。请使用字母、数字、“_”、“.”和“-”，并以字母或数字开头。"
+          }
+        }
+      }
+    },
+    "Select another host. To copy on the same host, use Clone.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select another host. To copy on the same host, use Clone."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Изберете друг хост. За копиране на същия хост използвайте „Клониране“."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vyberte jiného hostitele. Ke kopírování na stejném hostiteli použijte Klonovat."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vælg en anden vært. Brug Klon for at kopiere på den samme vært."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle einen anderen Host. Verwende „Klonen“, um auf demselben Host zu kopieren."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Επιλέξτε άλλο host. Για αντιγραφή στο ίδιο host, χρησιμοποιήστε την Κλωνοποίηση."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selecciona otro host. Para copiar en el mismo host, usa Clonar."
+          }
+        },
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vali teine host. Samal hostil kopeerimiseks kasuta kloonimist."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valitse toinen isäntä. Kopioi samalla isännällä toiminnolla Kloonaa."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sélectionnez un autre hôte. Pour copier sur le même hôte, utilisez Cloner."
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odaberite drugi host. Za kopiranje na istom hostu upotrijebite Kloniraj."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Válasszon másik gazdagépet. Ugyanazon a gazdagépen a Klónozás funkcióval másolhat."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seleziona un altro host. Per copiare sullo stesso host, usa Clona."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasirinkite kitą serverį. Norėdami kopijuoti tame pačiame serveryje, naudokite klonavimą."
+          }
+        },
+        "lv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atlasiet citu resursdatoru. Lai kopētu tajā pašā resursdatorā, izmantojiet klonēšanu."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Velg en annen vert. Bruk Klon for å kopiere på samme vert."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selecteer een andere host. Gebruik Klonen om op dezelfde host te kopiëren."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz inny host. Aby skopiować na tym samym hoście, użyj klonowania."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selecione outro host. Para copiar no mesmo host, utilize Clonar."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selectează altă gazdă. Pentru a copia pe aceeași gazdă, folosește Clonează."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите другой хост. Для копирования на том же хосте используйте клонирование."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vyberte iného hostiteľa. Na kopírovanie na rovnakom hostiteľovi použite Klonovať."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Izberite drugega gostitelja. Za kopiranje na istem gostitelju uporabite Kloniraj."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Изаберите други хост. За копирање на истом хосту користите клонирање."
+          }
+        },
+        "sr-Latn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Izaberite drugi host. Za kopiranje na istom hostu koristite kloniranje."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Välj en annan värd. Använd Klona för att kopiera på samma värd."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Виберіть інший хост. Для копіювання на тому самому хості використовуйте клонування."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请选择其他主机。要在同一主机上复制，请使用“克隆”。"
+          }
+        }
+      }
     }
   }
 }

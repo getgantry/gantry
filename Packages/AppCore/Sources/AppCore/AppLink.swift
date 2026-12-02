@@ -36,6 +36,13 @@ public enum AppLink: Equatable, Sendable {
     /// Debug builds only: set the content size of the main window in points.
     /// The window's minimum size still applies; a missing height keeps it.
     case windowSize(width: Int, height: Int?)
+    /// Debug builds only: clone, export, import or copy a volume without the
+    /// sheet. `file` is the archive for export and import; `target` the host of a copy.
+    case debugVolume(action: VolumeDebugAction, volume: String, name: String?, host: String?, target: String?, file: String?)
+
+    public enum VolumeDebugAction: String, Sendable, Hashable {
+        case clone, export, `import`, copy
+    }
 
     public enum ComposeDebugAction: String, Sendable, Hashable {
         case down, pull
@@ -46,7 +53,8 @@ public enum AppLink: Equatable, Sendable {
         switch self {
         case .open, .settings: true
         case .palette, .snapshot, .state, .appearance, .activity, .menuBarSnapshot, .debugPull,
-             .cancelNewestOperation, .debugCompose, .debugImageSearch, .containerTab, .windowSize: false
+             .cancelNewestOperation, .debugCompose, .debugImageSearch, .containerTab, .windowSize,
+             .debugVolume: false
         }
     }
 
@@ -116,6 +124,15 @@ public enum AppLink: Equatable, Sendable {
                 let source = query["source"] ?? "hub"
                 guard ["hub", "registry"].contains(source) else { return nil }
                 return .debugImageSearch(query: text, source: source, host: nonEmpty(query["host"]), path: file)
+            case "volume":
+                guard let action = query["action"].flatMap(VolumeDebugAction.init(rawValue:)),
+                      let volume = nonEmpty(query["volume"]) else { return nil }
+                let file = nonEmpty(query["file"])
+                if action == .export || action == .import, file?.hasPrefix("/") != true { return nil }
+                return .debugVolume(
+                    action: action, volume: volume, name: nonEmpty(query["name"]),
+                    host: nonEmpty(query["host"]), target: nonEmpty(query["target"]), file: file
+                )
             default:
                 return nil
             }

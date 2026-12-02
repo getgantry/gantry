@@ -3,7 +3,7 @@
 
 **Feature Branch**: `feat/volume-clone-import`
 **Created**: 2026-12-02
-**Status**: Draft
+**Status**: Implemented (live checks: see tasks.md)
 
 **Input**: For Docker hosts (local and over SSH) and Apple `container` hosts, a volume can be cloned on the same host, exported to a `.tar.gz` file, imported from a `.tar` or `.tar.gz` file into a new or empty volume, and copied to another host. Reuse the helper paths of spec 019.
 

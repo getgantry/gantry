@@ -789,7 +789,8 @@ struct ContentView: View {
         case .settings:
             openSettings()
         case .snapshot, .appearance, .state, .activity, .menuBarSnapshot, .debugPull, .cancelNewestOperation,
-             .debugCompose, .debugImageSearch, .containerTab, .windowSize:
+             .debugCompose, .debugImageSearch, .containerTab, .windowSize,
+             .debugVolume:
             break
         }
     }

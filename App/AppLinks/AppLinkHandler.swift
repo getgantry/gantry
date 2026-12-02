@@ -73,6 +73,10 @@ enum AppLinkHandler {
             #if DEBUG
             resizeWindow(width: width, height: height)
             #endif
+        case .debugVolume(let action, let volume, let name, let host, let target, let file):
+            #if DEBUG
+            DebugActivity.runVolume(action, volume: volume, name: name, host: host, target: target, file: file)
+            #endif
         }
     }
 
@@ -302,6 +306,27 @@ enum DebugActivity {
               let session = model.session(id: hostID) else { return }
         // The same path as Pull in the Search Images sheet: host platform, Activity, menu bar.
         ImagePullOperation.start(reference: reference, platform: session.pullPlatform, session: session)
+    }
+
+    /// The same operations as the volume sheets, without the sheets.
+    static func runVolume(
+        _ action: AppLink.VolumeDebugAction, volume: String, name: String?, host: String?, target: String?, file: String?
+    ) {
+        guard let model = LiveFleet.model else { return }
+        let hosts = model.sessions.map { ($0.id, $0.host.name) }
+        guard let hostID = AppLink.resolveHost(host, in: hosts), let session = model.session(id: hostID) else { return }
+        switch action {
+        case .clone:
+            VolumeCopyActions.clone(session: session, source: volume, as: name ?? volume + "-copy")
+        case .export:
+            VolumeCopyActions.export(session: session, volume: volume, to: URL(fileURLWithPath: file ?? ""))
+        case .import:
+            VolumeCopyActions.importArchive(session: session, file: URL(fileURLWithPath: file ?? ""), into: name ?? volume)
+        case .copy:
+            guard let targetID = AppLink.resolveHost(target, in: hosts), targetID != hostID,
+                  let other = model.session(id: targetID) else { return }
+            VolumeCopyActions.copy(session: session, source: volume, to: other, as: name ?? volume)
+        }
     }
 }
 #endif
