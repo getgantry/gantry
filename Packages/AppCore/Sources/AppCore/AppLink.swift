@@ -33,6 +33,9 @@ public enum AppLink: Equatable, Sendable {
     /// Debug builds only: select a tab of the open container detail by its
     /// name in lower case, for example `changes`.
     case containerTab(String)
+    /// Debug builds only: set the content size of the main window in points.
+    /// The window's minimum size still applies; a missing height keeps it.
+    case windowSize(width: Int, height: Int?)
 
     public enum ComposeDebugAction: String, Sendable, Hashable {
         case down, pull
@@ -43,7 +46,7 @@ public enum AppLink: Equatable, Sendable {
         switch self {
         case .open, .settings: true
         case .palette, .snapshot, .state, .appearance, .activity, .menuBarSnapshot, .debugPull,
-             .cancelNewestOperation, .debugCompose, .debugImageSearch, .containerTab: false
+             .cancelNewestOperation, .debugCompose, .debugImageSearch, .containerTab, .windowSize: false
         }
     }
 
@@ -99,6 +102,11 @@ public enum AppLink: Equatable, Sendable {
             case "tab":
                 guard let name = nonEmpty(query["name"]?.lowercased()) else { return nil }
                 return .containerTab(name)
+            case "window":
+                guard let width = query["width"].flatMap(Int.init), width >= 0 else { return nil }
+                let height = query["height"].flatMap(Int.init)
+                if let height, height < 0 { return nil }
+                return .windowSize(width: width, height: height)
             case "compose":
                 guard let action = query["action"].flatMap(ComposeDebugAction.init(rawValue:)),
                       let project = nonEmpty(query["project"]) else { return nil }
