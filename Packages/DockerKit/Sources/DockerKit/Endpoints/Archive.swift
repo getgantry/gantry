@@ -45,6 +45,21 @@ extension DockerClient {
         )
     }
 
+    /// `PUT /containers/{id}/archive?path=` with a streamed body: a tar, or a
+    /// tar compressed with gzip, bzip2 or xz. The body is never fully in memory.
+    public func uploadArchive(containerID: String, path: String, stream: AsyncThrowingStream<Data, Error>) async throws {
+        let request = DockerRequest(
+            method: .put,
+            path: versionPrefix + "/containers/\(containerID)/archive",
+            query: [URLQueryItem(name: "path", value: path)],
+            headers: ["Content-Type": "application/x-tar"]
+        )
+        let response = try await transport.upload(request, body: stream)
+        guard response.status == 200 else {
+            throw DockerError.apiError(status: response.status, message: errorMessage(from: response.body))
+        }
+    }
+
     /// Upper bound on bytes buffered while listing a directory via the archive
     /// path. Beyond this the subtree is assumed too large to tar just to read
     /// one level, and the download is aborted.

@@ -175,6 +175,57 @@ public actor SSHDialStdioTransport: DockerTransport {
         return DockerByteStream(status: head.status, headers: head.headers, bytes: bytes)
     }
 
+    /// Sends the body in chunks on its own tunnel. Each tunnel write waits
+    /// for the SSH channel, so a slow link slows the body source.
+    public func upload(_ request: DockerRequest, body: AsyncThrowingStream<Data, Error>) async throws -> DockerResponse {
+        let tunnel = try await openTunnel()
+        let id = UUID()
+        streamTunnels[id] = tunnel
+        do {
+            try await tunnel.write(HTTP1RequestSerializer.serializeChunkedHead(request))
+            for try await chunk in body where !chunk.isEmpty {
+                try await tunnel.write(HTTP1ChunkEncoder.chunk(chunk))
+            }
+            try await tunnel.write(HTTP1ChunkEncoder.end)
+            let response = try await Self.readResponse(from: tunnel.inbound)
+            await closeStreamTunnel(id)
+            guard let response else {
+                throw DockerError.connectionFailed("no response from remote daemon")
+            }
+            return response
+        } catch {
+            await closeStreamTunnel(id)
+            if error is CancellationError { throw DockerError.cancelled }
+            if error is DockerError { throw error }
+            throw await mapTunnelError(error, on: tunnel)
+        }
+    }
+
+    /// Reads one buffered response; nil when the tunnel ends before a head.
+    static func readResponse(from inbound: AsyncStream<Data>) async throws -> DockerResponse? {
+        var parser = HTTP1ResponseParser()
+        var status: Int?
+        var headers: [String: String] = [:]
+        var body = Data()
+        func apply(_ events: [HTTP1ResponseParser.Event]) -> Bool {
+            for event in events {
+                switch event {
+                case .head(let code, let values): status = code; headers = values
+                case .body(let data): body.append(data)
+                case .end: return true
+                }
+            }
+            return false
+        }
+        var ended = false
+        for await chunk in inbound where apply(try parser.ingest(chunk)) {
+            ended = true
+            break
+        }
+        if !ended, status != nil { _ = apply(try parser.finish()) }
+        return status.map { DockerResponse(status: $0, headers: headers, body: body) }
+    }
+
     public func hijack(_ request: DockerRequest) async throws -> DockerHijackedConnection {
         let requestData = HTTP1RequestSerializer.serialize(request)
         let tunnel = try await openTunnel()

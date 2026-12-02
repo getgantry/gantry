@@ -94,6 +94,27 @@ public final class UnixSocketTransport: DockerTransport, Sendable {
         )
     }
 
+    public func upload(_ request: DockerRequest, body: AsyncThrowingStream<Data, Error>) async throws -> DockerResponse {
+        var httpRequest = try makeRequest(request)
+        // AsyncHTTPClient asks for the next element only when it can send it.
+        httpRequest.body = .stream(body.map { ByteBuffer(bytes: $0) }, length: .unknown)
+        do {
+            let response = try await client.execute(httpRequest, timeout: .hours(24))
+            let buffer = try await response.body.collect(upTo: Self.maxBodyBytes)
+            return DockerResponse(
+                status: Int(response.status.code),
+                headers: Self.headerDictionary(response.headers),
+                body: Data(buffer.readableBytesView)
+            )
+        } catch let error as DockerError {
+            throw error
+        } catch is CancellationError {
+            throw DockerError.cancelled
+        } catch {
+            throw DockerError.connectionFailed(String(describing: error))
+        }
+    }
+
     public func hijack(_ request: DockerRequest) async throws -> DockerHijackedConnection {
         // AsyncHTTPClient does not expose raw connection upgrades, so we drive a
         // bare SwiftNIO channel directly over the unix socket: serialize the

@@ -14,6 +14,17 @@ public enum HTTP1ParseError: Error, Sendable {
 /// path + query are assembled with `URLComponents` exactly like
 /// `UnixSocketTransport` does.
 public enum HTTP1RequestSerializer {
+    /// The request head for a body sent with `Transfer-Encoding: chunked`.
+    public static func serializeChunkedHead(_ request: DockerRequest) -> Data {
+        var head = DockerRequest(method: request.method, path: request.path, query: request.query, headers: request.headers)
+        head.headers["Transfer-Encoding"] = "chunked"
+        var data = serialize(head)
+        // `serialize` adds `Content-Length: 0` for PUT and POST without a body.
+        let text = String(decoding: data, as: UTF8.self).replacingOccurrences(of: "Content-Length: 0\r\n", with: "")
+        data = Data(text.utf8)
+        return data
+    }
+
     public static func serialize(_ request: DockerRequest) -> Data {
         var components = URLComponents()
         components.path = request.path
@@ -63,6 +74,23 @@ public enum HTTP1RequestSerializer {
             return false
         }
     }
+}
+
+/// Frames of an HTTP/1.1 chunked body.
+public enum HTTP1ChunkEncoder {
+    /// One chunk: the size in hex, CRLF, the bytes, CRLF. Empty data gives
+    /// nothing, because an empty chunk ends the body.
+    public static func chunk(_ data: Data) -> Data {
+        guard !data.isEmpty else { return Data() }
+        var frame = Data(String(data.count, radix: 16).utf8)
+        frame.append(contentsOf: [13, 10])
+        frame.append(data)
+        frame.append(contentsOf: [13, 10])
+        return frame
+    }
+
+    /// The last chunk that ends the body.
+    public static let end = Data("0\r\n\r\n".utf8)
 }
 
 /// Incremental, stateful push parser for HTTP/1.1 responses.
