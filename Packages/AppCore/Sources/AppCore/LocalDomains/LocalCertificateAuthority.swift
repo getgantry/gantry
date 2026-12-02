@@ -323,6 +323,7 @@ public struct KeychainLocalCertificateStore: LocalCertificateStore {
             kSecAttrKeyType as String: kSecAttrKeyTypeECSECPrimeRandom,
             kSecAttrKeySizeInBits as String: 256,
             kSecAttrLabel as String: Self.label,
+            kSecAttrAccessible as String: kSecAttrAccessibleWhenUnlocked,
             kSecPrivateKeyAttrs as String: [
                 kSecAttrIsPermanent as String: true,
                 kSecAttrApplicationTag as String: Self.keyTag,
@@ -333,8 +334,7 @@ public struct KeychainLocalCertificateStore: LocalCertificateStore {
         // The proxy signs a leaf for each new name without a prompt, so the key
         // has no user-presence control. It cannot be exported, and the CA name
         // constraint limits it to gantry.localhost.
-        guard let key = SecKeyCreateRandomKey(attributes as CFDictionary, &error) else { // NOSONAR
-
+        guard let key = SecKeyCreateRandomKey(attributes as CFDictionary, &error) else {
             let status = error.map { OSStatus(CFErrorGetCode($0.takeRetainedValue())) } ?? errSecParam
             throw LocalCertificateError.keychain(status)
         }
