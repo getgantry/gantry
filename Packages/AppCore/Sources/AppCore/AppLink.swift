@@ -33,6 +33,8 @@ public enum AppLink: Equatable, Sendable {
     /// Debug builds only: select a tab of the open container detail by its
     /// name in lower case, for example `changes`.
     case containerTab(String)
+    /// Debug builds only: collect a diagnostics report and write the zip.
+    case debugDiagnostics(path: String, options: DiagnosticsRedactionOptions)
 
     public enum ComposeDebugAction: String, Sendable, Hashable {
         case down, pull
@@ -43,7 +45,7 @@ public enum AppLink: Equatable, Sendable {
         switch self {
         case .open, .settings: true
         case .palette, .snapshot, .state, .appearance, .activity, .menuBarSnapshot, .debugPull,
-             .cancelNewestOperation, .debugCompose, .debugImageSearch, .containerTab: false
+             .cancelNewestOperation, .debugCompose, .debugImageSearch, .containerTab, .debugDiagnostics: false
         }
     }
 
@@ -108,6 +110,13 @@ public enum AppLink: Equatable, Sendable {
                 let source = query["source"] ?? "hub"
                 guard ["hub", "registry"].contains(source) else { return nil }
                 return .debugImageSearch(query: text, source: source, host: nonEmpty(query["host"]), path: file)
+            case "diagnostics":
+                guard let file = query["path"], file.hasPrefix("/") else { return nil }
+                let options = DiagnosticsRedactionOptions(
+                    includeHostNames: ["1", "true", "yes"].contains(query["hostnames"]?.lowercased() ?? ""),
+                    maskIPAddresses: query["ips"]?.lowercased() == "mask"
+                )
+                return .debugDiagnostics(path: file, options: options)
             default:
                 return nil
             }
