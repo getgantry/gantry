@@ -17,6 +17,9 @@ struct SettingsView: View {
             Tab("Apple", systemImage: "apple.logo", value: SettingsTab.apple.rawValue) {
                 AppleSettingsView()
             }
+            Tab("Domains", systemImage: "globe", value: SettingsTab.domains.rawValue) {
+                LocalDomainsSettingsView()
+            }
             Tab("Secrets", systemImage: "key", value: SettingsTab.secrets.rawValue) {
                 SecretsSettingsView()
             }

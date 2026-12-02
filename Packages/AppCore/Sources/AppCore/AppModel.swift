@@ -25,6 +25,9 @@ public final class AppModel {
     /// The Kubernetes section; it is not bound to a host.
     public let kubernetes = KubernetesBrowser()
 
+    /// `<container>.gantry.localhost` names and their proxy.
+    public let localDomains: LocalDomainsController
+
     /// Receives notable container events (crash/OOM/unhealthy) from every
     /// session. The app layer sets this to post system notifications. Assigning
     /// it wires the handler into all existing sessions; new sessions inherit it.
@@ -51,12 +54,14 @@ public final class AppModel {
         self.detection = detection
         self.defaults = defaults
         self.buildHistory = buildHistory ?? BuildHistoryStore(persistence: nil)
+        localDomains = LocalDomainsController(defaults: defaults)
 #if DEBUG
         if ProcessInfo.processInfo.arguments.contains("--gantry-test-in-memory-containers") {
             let host = DockerHost(name: "Gantry Fixture Host", kind: .local)
             let session = HostSession(host: host)
             session.installWindowRouteFixtureContainers()
             sessions = [session]
+            localDomains.sessions = { [weak self] in self?.sessions ?? [] }
             return
         }
 #endif
@@ -67,6 +72,7 @@ public final class AppModel {
             session.buildHistory = self.buildHistory
         }
         applyLocalDockerPolicy()
+        localDomains.sessions = { [weak self] in self?.sessions ?? [] }
     }
 
     // MARK: - Local Docker host

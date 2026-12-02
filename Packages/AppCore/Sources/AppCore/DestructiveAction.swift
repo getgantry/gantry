@@ -39,6 +39,8 @@ public struct DestructiveAction: Identifiable, Equatable, Sendable {
         case updateContainer
         /// Remove a container and make it again with new limits.
         case recreateContainer
+        /// Remove the local domains CA, its key and its trust (spec 025).
+        case removeLocalCertificate
     }
 
     /// What else happens when the action runs.
@@ -225,6 +227,14 @@ public struct DestructiveAction: Identifiable, Equatable, Sendable {
     /// Removes the Gantry build records of a host; `targets` holds the host id.
     public static func clearBuildHistory(hostID: UUID, hostName: String) -> DestructiveAction {
         DestructiveAction(kind: .clearBuildHistory, targets: [hostID.uuidString], names: [hostName])
+    }
+
+    /// Removes the CA of the local domains; `names` holds its common name.
+    public static func removeLocalCertificate() -> DestructiveAction {
+        DestructiveAction(
+            kind: .removeLocalCertificate, targets: [LocalCertificateAuthority.commonName],
+            names: [LocalCertificateAuthority.commonName]
+        )
     }
 
     public static func forgetFolderVolume(_ name: String) -> DestructiveAction {
