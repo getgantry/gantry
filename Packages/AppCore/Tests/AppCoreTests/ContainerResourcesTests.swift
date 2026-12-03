@@ -137,6 +137,24 @@ import DockerKit
         #expect(update.memorySwap == 32 << 20)
     }
 
+    @Test(arguments: [Int64(0), -1])
+    func memoryWithoutASwapLimitSendsUnlimitedSwap(originalSwap: Int64) throws {
+        var form = docker(ContainerResources(memorySwap: originalSwap))
+        form.memory = "512m"
+        let update = try #require(form.dockerUpdate())
+        #expect(update == ContainerResourceUpdate(memory: 512 << 20, memorySwap: -1))
+    }
+
+    @Test func memoryWithASwapLimitLeavesTheSwap() throws {
+        var form = docker()
+        form.memory = "96m"
+        #expect(try #require(form.dockerUpdate()).memorySwap == nil)
+        form = docker(ContainerResources())
+        form.memory = "512m"
+        form.memorySwap = "1g"
+        #expect(try #require(form.dockerUpdate()).memorySwap == 1 << 30)
+    }
+
     @Test func appleShowsOnlyCPUsAndMemory() {
         let form = ContainerResourceForm(
             original: ContainerResources(nanoCPUs: 4_000_000_000, memory: 1 << 30), engine: .apple, hostCPUs: 8
