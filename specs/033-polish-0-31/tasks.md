@@ -38,8 +38,8 @@ description: "Task list for the polish fixes of the 0.31 features"
 ## Phase 4: User Story 3 - The migrate assistant can be closed (P2)
 
 - [x] T008 [P] [US3] Add Cancel with `.cancelAction` to the footer of App/Views/Migration/MigrationAssistantSheet.swift; use `macwindow` for the app evidence in App/Views/Migration/MigrationHostsStep.swift
-- [ ] T009 [US3] Live check: Escape on step 1 and step 2 closes the sheet; snapshot step 1 (SC-003)
-  - Open: Escape and the Cancel click need key events, and the screen was locked during the work. `gantry-ctl snapshot` does not draw sheets.
+- [x] T009 [US3] Live check: Escape on step 1 and step 2 closes the sheet; snapshot step 1 (SC-003)
+  - GUI check 2026-12-03, polish/shots/09-migrate-step1.png, 09-migrate-step2.png. Escape closes the sheet on step 1 and on step 2. A click on Cancel closes it too. Nothing changed.
 
 ## Phase 5: User Story 4 - A folder on the Dock icon opens in the open window (P2)
 
@@ -51,7 +51,7 @@ description: "Task list for the polish fixes of the 0.31 features"
 
 - [x] T012 [P] [US5] Add `onKeyPress(.delete)` with the Command modifier to `DeleteCommand` in App/Views/Shared/DestructiveConfirmation.swift
 - [ ] T013 [US5] Live check: select a test container, press Command-Delete, see the undo toast; Undo restores it
-  - Open: Command-Delete needs a key event, and the screen was locked during the work.
+  - Fail, GUI check 2026-12-03: a real Command-Delete (System Events, key code 51 with Command) on the selected container `g33-del` does nothing. The plain Delete key in the same list opens the remove alert. Thus `onKeyPress(.delete)` in `DeleteCommand` does not get the key from the list. A fix is necessary.
 
 ## Phase 7: User Story 6 - A memory limit works on a container without limits (P2)
 
