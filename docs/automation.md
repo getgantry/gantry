@@ -40,6 +40,9 @@ scripts/gantry-ctl 'debug/imagesearch?query=nginx&host=nettop&path=/path/search.
 scripts/gantry-ctl 'debug/imagesearch?query=ghcr.io/o/i&source=registry&path=/path/tags.png'   # tags of a repository on a registry
 scripts/gantry-ctl 'debug/tab?name=changes'                               # select a tab of the open container (overview, logs, files, changes, …)
 scripts/gantry-ctl 'debug/window?width=900&height=700'                   # content size of the main window in points (width=0: the minimum)
+scripts/gantry-ctl 'debug/volume?action=clone&volume=db&name=db-copy&host=nettop'   # clone, export, import or copy a volume without the sheet
+scripts/gantry-ctl 'debug/volume?action=export&volume=db&file=/path/db.tar.gz'      # file: absolute path of the archive (export and import)
+scripts/gantry-ctl 'debug/volume?action=copy&volume=db&host=Apple%20Container&target=nettop'   # copy to another host
 ```
 
 `GANTRY_APP` selects the copy when more than one runs. Its value is a part of the path to the `.app`.
