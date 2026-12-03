@@ -5,7 +5,7 @@
 
 **Created**: 2026-12-02
 
-**Status**: Implemented (the click checks of the sheet are open, see tasks.md T018)
+**Status**: Implemented. The click checks of the sheet passed on 2026-12-03 (tasks.md T018).
 
 **Input**: User description: "Help > Create Diagnostics Report… and the automation link `debug/diagnostics`. One zip with: app version and build, macOS version, hardware model, the host list with kinds and reachability (no credentials, no keys, no env values; host names masked unless the user ticks Include host names); for Apple hosts `container system status`, `container --version`, kernel and builder state, disk use; for Docker hosts `/version`, an `/info` summary (redacted) and SSH reachability; Gantry log lines of the last hour from the unified log; the last 20 operation results from Activity. A preview sheet shows exactly what is in the report before the save, and Copy Summary gives a short text for a GitHub issue. Strict redaction with AppCore tests: env vars, labels that look like secrets, tokens, IPs as an option. Report an Issue opens a prefilled GitHub new-issue URL (no upload of the file)."
 

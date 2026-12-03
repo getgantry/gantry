@@ -1,4 +1,5 @@
 import Foundation
+import os
 import Testing
 import NIOCore
 import NIOPosix
@@ -137,6 +138,40 @@ struct LocalDomainProxyTests {
         let port = free.localAddress?.port ?? 1
         try await free.close()
         let proxy = try await LocalDomainProxy.start(port: 0) { _ in LocalDomainUpstream(host: "127.0.0.1", port: port) }
+        defer { proxy.stop() }
+        let answer = try await exchange(port: proxy.port, send: ["GET / HTTP/1.1\r\nHost: web.gantry.localhost\r\n\r\n"])
+        #expect(answer.hasPrefix("HTTP/1.1 502 Bad Gateway"))
+    }
+
+    @Test func deadUpstreamIsResolvedAgain() async throws {
+        let free = try await ServerBootstrap(group: MultiThreadedEventLoopGroup.singleton)
+            .bind(host: "127.0.0.1", port: 0).get()
+        let deadPort = free.localAddress?.port ?? 1
+        try await free.close()
+        let upstream = try await TestUpstream()
+        defer { upstream.stop() }
+        let live = LocalDomainUpstream(host: "127.0.0.1", port: upstream.port)
+        let asked = OSAllocatedUnfairLock(initialState: [String]())
+        let proxy = try await LocalDomainProxy.start(
+            port: 0,
+            lookup: { _ in LocalDomainUpstream(host: "127.0.0.1", port: deadPort) },
+            reresolve: { host in
+                asked.withLock { $0.append(host) }
+                return live
+            }
+        )
+        defer { proxy.stop() }
+        let answer = try await exchange(port: proxy.port, send: ["GET / HTTP/1.1\r\nHost: web.gantry.localhost\r\n\r\n"])
+        #expect(answer.hasPrefix("HTTP/1.1 200 OK"))
+        #expect(asked.withLock { $0 } == ["web.gantry.localhost"])
+    }
+
+    @Test func sameUpstreamAfterResolveGives502() async throws {
+        let free = try await ServerBootstrap(group: MultiThreadedEventLoopGroup.singleton)
+            .bind(host: "127.0.0.1", port: 0).get()
+        let dead = LocalDomainUpstream(host: "127.0.0.1", port: free.localAddress?.port ?? 1)
+        try await free.close()
+        let proxy = try await LocalDomainProxy.start(port: 0, lookup: { _ in dead }, reresolve: { _ in dead })
         defer { proxy.stop() }
         let answer = try await exchange(port: proxy.port, send: ["GET / HTTP/1.1\r\nHost: web.gantry.localhost\r\n\r\n"])
         #expect(answer.hasPrefix("HTTP/1.1 502 Bad Gateway"))

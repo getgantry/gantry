@@ -40,10 +40,14 @@
 - [x] T012 Run the AppCore, DockerKit, SSHKit, GantryMCP and GantryShared tests with `--scratch-path` on the external disk
 - [x] T013 Build the Debug app with `-derivedDataPath /Volumes/SanDisk2Tb/builds/gantry-031/liquid-glass/DerivedData`
 - [x] T014 Take the after snapshots of the same sections into `/Volumes/SanDisk2Tb/builds/gantry-031/liquid-glass/shots/after/` and quit the Debug app
-- [ ] T015 Check the glass parts live with `screencapture` of the real window (needs an unlocked screen)
-- [ ] T016 Check Reduce Transparency and Increase Contrast live (needs System Settings on an unlocked screen)
-- [ ] T017 Check the toolbar overflow order at the minimum window width on macOS 26.1 or later (needs window resize on an unlocked screen)
+- [x] T015 Check the glass parts live with `screencapture` of the real window (needs an unlocked screen)
+  - GUI check 2026-12-03, gui-checks/shots/032/01-images-top.png to 04-terminal-ended.png: scroll edge effects and the terminal glass panel (drop hint overlay not captured).
+- [x] T016 Check Reduce Transparency and Increase Contrast live (needs System Settings on an unlocked screen)
+  - GUI check 2026-12-03, gui-checks/shots/032/05-rt-terminal.png to 07-ic-stats.png: Reduce Transparency and Increase Contrast, both set back to off.
+- [x] T017 Check the toolbar overflow order at the minimum window width on macOS 26.1 or later (needs window resize on an unlocked screen)
+  - GUI check 2026-12-03, gui-checks/shots/032/08-min-containers.png to 08-min-builds.png: at the minimum width (1160 pt) no toolbar item overflows, so the order is not visible.
 - [ ] T018 Check the app on macOS 26.0 (needs a macOS 26 Mac or VM)
+  - Still open after the GUI check 2026-12-03: needs a Mac or VM with macOS 26.0.
 - [x] T019 Write the PR with the summary table and `/Volumes/SanDisk2Tb/builds/gantry-031/liquid-glass/REPORT.md`
 
 ## Dependencies

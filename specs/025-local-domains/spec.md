@@ -5,7 +5,7 @@
 
 **Created**: 2026-12-02
 
-**Status**: Implemented (the HTTPS trust dialog and the Settings tab check are open, see tasks.md T019 and T021)
+**Status**: Implemented. The Settings tab check passed on 2026-12-03 (T021). Open: the HTTPS trust dialog needs the password of the owner (tasks.md T019).
 
 **Input**: User description: "Feature like OrbStack's `*.orb.local`: each running container with a published HTTP port gets a local name, `<container>.gantry.localhost` (and `<service>.<project>.gantry.localhost` for compose), served by a reverse proxy inside Gantry. Plain HTTP on a configurable port first (default 80 if an unprivileged bind works on macOS, else 8080). HTTPS as a second stage: a local CA created on demand, key in the Keychain, the user trusts it through the system dialog (never trust silently), leaf certificates per name, then :443. Containers list and detail show the URL as a link. Toggle in Settings (off by default). Works for Apple hosts (container IP or published ports) and for local Docker; remote SSH Docker hosts are out of scope unless a port forward already exists. WebSocket upgrade must pass through."
 

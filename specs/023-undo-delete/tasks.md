@@ -27,4 +27,5 @@
 - [x] T014 Live on Apple `container` 1.7.1: remove and undo a stopped container (item stays), remove and wait (item gone)
 - [x] T015 Live on a Docker host (nettop): the same as T014 (single item; a bulk selection cannot be set by link, so the bulk path is checked by `waitedRemoveUsesThePlainPathForOneItemAndBulkForSeveral` only)
 - [x] T016 UI check through `scripts/gantry-ctl` and the new `debug/action?name=delete|undo|redo` link: the toast, the hidden item, Undo, Redo, quit with a waiting remove
-- [ ] T017 Click checks: the Undo button of the toast, the Edit menu item name, the Settings toggle off. Open: the screen was locked during the run, so no clicks were possible.
+- [x] T017 Click checks: the Undo button of the toast, the Edit menu item name, the Settings toggle off. Open: the screen was locked during the run, so no clicks were possible.
+  - GUI check 2026-12-03, gui-checks/shots/023/01-toast.png to 07-setting-off-confirm.png: toast Undo, Edit menu Undo and Cmd+Z, bulk remove, setting off gives the confirmation.

@@ -40,5 +40,7 @@
 - [x] T017 Check SC-002: a WebSocket echo container through the local domain. Done: a small Python WebSocket echo in `ld-ws` answered 101 and echoed two masked frames through `ld-ws.gantry.localhost:80`
 - [x] T018 Check SC-003: setting off, `lsof -iTCP -sTCP:LISTEN` shows no port of the feature. Done: the Debug process had no listening TCP socket and curl got "connection refused"
 - [ ] T019 Check SC-004: trust dialog and Safari over HTTPS. Open: the screen of this Mac was locked during the work, so nobody could answer the system trust dialog. The TLS path (SNI leaf, CA chain, name constraint) has unit tests with an in-memory CA (`LocalCertificateAuthorityTests`)
+  - Still open after the GUI check 2026-12-03 (gui-checks/shots/025/03-trust-dialog.png, 04-trust-cancelled.png): the system trust dialog asks for the password of the owner. The owner must trust the CA and check Safari over HTTPS.
 - [x] T020 Check the links in a running Debug build with `scripts/gantry-ctl`: the list rows and the Overview show the names, in English and German (snapshots in `/Volumes/SanDisk2Tb/builds/gantry-031/local-domains/shots/`)
-- [ ] T021 Check the Settings tab "Domains" in a running Debug build. Open: `gantry-ctl snapshot` renders only the main window, and the locked screen allowed no window capture or clicks
+- [x] T021 Check the Settings tab "Domains" in a running Debug build. Open: `gantry-ctl snapshot` renders only the main window, and the locked screen allowed no window capture or clicks
+  - GUI check 2026-12-03, gui-checks/shots/025/01-domains-tab.png, 02-https-on.png, 05-safari-http.png to 07-after-remove.png: Domains tab off and on, HTTP in Safari, Remove Certificate.

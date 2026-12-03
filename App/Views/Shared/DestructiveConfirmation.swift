@@ -93,12 +93,39 @@ private struct DeleteCommand: ViewModifier {
         if let handler {
             #if DEBUG
             content.onDeleteCommand(perform: handler)
+                .focusedValue(\.removeSelection, RemoveSelectionAction(perform: handler))
                 .onReceive(NotificationCenter.default.publisher(for: .gantryDebugDelete)) { _ in handler() }
             #else
             content.onDeleteCommand(perform: handler)
+                .focusedValue(\.removeSelection, RemoveSelectionAction(perform: handler))
             #endif
         } else {
             content
+        }
+    }
+}
+
+/// The remove action of the list that has focus. A list does not get
+/// Command-Delete as a key press, so Edit > Remove takes it.
+struct RemoveSelectionAction {
+    let perform: () -> Void
+}
+
+extension FocusedValues {
+    @Entry var removeSelection: RemoveSelectionAction?
+}
+
+/// Edit > Remove (Command-Delete), as in Finder and Mail. The item is off
+/// while no list with a remove action has focus, so a text field keeps
+/// Command-Delete for its text.
+struct RemoveSelectionCommands: Commands {
+    @FocusedValue(\.removeSelection) private var removeSelection
+
+    var body: some Commands {
+        CommandGroup(after: .pasteboard) {
+            Button("Remove") { removeSelection?.perform() }
+                .keyboardShortcut(.delete, modifiers: .command)
+                .disabled(removeSelection == nil)
         }
     }
 }

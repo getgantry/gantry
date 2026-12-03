@@ -31,6 +31,7 @@
 - [x] T015 Check SC-001 on `nettop.local` with a `lim-` container: the update body of the form changes `Memory`, `StartedAt` stays, the daemon error comes back as text (checked with curl on the Docker socket and the same body, not through the app)
 - [x] T016 Check SC-002 on this Mac with a `lim-` container: `container create` with the recreate arguments gives the new `cpus` and `memoryInBytes`
 - [x] T017 Check the Overview Resources group in a running Debug build with `scripts/gantry-ctl` (`lim-ui` with 3 CPUs and 768 MB shows these values)
-- [ ] T018 Check the sheet itself in a running Debug build: open, field errors, daemon error, recreate confirmation. Open: `gantry-ctl` has no link that opens a sheet, and the GUI is not available to this work
+- [x] T018 Check the sheet itself in a running Debug build: open, field errors, daemon error, recreate confirmation. Open: `gantry-ctl` has no link that opens a sheet, and the GUI is not available to this work
+  - GUI check 2026-12-03, gui-checks/shots/021/01-sheet.png to 09-after-recreate.png: open, field errors, daemon error, apply without restart, Apple recreate confirmation. Spec 033 sends MemorySwap -1 with a memory limit.
   - 2026-12-02: still open; the screen of the Mac was locked on 2026-12-02, so `orca computer` could not click
 - [x] T019 Add the gated live test `liveAppleResourcesRecreate` (`Packages/AppCore/Tests/AppCoreTests/LiveResourcesTests.swift`); it passed on apple/container 1.7.1

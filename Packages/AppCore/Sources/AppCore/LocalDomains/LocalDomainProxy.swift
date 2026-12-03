@@ -9,6 +9,9 @@ import NIOSSL
 /// keep-alive and WebSocket upgrades pass through.
 public final class LocalDomainProxy: Sendable {
     public typealias Lookup = @Sendable (String) -> LocalDomainUpstream?
+    /// Called when the upstream of a `Host` header does not answer; a new
+    /// upstream gets one more connect.
+    public typealias Reresolve = @Sendable (String) async -> LocalDomainUpstream?
     typealias Connection = NIOAsyncChannel<ByteBuffer, ByteBuffer>
     typealias Server = NIOAsyncChannel<Connection, Never>
 
@@ -40,7 +43,9 @@ public final class LocalDomainProxy: Sendable {
     }
 
     /// Opens the listener. `tls` turns it into an HTTPS listener.
-    public static func start(port: Int, tls: NIOSSLContext? = nil, lookup: @escaping Lookup) async throws -> LocalDomainProxy {
+    public static func start(
+        port: Int, tls: NIOSSLContext? = nil, lookup: @escaping Lookup, reresolve: Reresolve? = nil
+    ) async throws -> LocalDomainProxy {
         var servers: [Server] = []
         var lastError: Error?
         for host in bindHosts(port: port) {
@@ -68,7 +73,7 @@ public final class LocalDomainProxy: Sendable {
         let task = Task<Void, Never> {
             await withDiscardingTaskGroup { group in
                 for server in running {
-                    group.addTask { await accept(server, lookup: lookup) }
+                    group.addTask { await accept(server, lookup: lookup, reresolve: reresolve) }
                 }
             }
         }
@@ -96,7 +101,7 @@ public final class LocalDomainProxy: Sendable {
             }
     }
 
-    private static func accept(_ server: Server, lookup: @escaping Lookup) async {
+    private static func accept(_ server: Server, lookup: @escaping Lookup, reresolve: Reresolve?) async {
         _ = try? await server.executeThenClose { inbound in
             await withDiscardingTaskGroup { group in
                 do {
@@ -105,7 +110,7 @@ public final class LocalDomainProxy: Sendable {
                             connection.channel.close(promise: nil)
                             continue
                         }
-                        group.addTask { try? await handle(connection, lookup: lookup) }
+                        group.addTask { try? await handle(connection, lookup: lookup, reresolve: reresolve) }
                     }
                 } catch {
                     // The listener closed: stop the open connections below.
@@ -115,7 +120,7 @@ public final class LocalDomainProxy: Sendable {
         }
     }
 
-    static func handle(_ connection: Connection, lookup: @escaping Lookup) async throws {
+    static func handle(_ connection: Connection, lookup: @escaping Lookup, reresolve: Reresolve? = nil) async throws {
         try await connection.executeThenClose { inbound, outbound in
             var iterator = inbound.makeAsyncIterator()
             var head = ByteBuffer()
@@ -126,6 +131,7 @@ public final class LocalDomainProxy: Sendable {
                 parsed = LocalDomainRequestHead.parse(head.readableBytesView)
             }
             let upstream: LocalDomainUpstream
+            let hostHeader: String
             switch parsed {
             case .incomplete:
                 return
@@ -142,12 +148,11 @@ public final class LocalDomainProxy: Sendable {
                     return
                 }
                 upstream = found
+                hostHeader = host
             }
 
-            let remote: Connection
-            do {
-                remote = try await connect(upstream, on: connection.channel.eventLoop)
-            } catch {
+            let loop = connection.channel.eventLoop
+            guard let remote = await connect(upstream, hostHeader: hostHeader, reresolve: reresolve, on: loop) else {
                 try await outbound.write(ByteBuffer(string: LocalDomainPages.badGateway(upstream)))
                 return
             }
@@ -175,6 +180,14 @@ public final class LocalDomainProxy: Sendable {
                 }
             }
         }
+    }
+
+    private static func connect(
+        _ upstream: LocalDomainUpstream, hostHeader: String, reresolve: Reresolve?, on loop: any EventLoop
+    ) async -> Connection? {
+        if let first = try? await connect(upstream, on: loop) { return first }
+        guard let fresh = await reresolve?(hostHeader), fresh != upstream else { return nil }
+        return try? await connect(fresh, on: loop)
     }
 
     private static func connect(_ upstream: LocalDomainUpstream, on loop: any EventLoop) async throws -> Connection {

@@ -5,7 +5,7 @@
 
 **Created**: 2026-12-03
 
-**Status**: Implemented (the live checks with CRIU and the sheet checks by click are open, see tasks.md)
+**Status**: Implemented. The sheet checks passed on 2026-12-03 (T022, layout fixed in spec 033). Open: the live check with CRIU (T021).
 
 **Input**: User description: "Container checkpoints, experimental, Docker only. Use the Engine API `POST /containers/{id}/checkpoints`, `GET .../checkpoints`, `DELETE .../checkpoints/{name}`, and start with `checkpoint=` (needs the daemon in experimental mode and CRIU on the host). Detect support from `/info` (`ExperimentalBuild`) and a probe. Show the feature only when it is supported, with an "Experimental" badge. Create (with a "leave running" option), list, restore (start from a checkpoint), delete. Clear error texts for a missing CRIU. Hidden on Apple hosts."
 

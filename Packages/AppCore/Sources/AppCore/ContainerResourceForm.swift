@@ -156,6 +156,11 @@ public struct ContainerResourceForm: Equatable, Sendable {
         update.memory = changed(parsedSize(memory), original.memory)
         update.memoryReservation = changed(parsedSize(memoryReservation), original.memoryReservation)
         update.memorySwap = changed(parsedSize(memorySwap, allowUnlimited: true), original.memorySwap)
+        // The daemon refuses a memory limit above the stored swap limit when
+        // no swap comes with it; 0 (never set) and -1 are below any limit.
+        if update.memory != nil, update.memorySwap == nil, original.memorySwap <= 0 {
+            update.memorySwap = -1
+        }
         let retries = restartPolicy == "on-failure" ? Int(maxRetries.trimmingCharacters(in: .whitespaces)) ?? 0 : 0
         let originalRetries = original.restartPolicy == "on-failure" ? original.maxRetries : 0
         if restartPolicy != original.restartPolicy || retries != originalRetries {

@@ -39,7 +39,8 @@
 - [x] T017 Debug build of the app with `xcodebuild`
 - [x] T018 Live: `ModelRunnerClient` against the real `docker/model-runner:latest` server under Apple `container` (`liveModelRunnerPullListChatRemove`, `GANTRY_DMR_LIVE_URL`): pull with progress, list, prompt, remove. Passed on 2026-12-02 against server v1.2.11 (12 s)
 - [x] T019 Live UI check through `scripts/gantry-ctl` with the Debug override on the nettop host: the list, the detail, the endpoint box and the test panel render with data from the real DMR server (shots in `/Volumes/SanDisk2Tb/builds/gantry-031/model-runner/shots/`). The hidden section on Apple and nettop hosts is covered by the session tests (`supportsModels`): the in-app snapshot renders the sidebar white.
-- [ ] T021 Live UI clicks: Pull Model sheet with progress in Activity, Run of a test prompt, Remove with the confirmation dialog. Open: the screen was locked on 2026-12-02, so no clicks were possible. The same client calls passed in T018.
+- [x] T021 Live UI clicks: Pull Model sheet with progress in Activity, Run of a test prompt, Remove with the confirmation dialog. Open: the screen was locked on 2026-12-02, so no clicks were possible. The same client calls passed in T018.
+  - GUI check 2026-12-03, gui-checks/shots/030/01-models-empty.png to 07-after-remove.png: Pull Model with progress in Activity, prompt Run, Remove with confirmation.
 - [ ] T020 Live: detection and the SSH tunnel on a Docker Engine host with `docker-model-plugin`. Open: nettop (Docker 29.6.2) has no DMR (`docker model` is unknown, `GET /models` on the Engine gives 404), and the task does not allow installs there. The Docker Desktop route (`/exp/vDD4.40`) is also not checked live: no Docker Desktop is available.
 
 ## Dependencies

@@ -74,12 +74,8 @@ struct ContainerDetailView: View {
             ContainerStorageBanner(session: session, container: container)
                 .padding([.horizontal, .top])
 
-            Picker("Section", selection: shownTab) {
-                ForEach(visibleTabs) { Text($0.title).tag($0) }
-            }
-            .pickerStyle(.segmented)
-            .labelsHidden()
-            .padding()
+            ContainerDetailTabBar(tabs: visibleTabs, selection: shownTab)
+                .padding()
 
             Divider()
 

@@ -224,6 +224,17 @@ struct ContentView: View {
     @State private var testPromptSession: HostSession?
     #endif
 
+    /// A file or folder opened from Finder or the Dock goes to one window: the
+    /// key main window, else the front one (spec 033).
+    private var isOpenTarget: Bool { hostWindow == nil || hostWindow === AppLinkTarget.window }
+
+    /// The URL of an open request that did not go through a buffer (an open
+    /// from inside a window). A window that does not know its NSWindow yet
+    /// leaves it, so that two new windows do not both show the sheet.
+    private func posted(_ note: Notification) -> URL? {
+        hostWindow == nil ? nil : note.object as? URL
+    }
+
     /// Hosts whose sidebar section is collapsed; persisted across launches.
     @State private var collapsedHosts: Set<UUID> = ContentView.loadCollapsedHosts()
 
@@ -326,6 +337,7 @@ struct ContentView: View {
                 .environment(model)
         }
         .onReceive(NotificationCenter.default.publisher(for: .gantryShowMigration)) { _ in
+            guard isOpenTarget else { return }
             migrationRequest = .hosts
         }
         .sheet(item: $composeRequest) { request in
@@ -337,14 +349,14 @@ struct ContentView: View {
                 .environment(model)
         }
         .onReceive(NotificationCenter.default.publisher(for: .gantryOpenComposeFile)) { note in
-            if let url = note.object as? URL {
-                _ = PendingComposeOpens.drain()
+            guard isOpenTarget else { return }
+            if let url = PendingComposeOpens.drain().last ?? posted(note) {
                 composeRequest = ComposeFileRequest(url: url)
             }
         }
         .onReceive(NotificationCenter.default.publisher(for: .gantryOpenDockerfile)) { note in
-            if let url = note.object as? URL {
-                _ = PendingDockerfileOpens.drain()
+            guard isOpenTarget else { return }
+            if let url = PendingDockerfileOpens.drain().last ?? posted(note) {
                 buildRequest = DockerfileBuildRequest(url: url)
             }
         }
@@ -353,11 +365,11 @@ struct ContentView: View {
                 .environment(model)
         }
         .onReceive(NotificationCenter.default.publisher(for: .gantryOpenDevContainer)) { note in
-            _ = PendingDevContainerOpens.drain()
-            if let request = note.object as? DevContainerRequest {
-                devContainerRequest = request
-            } else if let url = note.object as? URL {
+            guard isOpenTarget else { return }
+            if let url = PendingDevContainerOpens.drain().last {
                 devContainerRequest = DevContainerRequest(url: url)
+            } else if hostWindow != nil, let request = note.object as? DevContainerRequest {
+                devContainerRequest = request
             }
         }
         .onDrop(of: [.fileURL], isTargeted: $isDropTargeted) { providers in

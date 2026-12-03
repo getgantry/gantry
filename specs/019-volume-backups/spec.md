@@ -3,7 +3,7 @@
 
 **Feature Branch**: `feat/volume-backups`
 **Created**: 2026-11-21
-**Status**: Implemented (live checks: see tasks.md)
+**Status**: Implemented. Open: the failure notification banner needs a signed build (tasks.md T021).
 
 **Input**: Add schedules for the volume export of spec 004 (`Export to Archive…`).
 

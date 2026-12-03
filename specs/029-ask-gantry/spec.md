@@ -5,7 +5,7 @@
 
 **Created**: 2026-12-02
 
-**Status**: Implemented (the click checks of the palette row and of Run are open, see tasks.md T018)
+**Status**: Implemented. The click checks of the palette row and of Run passed on 2026-12-03 (tasks.md T018).
 
 **Input**: User description: "Ask Gantry: a text field in the ⌘K palette (and a window) where the user writes a request in natural language ('stop all containers of project shop', 'why does web restart', 'free some disk space'). It uses Apple Foundation Models (on-device) with tool calling over the AppCore actions. Read-only tools run directly; every state-changing action is shown as a plan and runs only after the user clicks Run; destructive ones use the destructive-action component. Answers cite the data they used. No network calls to other providers. Handle the context window limit. When Apple Intelligence is off or unavailable, show a clear state and do nothing."
 

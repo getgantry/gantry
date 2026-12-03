@@ -128,7 +128,7 @@ private struct MigrationEvidenceRows: View {
 
     private func symbol(_ item: MigrationEvidence) -> String {
         switch item {
-        case .app: "app"
+        case .app: "macwindow"
         case .program: "terminal"
         case .socket: "powerplug"
         case .context: "doc.text"
