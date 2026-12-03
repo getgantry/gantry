@@ -369,6 +369,7 @@ struct ContainerListView: View {
             ToolbarItem(placement: .primaryAction) {
                 BulkToolbarMenu(session: session, resource: .containers, ids: selection, removeAction: $removeAction)
             }
+            .toolbarPriority(.high)
         }
         ToolbarItem(placement: .primaryAction) {
             Menu {
@@ -380,6 +381,7 @@ struct ContainerListView: View {
                 Label("Filter", systemImage: "line.3.horizontal.decrease.circle")
             }
         }
+        .toolbarPriority(.low)
         ToolbarItem(placement: .primaryAction) {
             if session.host.isAppleContainer {
                 // apple/container gets the OrbStack-style Quick Run as the
@@ -410,6 +412,7 @@ struct ContainerListView: View {
                 .help("Create a new container")
             }
         }
+        .toolbarPriority(.high)
         ToolbarItem(placement: .primaryAction) {
             Button {
                 Task { await session.refreshContainers() }
@@ -417,6 +420,7 @@ struct ContainerListView: View {
                 Label("Refresh", systemImage: "arrow.clockwise")
             }
         }
+        .toolbarPriority(.low)
         ToolbarItem(placement: .primaryAction) {
             Menu {
                 CheckImageUpdatesButton(session: session)
@@ -430,6 +434,7 @@ struct ContainerListView: View {
                 Label("More", systemImage: "ellipsis")
             }
         }
+        .toolbarPriority(.low)
     }
 }
 

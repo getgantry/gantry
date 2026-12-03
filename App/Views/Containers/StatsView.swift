@@ -328,7 +328,7 @@ struct StatsView: View {
         }
         .padding()
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.thinMaterial, in: .rect(cornerRadius: 12))
+        .cardBackground()
     }
 }
 

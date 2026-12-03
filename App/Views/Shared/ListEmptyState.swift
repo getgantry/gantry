@@ -63,15 +63,25 @@ struct ListEmptyStateView: View {
         } description: {
             Text(state.description)
         } actions: {
-            HStack(spacing: Spacing.xs) {
-                if let title = state.actionTitle, let action = state.action {
-                    Button(title, action: action)
-                        .buttonStyle(.borderedProminent)
-                }
-                ForEach(state.secondaryActions) { item in
-                    Button(item.title, action: item.action)
-                }
+            // A narrow content column stacks the buttons, so that no button
+            // title gets cut.
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: Spacing.xs) { buttons }
+                VStack(spacing: Spacing.xs) { buttons }
             }
+        }
+    }
+
+    @ViewBuilder
+    private var buttons: some View {
+        if let title = state.actionTitle, let action = state.action {
+            Button(title, action: action)
+                .buttonStyle(.borderedProminent)
+                .fixedSize()
+        }
+        ForEach(state.secondaryActions) { item in
+            Button(item.title, action: item.action)
+                .fixedSize()
         }
     }
 }

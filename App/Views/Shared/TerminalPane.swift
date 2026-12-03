@@ -43,7 +43,7 @@ struct TerminalPane: View {
                     ProgressView("Connecting…")
                         .controlSize(.large)
                         .padding(16)
-                        .background(.regularMaterial, in: .rect(cornerRadius: 10))
+                        .floatingGlass(in: .rect(cornerRadius: 10))
                 case .ended(let message), .failed(let message):
                     overlayBanner(message)
                 case .idle, .running:
@@ -122,7 +122,7 @@ struct TerminalPane: View {
                 .buttonStyle(.borderedProminent)
         }
         .padding(20)
-        .background(.regularMaterial, in: .rect(cornerRadius: 12))
+        .floatingGlass(in: .rect(cornerRadius: 12))
     }
 
     // MARK: - Session lifecycle
