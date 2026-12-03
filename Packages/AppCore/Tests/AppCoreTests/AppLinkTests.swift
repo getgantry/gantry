@@ -62,6 +62,16 @@ struct AppLinkTests {
         #expect(parse("gantry://debug/tab") == nil)
     }
 
+    @Test func parsesWindowSizeDebugLink() {
+        #expect(parse("gantry://debug/window?width=900&height=700") == .windowSize(width: 900, height: 700))
+        #expect(parse("gantry://debug/window?width=0") == .windowSize(width: 0, height: nil))
+        #expect(parse("gantry://debug/window?width=900")?.closesPalette == false)
+        #expect(parse("gantry://debug/window") == nil)
+        #expect(parse("gantry://debug/window?width=wide") == nil)
+        #expect(parse("gantry://debug/window?width=-1") == nil)
+        #expect(parse("gantry://debug/window?width=900&height=-5") == nil)
+    }
+
     @Test func placesClosePaletteButPaletteAndDebugLinksKeepIt() {
         #expect(AppLink.open(target: "containers", host: nil, item: nil).closesPalette)
         #expect(AppLink.open(target: "dashboard", host: "Local", item: "web").closesPalette)
