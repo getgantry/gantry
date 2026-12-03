@@ -92,13 +92,23 @@ private struct DeleteCommand: ViewModifier {
     func body(content: Content) -> some View {
         if let handler {
             #if DEBUG
-            content.onDeleteCommand(perform: handler)
+            withCommandDelete(content.onDeleteCommand(perform: handler), handler)
                 .onReceive(NotificationCenter.default.publisher(for: .gantryDebugDelete)) { _ in handler() }
             #else
-            content.onDeleteCommand(perform: handler)
+            withCommandDelete(content.onDeleteCommand(perform: handler), handler)
             #endif
         } else {
             content
+        }
+    }
+
+    /// Command-Delete removes too, as in Finder and Mail. Only the focused
+    /// list gets the key, so a text field keeps Command-Delete for its text.
+    private func withCommandDelete(_ view: some View, _ handler: @escaping () -> Void) -> some View {
+        view.onKeyPress(.delete, phases: .down) { press in
+            guard press.modifiers == .command else { return .ignored }
+            handler()
+            return .handled
         }
     }
 }
