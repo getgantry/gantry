@@ -3,12 +3,12 @@
     <channel>
         <title>Gantry</title>
         <item>
-            <title>0.30.0</title>
-            <pubDate>Fri, 27 Nov 2026 13:38:13 +0000</pubDate>
-            <sparkle:version>48</sparkle:version>
-            <sparkle:shortVersionString>0.30.0</sparkle:shortVersionString>
+            <title>0.31.0</title>
+            <pubDate>Thu, 03 Dec 2026 19:35:04 +0000</pubDate>
+            <sparkle:version>49</sparkle:version>
+            <sparkle:shortVersionString>0.31.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-            <enclosure url="https://github.com/getgantry/gantry/releases/download/v0.30.0/Gantry-0.30.0.zip" length="88793735" type="application/octet-stream" sparkle:edSignature="mQCN8a420QVH7c2tvDGOXHNVj1CYD48MxbxM43lok0PLhk4ZHsmscwo2czsMsdA3vDnlCrkugHmwTc1bbL6/AA=="/>
+            <enclosure url="https://github.com/getgantry/gantry/releases/download/v0.31.0/Gantry-0.31.0.zip" length="99390420" type="application/octet-stream" sparkle:edSignature="isC+RLJ+fO5ON+gJgzf5aBJc/Do18U1ZvP7BGHZ7U61Lw0pCuXGG3voKU1iRBjCQlG1YrFPVRP/aegViZ6zMBw=="/>
         </item>
     </channel>
 </rss>
