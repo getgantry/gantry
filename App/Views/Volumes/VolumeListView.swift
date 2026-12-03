@@ -370,19 +370,21 @@ struct VolumeDetailView: View {
             if tab == 0 {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 16) {
-                        FactGrid {
-                            Fact("Driver", volume.driver)
-                            Fact("Scope", volume.scope)
-                            Fact("Name", volume.name, monospaced: true, copyable: true)
-                            Fact("Mountpoint", volume.mountpoint, monospaced: true, copyable: !volume.mountpoint.isEmpty)
-                            if let folder = FolderVolumeRules.dockerBindPath(options: volume.options) {
-                                Fact("Folder", folder, monospaced: true, copyable: true)
-                            }
-                            if let size = volumeSize, size >= 0 {
-                                Fact("Size", Formatters.bytes(size, style: .file))
-                            }
-                            if !volume.createdAt.isEmpty {
-                                Fact("Created", Formatters.relative(fromRFC3339: volume.createdAt))
+                        TimelineView(RelativeTimeSchedule(anchor: Formatters.date(fromRFC3339: volume.createdAt) ?? .now)) { _ in
+                            FactGrid {
+                                Fact("Driver", volume.driver)
+                                Fact("Scope", volume.scope)
+                                Fact("Name", volume.name, monospaced: true, copyable: true)
+                                Fact("Mountpoint", volume.mountpoint, monospaced: true, copyable: !volume.mountpoint.isEmpty)
+                                if let folder = FolderVolumeRules.dockerBindPath(options: volume.options) {
+                                    Fact("Folder", folder, monospaced: true, copyable: true)
+                                }
+                                if let size = volumeSize, size >= 0 {
+                                    Fact("Size", Formatters.bytes(size, style: .file))
+                                }
+                                if !volume.createdAt.isEmpty {
+                                    Fact("Created", Formatters.relative(fromRFC3339: volume.createdAt))
+                                }
                             }
                         }
                         if !volume.labels.isEmpty {
