@@ -76,7 +76,8 @@ description: "Task list for the polish fixes of the 0.31 features"
   - Done: `swift test` for AppCore, 1259 tests pass; `scripts/check-localization.py` reports 0 problems.
 - [x] T020 Remove the test containers, volumes and the Debug app process on this Mac and on nettop
   - Removed g33-web, g33-tmp, g33-dind (with ck-test), the volume g33-vol, the image docker:28-dind, the test folder and the `localDomains.*` defaults keys; g33-memswap on nettop. The Debug app is stopped.
-- [ ] T021 Open the pull request `fix: polish the 0.31 features after the gui checks` and get a green CI
+- [x] T021 Open the pull request `fix: polish the 0.31 features after the gui checks` and get a green CI
+  - PR #102. All 14 checks pass (build, unit tests, CodeQL, SonarCloud, localization). Not merged.
 
 ## Dependencies
 
