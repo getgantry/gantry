@@ -44,6 +44,9 @@ struct GantryApp: App {
                 // NavigationSplitView demotes the sidebar to a floating
                 // overlay that collides with the traffic lights.
                 .frame(minWidth: 1160, minHeight: 520)
+                // An open window takes files from the Dock and Finder; without
+                // this, SwiftUI opens a new main window for each open event.
+                .handlesExternalEvents(preferring: ["*"], allowing: ["*"])
                 .environment(model)
                 .onAppear {
                     applyAppearance(appearance)
@@ -95,6 +98,9 @@ struct GantryApp: App {
             LogCommands()
             DiagnosticsCommands()
         }
+        // An open event never makes a main window: the open one takes it, and
+        // with no window `MainWindowActivation` reopens one.
+        .handlesExternalEvents(matching: [])
 
         // Standalone host shell windows (one per open request).
         WindowGroup(id: "hostTerminal", for: UUID.self) { $hostID in
@@ -102,6 +108,7 @@ struct GantryApp: App {
                 .environment(model)
         }
         .defaultSize(width: 840, height: 520)
+        .handlesExternalEvents(matching: [])
 
         // "Explain this failure" panels and their suggested-command terminals.
         WindowGroup(id: ExplainTarget.windowID, for: ExplainTarget.self) { $target in
@@ -109,6 +116,7 @@ struct GantryApp: App {
                 .environment(model)
         }
         .defaultSize(width: 600, height: 620)
+        .handlesExternalEvents(matching: [])
 
         // Ask Gantry: one window per question and host.
         WindowGroup(id: AskRequest.windowID, for: AskRequest.self) { $request in
@@ -116,12 +124,14 @@ struct GantryApp: App {
                 .environment(model)
         }
         .defaultSize(width: 640, height: 560)
+        .handlesExternalEvents(matching: [])
 
         WindowGroup(id: ExplainTerminalRequest.windowID, for: ExplainTerminalRequest.self) { $request in
             ExplainTerminalWindow(request: request)
                 .environment(model)
         }
         .defaultSize(width: 760, height: 460)
+        .handlesExternalEvents(matching: [])
 
         MenuBarExtra(isInserted: $showMenuBarExtra) {
             MenuBarView()
