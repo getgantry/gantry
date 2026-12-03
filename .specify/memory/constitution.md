@@ -1,3 +1,12 @@
+<!--
+Sync Impact Report
+- Version: 1.0.0 -> 1.0.1 (PATCH: a clarification of principle IV, no new or removed principle)
+- Changed: IV. Safety of User Data and Secrets, a note about an undo window in place of the
+  confirmation dialog (spec 023-undo-delete)
+- Added sections: none. Removed sections: none.
+- Templates: plan-template.md, spec-template.md, tasks-template.md need no change.
+- Follow-up: none.
+-->
 # Gantry Constitution
 
 Gantry is a free, open-source native macOS app for Apple's `container` tool, Docker hosts
@@ -47,6 +56,10 @@ Rationale: "works right after `container system start`" is the product.
   Touch ID where the user turned it on. Bulk actions confirm once and list the items.
 - Gantry deletes or moves user data only after it verifies a copy. Gantry asks before it
   stops the user's services or containers.
+- Note (1.0.1): a removal that sends nothing to the host until a visible undo window ends can
+  use that undo window in place of the confirmation dialog. A removal that stops a container,
+  needs Force or touches an item in use keeps the dialog. A setting gives back the dialog
+  for all removals.
 - Secrets are registry passwords, kubeconfig keys, tokens and environment values sent to a
   model. Gantry keeps them out of logs and out of plain-text files. Gantry redacts them before
   they leave the Mac.
@@ -95,4 +108,4 @@ updates the templates or docs that depend on it. Versions follow semantic versio
 redefined principle, MINOR for a new principle or section, PATCH for wording. Every plan
 (`/speckit-plan`) has a constitution check, and every review checks the principles above.
 
-**Version**: 1.0.0 | **Ratified**: 2026-11-07 | **Last Amended**: 2026-11-07
+**Version**: 1.0.1 | **Ratified**: 2026-11-07 | **Last Amended**: 2026-12-03

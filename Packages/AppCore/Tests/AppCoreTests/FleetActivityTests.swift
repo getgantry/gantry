@@ -128,8 +128,8 @@ struct FleetActivityTests {
             // Alpha twice: the tie sorts by name A to Z in both orders.
             #expect(forward.map(\.name) == ["a", "c", "b"])
             #expect(reverse.map(\.name) == ["b", "a", "c"])
-        } else if column == .network || column == .disk {
-            // All zero: the order is the tie order.
+        } else if [.network, .disk, .packets, .drops].contains(column) {
+            // All zero or all nil: the order is the tie order.
             #expect(forward.map(\.name) == ["a", "c", "b"])
             #expect(reverse.map(\.name) == ["a", "c", "b"])
         } else {

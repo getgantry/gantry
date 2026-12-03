@@ -51,7 +51,9 @@ struct ContainerListView: View {
     }
 
     private var filtered: [ContainerSummary] {
-        session.containers.filter { container in
+        let hidden = model.pendingRemovals.hiddenIDs(hostID: session.id, resource: .containers)
+        return session.containers.filter { container in
+            guard !hidden.contains(container.id) else { return false }
             // Debug sidecars are Gantry's own plumbing, not something the user
             // started — showing them would double every debugged container.
             guard !DebugShell.isSidecar(container) else { return false }

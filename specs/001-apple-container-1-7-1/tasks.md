@@ -127,6 +127,7 @@ description: "Task list for full Apple container 1.7.1 support"
 - [ ] T035 Check the Clusters notice, the DNS list editor and the Builder card in the running Debug app with scripts/gantry-ctl, in light and dark mode
   - 2026-11-11, live CLI 1.7.1: the Builder card "Builder image is outdated" (0.13.2 to 0.13.3) shows correctly in light and dark mode. System Properties shows the `[container.dns]` section. The CPU value of a busy container is 98 % when the CLI reports `cpuUtilization` 1.0.
   - Open: the DNS list editor sheet was not opened, because `gantry-ctl` cannot click. The Clusters notice was not seen, because the cluster services on this Mac work. To check it, use a host with a broken cluster setup.
+  - 2026-12-02 recheck: the `[container.dns]` section of System Properties shows in light and dark mode. The builder card did not show, because no builder container existed. Still open: the DNS editor sheet needs a click, and the screen of the Mac was locked on 2026-12-02, so `orca computer` could not click; the Clusters notice needs a broken cluster setup.
 - [x] T036 Check that a 1.6.1 host shows no DNS keys and keeps the old stats calculation (fixtures)
 - [x] T037 Add the 1.7.1 features (DNS defaults, outdated builder image, cluster services check, CPU utilization) to the apple/container section of README.md
 

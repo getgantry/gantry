@@ -9,12 +9,18 @@ struct DestructiveConfirmation: ViewModifier {
     /// Builds the action for the Delete key from the current selection.
     let onDelete: (() -> DestructiveAction?)?
     let perform: @MainActor (DestructiveAction, _ force: Bool) async -> Void
+    /// Set on the lists whose removes can wait for an undo (spec 023).
+    var deferral: RemovalDeferral?
+
+    @Environment(AppModel.self) private var model
+    @Environment(\.undoManager) private var undoManager
+    @AppStorage(PendingRemovalQueue.preferenceKey) private var undoableRemovals = true
 
     func body(content: Content) -> some View {
         content
             .confirmationDialog(
                 action.map(DestructiveActionText.title) ?? "",
-                isPresented: Binding(presence: $action),
+                isPresented: dialogPresented,
                 titleVisibility: .visible,
                 presenting: action
             ) { action in
@@ -23,6 +29,35 @@ struct DestructiveConfirmation: ViewModifier {
                 Text(DestructiveActionText.message(action))
             }
             .modifier(DeleteCommand(handler: onDelete.map { make in { self.action = make() } }))
+            .onChange(of: action?.id) {
+                guard let action, let items = deferredItems(action) else { return }
+                self.action = nil
+                schedule(action, items: items)
+            }
+    }
+
+    /// The dialog shows only for an action that cannot wait for an undo.
+    private var dialogPresented: Binding<Bool> {
+        Binding(
+            get: { action.map { deferredItems($0) == nil } ?? false },
+            set: { if !$0 { action = nil } }
+        )
+    }
+
+    private func deferredItems(_ action: DestructiveAction) -> [BulkItem]? {
+        guard undoableRemovals, let deferral else { return nil }
+        return deferral.session.deferrableRemoval(action)
+    }
+
+    /// Touch ID when it is on, then the item hides and waits.
+    private func schedule(_ action: DestructiveAction, items: [BulkItem]) {
+        guard let deferral else { return }
+        let queue = model.pendingRemovals
+        let undoManager = undoManager
+        Task { @MainActor in
+            guard await BiometricGate.confirm(DestructiveActionText.reason(action)) else { return }
+            UndoableRemovals.schedule(items, on: deferral, queue: queue, undoManager: undoManager)
+        }
     }
 
     @ViewBuilder
@@ -56,7 +91,12 @@ private struct DeleteCommand: ViewModifier {
 
     func body(content: Content) -> some View {
         if let handler {
+            #if DEBUG
             content.onDeleteCommand(perform: handler)
+                .onReceive(NotificationCenter.default.publisher(for: .gantryDebugDelete)) { _ in handler() }
+            #else
+            content.onDeleteCommand(perform: handler)
+            #endif
         } else {
             content
         }
@@ -68,8 +108,9 @@ extension View {
     func destructiveConfirmation(
         _ action: Binding<DestructiveAction?>,
         onDelete: (() -> DestructiveAction?)? = nil,
+        deferral: RemovalDeferral? = nil,
         perform: @escaping @MainActor (DestructiveAction, _ force: Bool) async -> Void
     ) -> some View {
-        modifier(DestructiveConfirmation(action: action, onDelete: onDelete, perform: perform))
+        modifier(DestructiveConfirmation(action: action, onDelete: onDelete, perform: perform, deferral: deferral))
     }
 }

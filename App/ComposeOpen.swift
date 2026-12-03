@@ -42,6 +42,20 @@ enum PendingComposeOpens {
 /// App delegate handling file opens from Finder ("Open With → Gantry" and the
 /// `compose.yml` document type) and the Services / Quick Action provider.
 final class AppDelegate: NSObject, NSApplicationDelegate {
+    /// The removes that wait for an undo; the app sets it at launch.
+    var pendingRemovals: PendingRemovalQueue?
+
+    /// Waiting removes run before the quit, for 10 s at most (spec 023).
+    /// A remove that did not end stops, and its item stays on the host.
+    func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+        guard let queue = pendingRemovals, queue.latest != nil else { return .terminateNow }
+        Task { @MainActor in
+            _ = await queue.commitAll(timeout: .seconds(10))
+            sender.reply(toApplicationShouldTerminate: true)
+        }
+        return .terminateLater
+    }
+
     /// The notification delegate must be in place before launch ends, so that
     /// an action button that launched Gantry reaches it.
     func applicationWillFinishLaunching(_ notification: Notification) {

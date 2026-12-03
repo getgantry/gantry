@@ -62,7 +62,8 @@ description: "Task list for external drives for containers, images and volumes"
 - [x] T012 [P] [US2] Tests for mount events and for the containers that each disk affects in Packages/AppCore/Tests/AppCoreTests/StorageTests.swift
 - [x] T013 [US2] Implement the mount monitor behind a protocol over `NSWorkspace` didMount, willUnmount and didUnmount in Packages/AppCore/Sources/AppCore/Storage/MountMonitor.swift
 - [x] T014 [US2] Add the disk state to the host and to each container, and block Start for affected containers, in Packages/AppCore/Sources/AppCore/HostSession.swift
-- [ ] T015 [P] [US2] Create the disk banner in App/Views/Shared/DiskBanner.swift
+- [x] T015 [P] [US2] Create the disk banner in App/Views/Shared/DiskBanner.swift
+  - The banner is in App/Views/Storage/StorageBanners.swift (`StorageBannerContent`, `HostStorageBanner`, `ContainerStorageBanner`), not in DiskBanner.swift. ContentView and ContainerDetailView show it.
 - [x] T016 [US2] Show the banner and the disabled Start in App/Views/Containers/ContainerListView.swift and App/Views/Containers/ContainerDetailView.swift
 - [x] T017 [US2] Post the eject warning notification in App/Notifications/ContainerNotifier.swift
 
@@ -117,6 +118,7 @@ description: "Task list for external drives for containers, images and volumes"
 - [x] T040 Translate the new strings into all supported UI languages and run scripts/check-localization.py
 - [x] T041 Run `swift test` in AppCore and DockerKit with `--scratch-path /Volumes/SanDisk2Tb/builds/gantry-027/storage/<Package>`
 - [ ] T042 Build the Debug app with `-derivedDataPath /Volumes/SanDisk2Tb/builds/gantry-027/storage/DerivedData` and check the new UI with scripts/gantry-ctl
+  - 2026-12-02, partly done: the Debug build of main shows the Storage pane (data folder, disk, format, type, free space, space used, volumes, folders on disks) in light and dark mode, and the Volumes list. Open: the disk banner needs an unplugged disk, and the folder-volume, move and bind-mount sheets need clicks; the screen of the Mac was locked on 2026-12-02, so `orca computer` could not click.
 - [x] T043 Write in /Volumes/SanDisk2Tb/builds/gantry-027/storage/REPORT.md which steps stayed untested on the real install
 
 ---

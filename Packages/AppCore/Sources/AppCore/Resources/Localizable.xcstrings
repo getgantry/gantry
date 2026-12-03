@@ -77166,6 +77166,2888 @@
         }
       }
     },
+    "Backup failed": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Резервното копиране не бе успешно"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Záloha selhala"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sikkerhedskopiering mislykkedes"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sicherung fehlgeschlagen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το αντίγραφο ασφαλείας απέτυχε"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La copia de seguridad falló"
+          }
+        },
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Varundamine nurjus"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Varmuuskopiointi epäonnistui"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Échec de la sauvegarde"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sigurnosna kopija nije uspjela"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A biztonsági mentés sikertelen"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup non riuscito"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atsarginė kopija nepavyko"
+          }
+        },
+        "lv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dublēšana neizdevās"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sikkerhetskopiering mislyktes"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back-up mislukt"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopia zapasowa nie powiodła się"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A cópia de segurança falhou"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backupul a eșuat"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Резервное копирование не удалось"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Záloha zlyhala"
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Varnostno kopiranje ni uspelo"
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Резервна копија није успела"
+          }
+        },
+        "sr-Latn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rezervna kopija nije uspela"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Säkerhetskopieringen misslyckades"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Резервне копіювання не вдалося"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "备份失败"
+          }
+        }
+      }
+    },
+    "The backup of %@ on %@ failed: %@": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Резервното копие на %1$@ на %2$@ не бе успешно: %3$@"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Záloha %1$@ na %2$@ selhala: %3$@"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sikkerhedskopien af %1$@ på %2$@ mislykkedes: %3$@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Sicherung von %1$@ auf %2$@ ist fehlgeschlagen: %3$@"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το αντίγραφο ασφαλείας του %1$@ στο %2$@ απέτυχε: %3$@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La copia de seguridad de %1$@ en %2$@ falló: %3$@"
+          }
+        },
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Köite %1$@ varundamine hostis %2$@ nurjus: %3$@"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taltion %1$@ varmuuskopiointi isännässä %2$@ epäonnistui: %3$@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La sauvegarde de %1$@ sur %2$@ a échoué : %3$@"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sigurnosna kopija %1$@ na %2$@ nije uspjela: %3$@"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ biztonsági mentése (%2$@) sikertelen: %3$@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il backup di %1$@ su %2$@ non è riuscito: %3$@"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ atsarginė kopija serveryje %2$@ nepavyko: %3$@"
+          }
+        },
+        "lv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ dublēšana resursdatorā %2$@ neizdevās: %3$@"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sikkerhetskopien av %1$@ på %2$@ mislyktes: %3$@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De back-up van %1$@ op %2$@ is mislukt: %3$@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopia zapasowa %1$@ na %2$@ nie powiodła się: %3$@"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A cópia de segurança de %1$@ em %2$@ falhou: %3$@"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backupul pentru %1$@ pe %2$@ a eșuat: %3$@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Резервное копирование %1$@ на %2$@ не удалось: %3$@"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Záloha %1$@ na %2$@ zlyhala: %3$@"
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Varnostno kopiranje %1$@ na %2$@ ni uspelo: %3$@"
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Резервна копија %1$@ на %2$@ није успела: %3$@"
+          }
+        },
+        "sr-Latn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rezervna kopija %1$@ na %2$@ nije uspela: %3$@"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Säkerhetskopieringen av %1$@ på %2$@ misslyckades: %3$@"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Резервне копіювання %1$@ на %2$@ не вдалося: %3$@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$@ 上的 %1$@ 备份失败：%3$@"
+          }
+        }
+      }
+    },
+    "The host is not in Gantry.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Хостът не е в Gantry."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hostitel není v Gantry."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Værten findes ikke i Gantry."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Host ist nicht in Gantry."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ο host δεν υπάρχει στο Gantry."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El host no está en Gantry."
+          }
+        },
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hosti pole Gantrys."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Isäntä ei ole Gantryssa."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’hôte n’est pas dans Gantry."
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Host nije u Gantryju."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A gazdagép nincs a Gantryben."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’host non è in Gantry."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Šio serverio Gantry nėra."
+          }
+        },
+        "lv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resursdators nav Gantry."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verten finnes ikke i Gantry."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De host staat niet in Gantry."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hosta nie ma w Gantry."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O host não está no Gantry."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gazda nu este în Gantry."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Этого хоста нет в Gantry."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hostiteľ nie je v Gantry."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gostitelja ni v Gantryju."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Хост није у Gantry-ју."
+          }
+        },
+        "sr-Latn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Host nije u Gantry-ju."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Värden finns inte i Gantry."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Цього хоста немає в Gantry."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry 中没有该主机。"
+          }
+        }
+      }
+    },
+    "The host %@ is offline.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Хостът %@ е офлайн."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hostitel %@ je offline."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Værten %@ er offline."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Host %@ ist offline."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ο host %@ είναι εκτός σύνδεσης."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El host %@ está sin conexión."
+          }
+        },
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Host %@ pole võrgus."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Isäntä %@ ei ole yhteydessä."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’hôte %@ est hors ligne."
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Host %@ nije povezan."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A(z) %@ gazdagép offline."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’host %@ è offline."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serveris %@ neprisijungęs."
+          }
+        },
+        "lv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resursdators %@ ir bezsaistē."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verten %@ er frakoblet."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De host %@ is offline."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Host %@ jest offline."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O host %@ está offline."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gazda %@ este offline."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Хост %@ недоступен."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hostiteľ %@ je offline."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gostitelj %@ ni povezan."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Хост %@ није повезан."
+          }
+        },
+        "sr-Latn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Host %@ nije povezan."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Värden %@ är offline."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Хост %@ недоступний."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "主机 %@ 已离线。"
+          }
+        }
+      }
+    },
+    "The volume %@ is not on the host.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Томът %@ не е на хоста."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Svazek %@ na hostiteli není."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volumet %@ findes ikke på værten."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Volume %@ ist nicht auf dem Host."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ο τόμος %@ δεν υπάρχει στον host."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El volumen %@ no está en el host."
+          }
+        },
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Köidet %@ pole hostis."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taltiota %@ ei ole isännässä."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le volume %@ n’est pas sur l’hôte."
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volumen %@ nije na hostu."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A(z) %@ kötet nincs a gazdagépen."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il volume %@ non è sull’host."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tomo %@ serveryje nėra."
+          }
+        },
+        "lv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sējums %@ nav resursdatorā."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volumet %@ finnes ikke på verten."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het volume %@ staat niet op de host."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Woluminu %@ nie ma na hoście."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O volume %@ não está no host."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volumul %@ nu este pe gazdă."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тома %@ нет на хосте."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zväzok %@ na hostiteľovi nie je."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nosilca %@ ni na gostitelju."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Волумен %@ није на хосту."
+          }
+        },
+        "sr-Latn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volumen %@ nije na hostu."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volymen %@ finns inte på värden."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тома %@ немає на хості."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "主机上没有卷 %@。"
+          }
+        }
+      }
+    },
+    "The folder %@ does not exist.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Папката %@ не съществува."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Složka %@ neexistuje."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mappen %@ findes ikke."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Ordner %@ existiert nicht."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ο φάκελος %@ δεν υπάρχει."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La carpeta %@ no existe."
+          }
+        },
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kausta %@ pole olemas."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kansiota %@ ei ole."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le dossier %@ n’existe pas."
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapa %@ ne postoji."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A(z) %@ mappa nem létezik."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La cartella %@ non esiste."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplanko %@ nėra."
+          }
+        },
+        "lv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mape %@ neeksistē."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mappen %@ finnes ikke."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De map %@ bestaat niet."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folder %@ nie istnieje."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A pasta %@ não existe."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosarul %@ nu există."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Папки %@ не существует."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Priečinok %@ neexistuje."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapa %@ ne obstaja."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Фасцикла %@ не постоји."
+          }
+        },
+        "sr-Latn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fascikla %@ ne postoji."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mappen %@ finns inte."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Папки %@ не існує."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文件夹 %@ 不存在。"
+          }
+        }
+      }
+    },
+    "The new file is not a complete tar archive.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Новият файл не е пълен tar архив."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nový soubor není úplný archiv tar."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Den nye fil er ikke et komplet tar-arkiv."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die neue Datei ist kein vollständiges tar-Archiv."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το νέο αρχείο δεν είναι πλήρες αρχείο tar."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El archivo nuevo no es un archivo tar completo."
+          }
+        },
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uus fail pole täielik tar-arhiiv."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uusi tiedosto ei ole täydellinen tar-arkisto."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le nouveau fichier n’est pas une archive tar complète."
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nova datoteka nije potpuna tar arhiva."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Az új fájl nem teljes tar-archívum."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il nuovo file non è un archivio tar completo."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Naujas failas nėra pilnas tar archyvas."
+          }
+        },
+        "lv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jaunais fails nav pilns tar arhīvs."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Den nye filen er ikke et fullstendig tar-arkiv."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het nieuwe bestand is geen volledig tar-archief."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nowy plik nie jest pełnym archiwum tar."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O novo ficheiro não é um arquivo tar completo."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fișierul nou nu este o arhivă tar completă."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Новый файл — неполный архив tar."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nový súbor nie je úplný archív tar."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nova datoteka ni popoln arhiv tar."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нова датотека није потпуна tar архива."
+          }
+        },
+        "sr-Latn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nova datoteka nije potpuna tar arhiva."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Den nya filen är inte ett fullständigt tar-arkiv."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Новий файл не є повним архівом tar."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新文件不是完整的 tar 归档。"
+          }
+        }
+      }
+    },
+    "Gantry has no access to the disk “%@”. In System Settings > Privacy & Security, allow Gantry in Files and Folders (Removable Volumes) or in Full Disk Access, then try again.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry has no access to the disk “%@”. In System Settings > Privacy & Security, allow Gantry in Files and Folders (Removable Volumes) or in Full Disk Access, then try again."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry няма достъп до диска „%@“. В Системни настройки > Поверителност и сигурност разрешете Gantry във Файлове и папки (Сменяеми томове) или в Пълен достъп до диска и опитайте отново."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry nemá přístup k disku „%@“. V Nastavení systému > Soukromí a zabezpečení povolte Gantry v části Soubory a složky (Vyměnitelné svazky) nebo Plný přístup k disku a pak to zkuste znovu."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry har ikke adgang til disken “%@”. I Systemindstillinger > Anonymitet & sikkerhed skal du tillade Gantry under Arkiver og mapper (Flytbare enheder) eller under Fuld diskadgang og derefter prøve igen."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry hat keinen Zugriff auf das Laufwerk „%@“. Erlaube Gantry in „Systemeinstellungen“ > „Datenschutz & Sicherheit“ unter „Dateien und Ordner“ (Wechselmedien) oder unter „Festplattenvollzugriff“ und versuche es dann erneut."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το Gantry δεν έχει πρόσβαση στον δίσκο «%@». Στις Ρυθμίσεις συστήματος > Απόρρητο και ασφάλεια, επιτρέψτε το Gantry στα Αρχεία και φάκελοι (Αφαιρούμενοι τόμοι) ή στην Πλήρη πρόσβαση στον δίσκο και δοκιμάστε ξανά."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry no tiene acceso al disco “%@”. En Ajustes del Sistema > Privacidad y seguridad, permite Gantry en Archivos y carpetas (Volúmenes extraíbles) o en Acceso total al disco y vuelve a intentarlo."
+          }
+        },
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantryl pole juurdepääsu kettale „%@”. Luba Gantry jaotises System Settings > Privacy & Security kohas Files and Folders (Removable Volumes) või Full Disk Access ja proovi uuesti."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantrylla ei ole pääsyä levylle ”%@”. Salli Gantry kohdassa Järjestelmäasetukset > Tietosuoja ja turvallisuus > Tiedostot ja kansiot (Irrotettavat taltiot) tai kohdassa Täysi levyn käyttöoikeus ja yritä sitten uudelleen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry n’a pas accès au disque « %@ ». Dans Réglages Système > Confidentialité et sécurité, autorisez Gantry dans Fichiers et dossiers (Volumes amovibles) ou dans Accès complet au disque, puis réessayez."
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry nema pristup disku „%@”. U Postavkama sustava > Privatnost i sigurnost dopustite Gantry u odjeljku Datoteke i mape (Uklonjivi volumeni) ili Potpuni pristup disku pa pokušajte ponovno."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Gantry nem fér hozzá a(z) „%@” lemezhez. A Rendszerbeállítások > Adatvédelem és biztonság részben engedélyezze a Gantryt a Fájlok és mappák (Cserélhető kötetek) vagy a Teljes lemezhozzáférés alatt, majd próbálja újra."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry non ha accesso al disco “%@”. In Impostazioni di Sistema > Privacy e sicurezza, consenti Gantry in File e cartelle (Volumi rimovibili) o in Accesso completo al disco, poi riprova."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„Gantry“ neturi prieigos prie disko „%@“. Skiltyje „System Settings“ > „Privacy & Security“ leiskite „Gantry“ dalyje „Files and Folders“ („Removable Volumes“) arba „Full Disk Access“ ir bandykite dar kartą."
+          }
+        },
+        "lv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry nav piekļuves diskam “%@”. Sadaļā System Settings > Privacy & Security atļaujiet Gantry sadaļā Files and Folders (Removable Volumes) vai Full Disk Access un mēģiniet vēlreiz."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry har ikke tilgang til disken «%@». I Systeminnstillinger > Personvern og sikkerhet gir du Gantry tilgang under Filer og mapper (Flyttbare volumer) eller under Full disktilgang. Prøv deretter på nytt."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry heeft geen toegang tot de schijf ‘%@’. Sta Gantry in Systeeminstellingen > Privacy en beveiliging toe bij Bestanden en mappen (Verwijderbare volumes) of bij Volledige schijftoegang en probeer het opnieuw."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry nie ma dostępu do dysku „%@”. W Ustawieniach systemowych > Prywatność i ochrona zezwól na Gantry w sekcji Pliki i foldery (Woluminy wymienne) lub Pełny dostęp do dysku, a potem spróbuj ponownie."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Gantry não tem acesso ao disco “%@”. Em Definições do Sistema > Privacidade e segurança, permita o Gantry em Ficheiros e pastas (Volumes amovíveis) ou em Acesso total ao disco e tente novamente."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry nu are acces la discul „%@”. În Configurări sistem > Confidențialitate și securitate, permite Gantry în Fișiere și dosare (Volume amovibile) sau în Acces complet la disc, apoi încearcă din nou."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "У Gantry нет доступа к диску «%@». В Системных настройках > Конфиденциальность и безопасность разрешите Gantry в разделе «Файлы и папки» (Съемные тома) или «Полный доступ к диску», затем повторите попытку."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry nemá prístup k disku „%@“. V Systémových nastaveniach > Súkromie a bezpečnosť povoľte Gantry v časti Súbory a priečinky (Vymeniteľné zväzky) alebo Úplný prístup k disku a potom to skúste znova."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry nima dostopa do diska »%@«. V Sistemskih nastavitvah > Zasebnost in varnost dovolite Gantry v razdelku Datoteke in mape (Izmenljivi nosilci) ali Polni dostop do diska in poskusite znova."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry нема приступ диску „%@“. У Системским подешавањима > Приватност и безбедност дозволите Gantry у одељку Фајлови и фасцикле (Преносиви волумени) или Пун приступ диску, па покушајте поново."
+          }
+        },
+        "sr-Latn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry nema pristup disku „%@“. U Sistemskim podešavanjima > Privatnost i bezbednost dozvolite Gantry u odeljku Fajlovi i fascikle (Prenosivi volumeni) ili Pun pristup disku, pa pokušajte ponovo."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry har inte åtkomst till skivan ”%@”. I Systeminställningar > Integritet och säkerhet tillåter du Gantry under Filer och mappar (Flyttbara volymer) eller under Fullständig skivåtkomst. Försök sedan igen."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry не має доступу до диска «%@». У Системних параметрах > Приватність і безпека дозвольте Gantry у розділі Файли й папки (Знімні томи) або Повний доступ до диска, а потім спробуйте ще раз."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry 无法访问磁盘“%@”。请在“系统设置”>“隐私与安全性”中，在“文件与文件夹”（可移除的宗卷）或“完全磁盘访问权限”中允许 Gantry，然后重试。"
+          }
+        }
+      }
+    },
+    "Gantry has no access to the disk. In System Settings > Privacy & Security, allow Gantry in Files and Folders (Removable Volumes) or in Full Disk Access, then try again.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry has no access to the disk. In System Settings > Privacy & Security, allow Gantry in Files and Folders (Removable Volumes) or in Full Disk Access, then try again."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry няма достъп до диска. В Системни настройки > Поверителност и сигурност разрешете Gantry във Файлове и папки (Сменяеми томове) или в Пълен достъп до диска и опитайте отново."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry nemá přístup k disku. V Nastavení systému > Soukromí a zabezpečení povolte Gantry v části Soubory a složky (Vyměnitelné svazky) nebo Plný přístup k disku a pak to zkuste znovu."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry har ikke adgang til disken. I Systemindstillinger > Anonymitet & sikkerhed skal du tillade Gantry under Arkiver og mapper (Flytbare enheder) eller under Fuld diskadgang og derefter prøve igen."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry hat keinen Zugriff auf das Laufwerk. Erlaube Gantry in „Systemeinstellungen“ > „Datenschutz & Sicherheit“ unter „Dateien und Ordner“ (Wechselmedien) oder unter „Festplattenvollzugriff“ und versuche es dann erneut."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το Gantry δεν έχει πρόσβαση στον δίσκο. Στις Ρυθμίσεις συστήματος > Απόρρητο και ασφάλεια, επιτρέψτε το Gantry στα Αρχεία και φάκελοι (Αφαιρούμενοι τόμοι) ή στην Πλήρη πρόσβαση στον δίσκο και δοκιμάστε ξανά."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry no tiene acceso al disco. En Ajustes del Sistema > Privacidad y seguridad, permite Gantry en Archivos y carpetas (Volúmenes extraíbles) o en Acceso total al disco y vuelve a intentarlo."
+          }
+        },
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantryl pole juurdepääsu kettale. Luba Gantry jaotises System Settings > Privacy & Security kohas Files and Folders (Removable Volumes) või Full Disk Access ja proovi uuesti."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantrylla ei ole pääsyä levylle. Salli Gantry kohdassa Järjestelmäasetukset > Tietosuoja ja turvallisuus > Tiedostot ja kansiot (Irrotettavat taltiot) tai kohdassa Täysi levyn käyttöoikeus ja yritä sitten uudelleen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry n’a pas accès au disque. Dans Réglages Système > Confidentialité et sécurité, autorisez Gantry dans Fichiers et dossiers (Volumes amovibles) ou dans Accès complet au disque, puis réessayez."
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry nema pristup disku. U Postavkama sustava > Privatnost i sigurnost dopustite Gantry u odjeljku Datoteke i mape (Uklonjivi volumeni) ili Potpuni pristup disku pa pokušajte ponovno."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Gantry nem fér hozzá a lemezhez. A Rendszerbeállítások > Adatvédelem és biztonság részben engedélyezze a Gantryt a Fájlok és mappák (Cserélhető kötetek) vagy a Teljes lemezhozzáférés alatt, majd próbálja újra."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry non ha accesso al disco. In Impostazioni di Sistema > Privacy e sicurezza, consenti Gantry in File e cartelle (Volumi rimovibili) o in Accesso completo al disco, poi riprova."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„Gantry“ neturi prieigos prie disko. Skiltyje „System Settings“ > „Privacy & Security“ leiskite „Gantry“ dalyje „Files and Folders“ („Removable Volumes“) arba „Full Disk Access“ ir bandykite dar kartą."
+          }
+        },
+        "lv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry nav piekļuves diskam. Sadaļā System Settings > Privacy & Security atļaujiet Gantry sadaļā Files and Folders (Removable Volumes) vai Full Disk Access un mēģiniet vēlreiz."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry har ikke tilgang til disken. I Systeminnstillinger > Personvern og sikkerhet gir du Gantry tilgang under Filer og mapper (Flyttbare volumer) eller under Full disktilgang. Prøv deretter på nytt."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry heeft geen toegang tot de schijf. Sta Gantry in Systeeminstellingen > Privacy en beveiliging toe bij Bestanden en mappen (Verwijderbare volumes) of bij Volledige schijftoegang en probeer het opnieuw."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry nie ma dostępu do dysku. W Ustawieniach systemowych > Prywatność i ochrona zezwól na Gantry w sekcji Pliki i foldery (Woluminy wymienne) lub Pełny dostęp do dysku, a potem spróbuj ponownie."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Gantry não tem acesso ao disco. Em Definições do Sistema > Privacidade e segurança, permita o Gantry em Ficheiros e pastas (Volumes amovíveis) ou em Acesso total ao disco e tente novamente."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry nu are acces la disc. În Configurări sistem > Confidențialitate și securitate, permite Gantry în Fișiere și dosare (Volume amovibile) sau în Acces complet la disc, apoi încearcă din nou."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "У Gantry нет доступа к диску. В Системных настройках > Конфиденциальность и безопасность разрешите Gantry в разделе «Файлы и папки» (Съемные тома) или «Полный доступ к диску», затем повторите попытку."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry nemá prístup k disku. V Systémových nastaveniach > Súkromie a bezpečnosť povoľte Gantry v časti Súbory a priečinky (Vymeniteľné zväzky) alebo Úplný prístup k disku a potom to skúste znova."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry nima dostopa do diska. V Sistemskih nastavitvah > Zasebnost in varnost dovolite Gantry v razdelku Datoteke in mape (Izmenljivi nosilci) ali Polni dostop do diska in poskusite znova."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry нема приступ диску. У Системским подешавањима > Приватност и безбедност дозволите Gantry у одељку Фајлови и фасцикле (Преносиви волумени) или Пун приступ диску, па покушајте поново."
+          }
+        },
+        "sr-Latn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry nema pristup disku. U Sistemskim podešavanjima > Privatnost i bezbednost dozvolite Gantry u odeljku Fajlovi i fascikle (Prenosivi volumeni) ili Pun pristup disku, pa pokušajte ponovo."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry har inte åtkomst till skivan. I Systeminställningar > Integritet och säkerhet tillåter du Gantry under Filer och mappar (Flyttbara volymer) eller under Fullständig skivåtkomst. Försök sedan igen."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry не має доступу до диска. У Системних параметрах > Приватність і безпека дозвольте Gantry у розділі Файли й папки (Знімні томи) або Повний доступ до диска, а потім спробуйте ще раз."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry 无法访问磁盘。请在“系统设置”>“隐私与安全性”中，在“文件与文件夹”（可移除的宗卷）或“完全磁盘访问权限”中允许 Gantry，然后重试。"
+          }
+        }
+      }
+    },
+    "The target volume is not empty. Select a new or an empty volume.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The target volume is not empty. Select a new or an empty volume."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Целевият том не е празен. Изберете нов или празен том."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cílový svazek není prázdný. Vyberte nový nebo prázdný svazek."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Målvolumenet er ikke tomt. Vælg et nyt eller et tomt volumen."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Ziel-Volume ist nicht leer. Wähle ein neues oder ein leeres Volume."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ο τόμος προορισμού δεν είναι κενός. Επιλέξτε νέο ή κενό τόμο."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El volumen de destino no está vacío. Selecciona un volumen nuevo o vacío."
+          }
+        },
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sihtköide pole tühi. Vali uus või tühi köide."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kohdetaltio ei ole tyhjä. Valitse uusi tai tyhjä taltio."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le volume cible n’est pas vide. Sélectionnez un volume nouveau ou vide."
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ciljni volumen nije prazan. Odaberite novi ili prazan volumen."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A célkötet nem üres. Válasszon új vagy üres kötetet."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il volume di destinazione non è vuoto. Seleziona un volume nuovo o vuoto."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paskirties tomas nėra tuščias. Pasirinkite naują arba tuščią tomą."
+          }
+        },
+        "lv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mērķa sējums nav tukšs. Atlasiet jaunu vai tukšu sējumu."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Målvolumet er ikke tomt. Velg et nytt eller et tomt volum."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het doelvolume is niet leeg. Selecteer een nieuw of leeg volume."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wolumin docelowy nie jest pusty. Wybierz nowy lub pusty wolumin."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O volume de destino não está vazio. Selecione um volume novo ou vazio."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volumul țintă nu este gol. Selectează un volum nou sau gol."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Целевой том не пуст. Выберите новый или пустой том."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cieľový zväzok nie je prázdny. Vyberte nový alebo prázdny zväzok."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ciljni nosilec ni prazen. Izberite nov ali prazen nosilec."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Циљни волумен није празан. Изаберите нови или празан волумен."
+          }
+        },
+        "sr-Latn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ciljni volumen nije prazan. Izaberite novi ili prazan volumen."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Målvolymen är inte tom. Välj en ny eller tom volym."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Цільовий том не порожній. Виберіть новий або порожній том."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目标卷不为空。请选择新卷或空卷。"
+          }
+        }
+      }
+    },
+    "A volume with the name %@ already exists on the host.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A volume with the name %@ already exists on the host."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На хоста вече има том с име %@."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Svazek s názvem %@ už na hostiteli existuje."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der findes allerede et volumen med navnet %@ på værten."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf dem Host gibt es bereits ein Volume mit dem Namen %@."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Υπάρχει ήδη τόμος με το όνομα %@ στο host."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ya existe un volumen con el nombre %@ en el host."
+          }
+        },
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hostil on juba köide nimega %@."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Isännällä on jo taltio nimeltä %@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un volume nommé %@ existe déjà sur l’hôte."
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volumen s nazivom %@ već postoji na hostu."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A gazdagépen már van %@ nevű kötet."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sull’host esiste già un volume con il nome %@."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serveryje jau yra tomas pavadinimu %@."
+          }
+        },
+        "lv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resursdatorā jau ir sējums ar nosaukumu %@."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Det finnes allerede et volum med navnet %@ på verten."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Er bestaat al een volume met de naam %@ op de host."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wolumin o nazwie %@ już istnieje na hoście."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Já existe um volume com o nome %@ no host."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pe gazdă există deja un volum cu numele %@."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На хосте уже есть том с именем %@."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zväzok s názvom %@ už na hostiteľovi existuje."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nosilec z imenom %@ na gostitelju že obstaja."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Волумен са називом %@ већ постоји на хосту."
+          }
+        },
+        "sr-Latn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volumen sa nazivom %@ već postoji na hostu."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Det finns redan en volym med namnet %@ på värden."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На хості вже є том з назвою %@."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "主机上已存在名为 %@ 的卷。"
+          }
+        }
+      }
+    },
+    "“%@” is not a valid volume name. Use letters, digits, “_”, “.” and “-”, and start with a letter or digit.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” is not a valid volume name. Use letters, digits, “_”, “.” and “-”, and start with a letter or digit."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ не е валидно име на том. Използвайте букви, цифри, „_“, „.“ и „-“ и започнете с буква или цифра."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ není platný název svazku. Použijte písmena, číslice, „_“, „.“ a „-“ a začněte písmenem nebo číslicí."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” er ikke et gyldigt volumennavn. Brug bogstaver, tal, “_”, “.” og “-”, og start med et bogstav eller et tal."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ ist kein gültiger Volume-Name. Verwende Buchstaben, Ziffern, „_“, „.“ und „-“ und beginne mit einem Buchstaben oder einer Ziffer."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το «%@» δεν είναι έγκυρο όνομα τόμου. Χρησιμοποιήστε γράμματα, ψηφία, «_», «.» και «-» και ξεκινήστε με γράμμα ή ψηφίο."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” no es un nombre de volumen válido. Usa letras, dígitos, “_”, “.” y “-”, y empieza con una letra o un dígito."
+          }
+        },
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@” pole sobiv köite nimi. Kasuta tähti, numbreid, „_”, „.” ja „-” ning alusta tähe või numbriga."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "”%@” ei ole kelvollinen taltion nimi. Käytä kirjaimia, numeroita sekä merkkejä ”_”, ”.” ja ”-” ja aloita kirjaimella tai numerolla."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "« %@ » n’est pas un nom de volume valide. Utilisez des lettres, des chiffres, « _ », « . » et « - », et commencez par une lettre ou un chiffre."
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@” nije valjan naziv volumena. Koristite slova, znamenke, „_”, „.” i „-” te počnite slovom ili znamenkom."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A(z) „%@” nem érvényes kötetnév. Használjon betűket, számjegyeket, „_”, „.” és „-” karaktert, és betűvel vagy számjeggyel kezdje."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” non è un nome di volume valido. Usa lettere, cifre, “_”, “.” e “-” e inizia con una lettera o una cifra."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ nėra tinkamas tomo pavadinimas. Naudokite raides, skaitmenis, „_“, „.“ ir „-“ ir pradėkite raide arba skaitmeniu."
+          }
+        },
+        "lv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” nav derīgs sējuma nosaukums. Izmantojiet burtus, ciparus, “_”, “.” un “-” un sāciet ar burtu vai ciparu."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«%@» er ikke et gyldig volumnavn. Bruk bokstaver, sifre, «_», «.» og «-», og start med en bokstav eller et siffer."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‘%@’ is geen geldige volumenaam. Gebruik letters, cijfers, ‘_’, ‘.’ en ‘-’ en begin met een letter of cijfer."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@” nie jest prawidłową nazwą woluminu. Użyj liter, cyfr, „_”, „.” i „-” i zacznij od litery lub cyfry."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” não é um nome de volume válido. Utilize letras, algarismos, “_”, “.” e “-” e comece com uma letra ou um algarismo."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@” nu este un nume de volum valid. Folosește litere, cifre, „_”, „.” și „-” și începe cu o literă sau o cifră."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«%@» — недопустимое имя тома. Используйте буквы, цифры, «_», «.» и «-» и начинайте с буквы или цифры."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ nie je platný názov zväzku. Použite písmená, číslice, „_“, „.“ a „-“ a začnite písmenom alebo číslicou."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "»%@« ni veljavno ime nosilca. Uporabite črke, števke, »_«, ».« in »-« ter začnite s črko ali števko."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ није исправан назив волумена. Користите слова, цифре, „_“, „.“ и „-“ и почните словом или цифром."
+          }
+        },
+        "sr-Latn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ nije ispravan naziv volumena. Koristite slova, cifre, „_“, „.“ i „-“ i počnite slovom ili cifrom."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "”%@” är inte ett giltigt volymnamn. Använd bokstäver, siffror, ”_”, ”.” och ”-” och börja med en bokstav eller siffra."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«%@» — неприпустима назва тому. Використовуйте літери, цифри, «_», «.» і «-» та починайте з літери або цифри."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@”不是有效的卷名称。请使用字母、数字、“_”、“.”和“-”，并以字母或数字开头。"
+          }
+        }
+      }
+    },
+    "Select another host. To copy on the same host, use Clone.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select another host. To copy on the same host, use Clone."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Изберете друг хост. За копиране на същия хост използвайте „Клониране“."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vyberte jiného hostitele. Ke kopírování na stejném hostiteli použijte Klonovat."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vælg en anden vært. Brug Klon for at kopiere på den samme vært."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle einen anderen Host. Verwende „Klonen“, um auf demselben Host zu kopieren."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Επιλέξτε άλλο host. Για αντιγραφή στο ίδιο host, χρησιμοποιήστε την Κλωνοποίηση."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selecciona otro host. Para copiar en el mismo host, usa Clonar."
+          }
+        },
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vali teine host. Samal hostil kopeerimiseks kasuta kloonimist."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valitse toinen isäntä. Kopioi samalla isännällä toiminnolla Kloonaa."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sélectionnez un autre hôte. Pour copier sur le même hôte, utilisez Cloner."
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odaberite drugi host. Za kopiranje na istom hostu upotrijebite Kloniraj."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Válasszon másik gazdagépet. Ugyanazon a gazdagépen a Klónozás funkcióval másolhat."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seleziona un altro host. Per copiare sullo stesso host, usa Clona."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasirinkite kitą serverį. Norėdami kopijuoti tame pačiame serveryje, naudokite klonavimą."
+          }
+        },
+        "lv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atlasiet citu resursdatoru. Lai kopētu tajā pašā resursdatorā, izmantojiet klonēšanu."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Velg en annen vert. Bruk Klon for å kopiere på samme vert."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selecteer een andere host. Gebruik Klonen om op dezelfde host te kopiëren."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz inny host. Aby skopiować na tym samym hoście, użyj klonowania."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selecione outro host. Para copiar no mesmo host, utilize Clonar."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selectează altă gazdă. Pentru a copia pe aceeași gazdă, folosește Clonează."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите другой хост. Для копирования на том же хосте используйте клонирование."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vyberte iného hostiteľa. Na kopírovanie na rovnakom hostiteľovi použite Klonovať."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Izberite drugega gostitelja. Za kopiranje na istem gostitelju uporabite Kloniraj."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Изаберите други хост. За копирање на истом хосту користите клонирање."
+          }
+        },
+        "sr-Latn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Izaberite drugi host. Za kopiranje na istom hostu koristite kloniranje."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Välj en annan värd. Använd Klona för att kopiera på samma värd."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Виберіть інший хост. Для копіювання на тому самому хості використовуйте клонування."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请选择其他主机。要在同一主机上复制，请使用“克隆”。"
+          }
+        }
+      }
+    },
+    "Gantry cannot connect to %@. Use a Unix socket or SSH.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry cannot connect to %@. Use a Unix socket or SSH."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry не може да се свърже с %@. Използвайте сокет на Unix или SSH."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry se nemůže připojit k %@. Použijte unixový socket nebo SSH."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry kan ikke oprette forbindelse til %@. Brug en Unix-socket eller SSH."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry kann keine Verbindung zu %@ herstellen. Verwende einen Unix-Socket oder SSH."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το Gantry δεν μπορεί να συνδεθεί στο %@. Χρησιμοποιήστε socket Unix ή SSH."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry no puede conectarse a %@. Usa un socket Unix o SSH."
+          }
+        },
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry ei saa ühendust hostiga %@. Kasutage Unixi soklit või SSH-d."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry ei voi yhdistää kohteeseen %@. Käytä Unix-socketia tai SSH:ta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry ne peut pas se connecter à %@. Utilisez un socket Unix ou SSH."
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry se ne može povezati s %@. Upotrijebite Unix utičnicu ili SSH."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Gantry nem tud csatlakozni ehhez: %@. Használjon Unix-socketet vagy SSH-t."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry non può connettersi a %@. Usa un socket Unix o SSH."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry negali prisijungti prie %@. Naudokite Unix lizdą arba SSH."
+          }
+        },
+        "lv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry nevar izveidot savienojumu ar %@. Izmantojiet Unix soketu vai SSH."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry kan ikke koble til %@. Bruk en Unix-socket eller SSH."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry kan geen verbinding maken met %@. Gebruik een Unix-socket of SSH."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry nie może połączyć się z %@. Użyj gniazda Unix lub SSH."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Gantry não consegue ligar a %@. Use um socket Unix ou SSH."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry nu se poate conecta la %@. Folosiți un socket Unix sau SSH."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry не может подключиться к %@. Используйте сокет Unix или SSH."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry sa nemôže pripojiť k %@. Použite unixový socket alebo SSH."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry se ne more povezati z %@. Uporabite vtičnico Unix ali SSH."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry не може да се повеже са %@. Користите Unix сокет или SSH."
+          }
+        },
+        "sr-Latn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry ne može da se poveže sa %@. Koristite Unix soket ili SSH."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry kan inte ansluta till %@. Använd en Unix-socket eller SSH."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry не може під’єднатися до %@. Використайте сокет Unix або SSH."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gantry 无法连接到 %@。请使用 Unix 套接字或 SSH。"
+          }
+        }
+      }
+    },
+    "Select a Docker host as the source.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select a Docker host as the source."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Изберете хост на Docker като източник."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vyberte hostitele Docker jako zdroj."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vælg en Docker-vært som kilde."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle einen Docker-Host als Quelle."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Επιλέξτε έναν host Docker ως πηγή."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selecciona un host de Docker como origen."
+          }
+        },
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valige allikaks Dockeri host."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valitse lähteeksi Docker-isäntä."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sélectionnez un hôte Docker comme source."
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odaberite Docker host kao izvor."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Válasszon egy Docker-gazdagépet forrásként."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seleziona un host Docker come origine."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasirinkite Docker serverį kaip šaltinį."
+          }
+        },
+        "lv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atlasiet Docker resursdatoru kā avotu."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Velg en Docker-vert som kilde."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selecteer een Docker-host als bron."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz host Docker jako źródło."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selecione um host Docker como origem."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selectați o gazdă Docker ca sursă."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите хост Docker как источник."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vyberte hostiteľa Docker ako zdroj."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Izberite gostitelja Docker kot vir."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Изаберите Docker хост као извор."
+          }
+        },
+        "sr-Latn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Izaberite Docker host kao izvor."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Välj en Docker-värd som källa."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Виберіть хост Docker як джерело."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请选择一个 Docker 主机作为源。"
+          }
+        }
+      }
+    },
+    "Select an Apple container host as the target.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select an Apple container host as the target."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Изберете хост на Apple container като цел."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vyberte hostitele Apple container jako cíl."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vælg en Apple container-vært som mål."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle einen Apple-Container-Host als Ziel."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Επιλέξτε έναν host Apple container ως προορισμό."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selecciona un host de Apple container como destino."
+          }
+        },
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valige sihtkohaks Apple container host."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valitse kohteeksi Apple container -isäntä."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sélectionnez un hôte Apple container comme cible."
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odaberite Apple container host kao cilj."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Válasszon egy Apple container gazdagépet célként."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seleziona un host Apple container come destinazione."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasirinkite Apple container serverį kaip paskirties vietą."
+          }
+        },
+        "lv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atlasiet Apple container resursdatoru kā mērķi."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Velg en Apple container-vert som mål."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selecteer een Apple container-host als doel."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz host Apple container jako cel."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selecione um host Apple container como destino."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selectați o gazdă Apple container ca destinație."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите хост Apple container как цель."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vyberte hostiteľa Apple container ako cieľ."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Izberite gostitelja Apple container kot cilj."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Изаберите Apple container хост као циљ."
+          }
+        },
+        "sr-Latn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Izaberite Apple container host kao cilj."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Välj en Apple container-värd som mål."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Виберіть хост Apple container як ціль."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请选择一个 Apple container 主机作为目标。"
+          }
+        }
+      }
+    },
+    "The container CLI could not load the image.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The container CLI could not load the image."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CLI на container не успя да зареди образа."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CLI container nemohlo načíst image."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "container-CLI'en kunne ikke indlæse imaget."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die container-CLI konnte das Image nicht laden."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το CLI του container δεν μπόρεσε να φορτώσει την εικόνα."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La CLI de container no ha podido cargar la imagen."
+          }
+        },
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "container CLI ei saanud tõmmist laadida."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "container-CLI ei voinut ladata levykuvaa."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La CLI container n’a pas pu charger l’image."
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CLI container nije mogao učitati sliku."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A container CLI nem tudta betölteni az image-et."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La CLI container non è riuscita a caricare l’immagine."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "container CLI nepavyko įkelti atvaizdo."
+          }
+        },
+        "lv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "container CLI nevarēja ielādēt attēlu."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "container-CLI-en kunne ikke laste inn imaget."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De container-CLI kon de image niet laden."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CLI container nie mógł wczytać obrazu."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A CLI container não conseguiu carregar a imagem."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CLI-ul container nu a putut încărca imaginea."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CLI container не смог загрузить образ."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CLI container nemohlo načítať obraz."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CLI container ni mogel naložiti slike."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CLI алат container није могао да учита слику."
+          }
+        },
+        "sr-Latn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CLI alat container nije mogao da učita sliku."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "container-CLI:t kunde inte läsa in imagen."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CLI container не зміг завантажити образ."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "container CLI 无法载入镜像。"
+          }
+        }
+      }
+    },
     "Request Too Large": {
       "localizations": {
         "en": {

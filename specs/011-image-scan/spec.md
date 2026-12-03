@@ -5,7 +5,7 @@
 
 **Created**: 2026-11-14
 
-**Status**: Draft
+**Status**: Implemented
 
 **Input**: User description: "On an image, a Scan action that runs Trivy or Grype if one is installed (detect in PATH and Homebrew paths; never require or install them; show how to install with a link when missing). Show findings grouped by severity with package, installed and fixed version, CVE link; export SBOM (CycloneDX/SPDX) via save panel. Remote/Apple images: scan by reference or via an exported archive, whichever the tool supports; research and pick the simplest correct path. Parsing of the JSON outputs in AppCore with fixture tests. Long scans show progress and can be cancelled."
 

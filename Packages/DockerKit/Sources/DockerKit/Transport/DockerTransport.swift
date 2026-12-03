@@ -62,6 +62,11 @@ public protocol DockerTransport: Sendable {
     /// Shuts the transport down, releasing sockets/channels.
     func shutdown() async
 
+    /// Sends a request whose body comes as a stream (chunked encoding) and
+    /// buffers the response. Each body chunk is read only when the
+    /// connection can take it. Transports without it throw 501.
+    func upload(_ request: DockerRequest, body: AsyncThrowingStream<Data, Error>) async throws -> DockerResponse
+
     /// Whether image builds are driven through a CLI (apple/container) rather
     /// than the Docker `/build` tar-upload endpoint. CLI transports receive an
     /// `ImageBuildSpec` JSON body on `POST /build`; daemon transports receive a
@@ -71,6 +76,10 @@ public protocol DockerTransport: Sendable {
 
 public extension DockerTransport {
     var usesCLIBuild: Bool { false }
+
+    func upload(_ request: DockerRequest, body: AsyncThrowingStream<Data, Error>) async throws -> DockerResponse {
+        throw DockerError.apiError(status: 501, message: "This connection cannot stream a request body")
+    }
 }
 
 /// A hijacked, bidirectional connection to the daemon after an HTTP upgrade

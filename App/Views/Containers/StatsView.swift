@@ -73,6 +73,9 @@ struct StatsView: View {
                     networkCard
                     diskCard
                 }
+                if let report = NetworkStatsReport(samples: samples) {
+                    NetworkDetailCard(report: report)
+                }
             }
             .padding()
         }
