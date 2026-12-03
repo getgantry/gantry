@@ -259,6 +259,19 @@ public final class HostSession: Identifiable {
     /// Stats tab use it in `.task(id:)`, so they load again after a change.
     public internal(set) var resourceRevisions: [String: Int] = [:]
 
+    /// Whether this Docker host has Docker Model Runner (spec 030).
+    public internal(set) var modelRunnerStatus: ModelRunnerStatus = .unknown
+    /// The local models of Docker Model Runner.
+    public internal(set) var models: [ModelRunnerModel] = []
+    /// Why the last model listing failed; nil after a listing that worked.
+    public internal(set) var modelListError: String?
+    /// The client for the current route; made on first use.
+    @ObservationIgnored var modelRunnerClientCache: ModelRunnerClient?
+    /// The SSH tunnel to the controller port of an SSH host.
+    @ObservationIgnored var modelRunnerForward: SSHPortForward?
+    /// Test seam: makes the transport for a route instead of a socket or tunnel.
+    @ObservationIgnored var modelRunnerTransportFactory: (@MainActor (ModelRunnerRoute) async throws -> ModelRunnerTransport)?
+
     public init(host: DockerHost) {
         self.host = host
     }
@@ -342,6 +355,7 @@ public final class HostSession: Identifiable {
             startLoadSampling()
             startReconcileLoop()
             startImageUpdateLoop()
+            startModelRunnerDetection()
         } catch {
             await client.shutdown()
             guard generation == connectionGeneration else { return }
@@ -658,6 +672,7 @@ public final class HostSession: Identifiable {
         }
         stopAllPortForwards()
         stopAllCloudflareTunnels()
+        resetModelRunner()
         detailsCache.removeAll()
         unhealthyContainers.removeAll()
         expectedExits.removeAll()
@@ -763,6 +778,7 @@ public final class HostSession: Identifiable {
         reconcileTask = nil
         imageUpdateTask?.cancel()
         imageUpdateTask = nil
+        resetModelRunner()
         sshClientFactory = nil
         liveUpdatesActive = false
         if let dead = client {
