@@ -11,6 +11,29 @@ Commit messages — write the commit the way you want the changelog to read.
 Earlier entries were hand-written under **[Unreleased]** and stamped by
 `scripts/release.sh`.
 
+## [0.31.0](https://github.com/getgantry/gantry/compare/v0.30.0...v0.31.0) (2026-12-03)
+
+
+### Features
+
+* adapt floating chrome, bars and toolbars to liquid glass on the xcode 27 sdk ([#99](https://github.com/getgantry/gantry/issues/99)) ([fb37b2b](https://github.com/getgantry/gantry/commit/fb37b2b78df181b86d15ff073a5c269fd8be4c09))
+* add a diagnostics report to the help menu ([#90](https://github.com/getgantry/gantry/issues/90)) ([deb4193](https://github.com/getgantry/gantry/commit/deb4193277ccec94d56061bbd18562d4dc217b9a))
+* add a models section for docker model runner ([#97](https://github.com/getgantry/gantry/issues/97)) ([d4ead26](https://github.com/getgantry/gantry/commit/d4ead26bcf20489afb8a16095d58c5be2870be99))
+* add an assistant to move from docker desktop or orbstack ([#93](https://github.com/getgantry/gantry/issues/93)) ([24579c5](https://github.com/getgantry/gantry/commit/24579c57531b5e5d7c5328ef2a29e42d5cdcb3dc))
+* add experimental container checkpoints for docker hosts ([#98](https://github.com/getgantry/gantry/issues/98)) ([3d8ca18](https://github.com/getgantry/gantry/commit/3d8ca18cce25cbc1851bf3e5d553706329150b0a))
+* ask gantry about a host in natural language and run the plan it proposes ([#96](https://github.com/getgantry/gantry/issues/96)) ([ac73593](https://github.com/getgantry/gantry/commit/ac73593edbde24ec9d0c6a0b8693ed2b4cbf793e))
+* back up volumes on a schedule ([#87](https://github.com/getgantry/gantry/issues/87)) ([267a9b0](https://github.com/getgantry/gantry/commit/267a9b0f07f7e2c040354c2bb9736094037506a6))
+* open a project folder as a dev container ([#94](https://github.com/getgantry/gantry/issues/94)) ([00fbeb0](https://github.com/getgantry/gantry/commit/00fbeb07c9f398654e08cc14379919623b9b7e9b))
+* open containers at name.gantry.localhost through a local proxy ([#92](https://github.com/getgantry/gantry/issues/92)) ([bd43da1](https://github.com/getgantry/gantry/commit/bd43da1e47012706e36f7564a441e1c26916cf3a))
+* show network packets, drops and protocols in container stats ([#95](https://github.com/getgantry/gantry/issues/95)) ([2107722](https://github.com/getgantry/gantry/commit/21077229da8c6e491a4868a01272171780e734c6))
+* undo a remove of a container, image, volume or network ([#89](https://github.com/getgantry/gantry/issues/89)) ([2b32bb3](https://github.com/getgantry/gantry/commit/2b32bb3b2ca3e5ee245bba674a3681da1bce0ad0))
+* **volumes:** clone, export, import and copy volumes between hosts ([#91](https://github.com/getgantry/gantry/issues/91)) ([f3ec437](https://github.com/getgantry/gantry/commit/f3ec4376615ecdd23b321141ec46c36e2492e582))
+
+
+### Fixes
+
+* **specs:** bring task lists and status lines up to date ([#88](https://github.com/getgantry/gantry/issues/88)) ([9da9018](https://github.com/getgantry/gantry/commit/9da901826fc45cab39c49aba204ccfad08c49993))
+
 ## [0.30.0](https://github.com/getgantry/gantry/compare/v0.29.0...v0.30.0) (2026-11-27)
 
 
