@@ -80,6 +80,8 @@ struct MigrationAssistantSheet: View {
             Text("Gantry only reads the source. It does not stop or remove anything there.")
                 .font(.callout).foregroundStyle(.secondary)
             Spacer()
+            Button("Cancel", role: .cancel) { dismiss() }
+                .keyboardShortcut(.cancelAction)
             if let previous = MigrationStep(rawValue: step.rawValue - 1) {
                 Button("Back") { step = previous }
             }
