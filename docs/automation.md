@@ -40,6 +40,8 @@ scripts/gantry-ctl 'debug/compose?action=pull&project=web&host=nettop'    # Comp
 scripts/gantry-ctl 'debug/imagesearch?query=nginx&host=nettop&path=/path/search.png'   # search, select the first result, PNG of the sheet
 scripts/gantry-ctl 'debug/imagesearch?query=ghcr.io/o/i&source=registry&path=/path/tags.png'   # tags of a repository on a registry
 scripts/gantry-ctl 'debug/tab?name=changes'                               # select a tab of the open container (overview, logs, files, changes, …)
+scripts/gantry-ctl 'debug/diagnostics?path=/path/report.zip'              # collect a diagnostics report and write the zip
+scripts/gantry-ctl 'debug/diagnostics?path=/path/sheet.png&hostnames=1&ips=mask'   # PNG of the report sheet; options as in the sheet
 scripts/gantry-ctl 'debug/window?width=900&height=700'                   # content size of the main window in points (width=0: the minimum)
 scripts/gantry-ctl 'debug/volume?action=clone&volume=db&name=db-copy&host=nettop'   # clone, export, import or copy a volume without the sheet
 scripts/gantry-ctl 'debug/volume?action=export&volume=db&file=/path/db.tar.gz'      # file: absolute path of the archive (export and import)

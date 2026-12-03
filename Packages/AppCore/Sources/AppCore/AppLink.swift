@@ -36,6 +36,8 @@ public enum AppLink: Equatable, Sendable {
     /// Debug builds only: select a tab of the open container detail by its
     /// name in lower case, for example `changes`.
     case containerTab(String)
+    /// Debug builds only: collect a diagnostics report and write the zip.
+    case debugDiagnostics(path: String, options: DiagnosticsRedactionOptions)
     /// Debug builds only: set the content size of the main window in points.
     /// The window's minimum size still applies; a missing height keeps it.
     case windowSize(width: Int, height: Int?)
@@ -61,7 +63,7 @@ public enum AppLink: Equatable, Sendable {
         case .open, .settings, .migrate: true
         case .palette, .debugMigrate, .snapshot, .state, .appearance, .activity, .menuBarSnapshot, .debugPull,
              .cancelNewestOperation, .debugCompose, .debugImageSearch, .containerTab, .windowSize,
-             .debugVolume: false
+             .debugVolume, .debugDiagnostics: false
         }
     }
 
@@ -135,6 +137,13 @@ public enum AppLink: Equatable, Sendable {
                 let source = query["source"] ?? "hub"
                 guard ["hub", "registry"].contains(source) else { return nil }
                 return .debugImageSearch(query: text, source: source, host: nonEmpty(query["host"]), path: file)
+            case "diagnostics":
+                guard let file = query["path"], file.hasPrefix("/") else { return nil }
+                let options = DiagnosticsRedactionOptions(
+                    includeHostNames: ["1", "true", "yes"].contains(query["hostnames"]?.lowercased() ?? ""),
+                    maskIPAddresses: query["ips"]?.lowercased() == "mask"
+                )
+                return .debugDiagnostics(path: file, options: options)
             case "volume":
                 guard let action = query["action"].flatMap(VolumeDebugAction.init(rawValue:)),
                       let volume = nonEmpty(query["volume"]) else { return nil }

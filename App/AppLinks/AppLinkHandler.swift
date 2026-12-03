@@ -69,6 +69,10 @@ enum AppLinkHandler {
             #if DEBUG
             NotificationCenter.default.post(name: .gantryDebugContainerTab, object: name)
             #endif
+        case .debugDiagnostics(let path, let options):
+            #if DEBUG
+            DebugActivity.writeDiagnostics(to: URL(fileURLWithPath: path), options: options)
+            #endif
         case .windowSize(let width, let height):
             #if DEBUG
             resizeWindow(width: width, height: height)
@@ -299,6 +303,42 @@ enum DebugActivity {
             }
             window.orderOut(nil)
         }
+    }
+
+    /// Collects a diagnostics report as the sheet does and writes the zip.
+    /// A `.png` path gets a picture of the sheet with that report instead.
+    static func writeDiagnostics(to url: URL, options: DiagnosticsRedactionOptions) {
+        guard let model = LiveFleet.model else { return }
+        Task {
+            let snapshot = await DiagnosticsCollector.collect(model: model)
+            guard url.pathExtension.lowercased() == "png" else {
+                let report = DiagnosticsReport(snapshot: snapshot, options: options)
+                try? report.zipData().write(to: url, options: .atomic)
+                return
+            }
+            let sheet = DiagnosticsSheet(snapshot: snapshot, options: options).environment(model)
+            await snapshotOffScreen(sheet, size: NSSize(width: 820, height: 600), to: url)
+        }
+    }
+
+    /// Draws a view in a borderless window off screen into a PNG.
+    private static func snapshotOffScreen(_ view: some View, size: NSSize, to url: URL) async {
+        let hosting = NSHostingView(rootView: view.background(Color(nsColor: .windowBackgroundColor)))
+        hosting.frame = NSRect(origin: .zero, size: size)
+        let window = NSWindow(
+            contentRect: NSRect(x: -10_000, y: -10_000, width: size.width, height: size.height),
+            styleMask: [.borderless], backing: .buffered, defer: false
+        )
+        window.contentView = hosting
+        window.orderFrontRegardless()
+        try? await Task.sleep(for: .milliseconds(700))
+        hosting.layoutSubtreeIfNeeded()
+        window.display()
+        if let rep = hosting.bitmapImageRepForCachingDisplay(in: hosting.bounds) {
+            hosting.cacheDisplay(in: hosting.bounds, to: rep)
+            try? rep.representation(using: .png, properties: [:])?.write(to: url)
+        }
+        window.orderOut(nil)
     }
 
     /// Runs Compose down or Compose pull as the group header buttons do,
