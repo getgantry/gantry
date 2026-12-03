@@ -18,7 +18,7 @@ extension Notification.Name {
 enum AppLinkHandler {
     static func handle(_ link: AppLink) {
         switch link {
-        case .open, .palette, .settings:
+        case .open, .palette, .settings, .migrate:
             PendingAppLinks.add(link)
             // Cold launch: no window yet; ContentView drains the link on appear.
             NotificationCenter.default.post(name: .gantryOpenLink, object: link)
@@ -77,6 +77,10 @@ enum AppLinkHandler {
             #if DEBUG
             DebugActivity.runVolume(action, volume: volume, name: name, host: host, target: target, file: file)
             #endif
+        case .debugMigrate(let host, let target, let images, let volumes):
+            #if DEBUG
+            DebugActivity.runMigration(host: host, target: target, images: images, volumes: volumes)
+            #endif
         }
     }
 
@@ -84,7 +88,17 @@ enum AppLinkHandler {
     /// Draws the main window, title bar included, into a PNG. It needs no
     /// screen recording permission, and other windows do not cover it.
     private static func snapshot(to url: URL) {
-        guard let window = AppLinkTarget.window, let view = window.contentView?.superview ?? window.contentView else { return }
+        guard let window = AppLinkTarget.window else { return }
+        draw(window, to: url)
+        // An open sheet is its own window: it goes to "<name>-sheet.png".
+        if let sheet = window.attachedSheet {
+            let name = url.deletingPathExtension().lastPathComponent + "-sheet.png"
+            draw(sheet, to: url.deletingLastPathComponent().appendingPathComponent(name))
+        }
+    }
+
+    private static func draw(_ window: NSWindow, to url: URL) {
+        guard let view = window.contentView?.superview ?? window.contentView else { return }
         // A locked screen or a covered window skips drawing; force it first.
         view.layoutSubtreeIfNeeded()
         window.display()
@@ -306,6 +320,18 @@ enum DebugActivity {
               let session = model.session(id: hostID) else { return }
         // The same path as Pull in the Search Images sheet: host platform, Activity, menu bar.
         ImagePullOperation.start(reference: reference, platform: session.pullPlatform, session: session)
+    }
+
+    /// The copies of the move assistant, without the sheet. Without `target`
+    /// the first Apple host is the target.
+    static func runMigration(host: String?, target: String?, images: [String], volumes: [String]) {
+        guard let model = LiveFleet.model else { return }
+        let hosts = model.sessions.map { ($0.id, $0.host.name) }
+        guard let sourceID = AppLink.resolveHost(host, in: hosts), let source = model.session(id: sourceID) else { return }
+        let targetSession = target.flatMap { AppLink.resolveHost($0, in: hosts) }.flatMap(model.session(id:))
+            ?? model.sessions.first { $0.host.isAppleContainer }
+        guard let targetSession else { return }
+        MigrationActions.copy(images: images, volumes: volumes, from: source, to: targetSession)
     }
 
     /// The same operations as the volume sheets, without the sheets.

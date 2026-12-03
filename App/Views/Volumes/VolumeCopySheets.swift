@@ -174,10 +174,11 @@ enum VolumeCopyActions {
         }
     }
 
-    static func copy(session: HostSession, source: String, to target: HostSession, as name: String) {
+    @discardableResult
+    static func copy(session: HostSession, source: String, to target: HostSession, as name: String) -> LongOperation {
         let total = session.volumeSizes[source] ?? 0
         let title = String(localized: "Copy volume \(source) to \(target.host.name)")
-        LongOperationRunner.run(.storage, title: title, session: session) { op in
+        return LongOperationRunner.run(.storage, title: title, session: session) { op in
             op.update(progress: String(localized: "Copying the files"))
             try await session.copyVolume(source, to: target, as: name, progress: reporter(op, total: total))
             return String(localized: "Made the volume \(name) on \(target.host.name).")

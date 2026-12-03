@@ -81,6 +81,12 @@ struct GantryApp: App {
                 CheckForUpdatesView(updater: updaterController.updater)
             }
 
+            CommandGroup(after: .importExport) {
+                Button("Move from Docker Desktop or OrbStack…") {
+                    NotificationCenter.default.post(name: .gantryShowMigration, object: nil)
+                }
+            }
+
             SectionCommands(openComposeFile: openComposeFile, openDockerfile: openDockerfile)
             LogCommands()
         }
