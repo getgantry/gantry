@@ -36,6 +36,7 @@ enum DestructiveActionText {
         case .recreateContainer: return String(localized: "Recreate “\(name)” with the new resources?")
         case .removeLocalCertificate: return String(localized: "Remove the certificate “\(name)”?")
         case .removeModel: return String(localized: "Remove model “\(name)”?")
+        case .deleteCheckpoint: return String(localized: "Delete checkpoint “\(name)”?")
         }
     }
 
@@ -107,6 +108,7 @@ enum DestructiveActionText {
         case .updateContainer: String(localized: "Update")
         case .recreateContainer: String(localized: "Recreate")
         case .removeLocalCertificate: String(localized: "Remove Certificate")
+        case .deleteCheckpoint: String(localized: "Delete")
         }
     }
 
@@ -159,6 +161,8 @@ enum DestructiveActionText {
             String(localized: "Gantry removes the trust setting, the certificate and its key from the Keychain. HTTPS for local domains stops. macOS can ask for your password.")
         case .removeModel:
             String(localized: "Docker Model Runner deletes the model files from this host. Force Remove also deletes a model that has more tags.")
+        case .deleteCheckpoint:
+            String(localized: "The saved state of the container is deleted. The container does not change.")
         case .stopGroup, .restartGroup, .cancelClusterCreation: nil
         }
     }

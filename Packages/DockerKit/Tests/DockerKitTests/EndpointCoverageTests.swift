@@ -1310,3 +1310,88 @@ private let dockerChangesFixture = #"[{"Path":"/etc","Kind":0},{"Path":"/etc/pro
     #expect(config.nanoCpus == 500_000_000)
     #expect(ContainerResourceUpdate().isEmpty)
 }
+
+// MARK: - Checkpoints (experimental)
+
+/// Replies of Docker 28.5.2 `dockerd --experimental` without CRIU, captured
+/// with curl on the socket (spec 031).
+private let checkpointListFixture = #"[{"Name":"c1"},{"Name":"before-upgrade"}]"#
+
+@Test func listCheckpointsDecodesDockerFixture() async throws {
+    let transport = MockTransport(responder: { _ in jsonResponse(checkpointListFixture) })
+    let client = DockerClient(transport: transport)
+    let checkpoints = try await client.listCheckpoints(containerID: "web")
+    #expect(await transport.last?.path == "/v1.47/containers/web/checkpoints")
+    #expect(await transport.last?.method == .get)
+    #expect(checkpoints == [ContainerCheckpoint(name: "c1"), ContainerCheckpoint(name: "before-upgrade")])
+}
+
+@Test func listCheckpointsEmptyAndNullBodies() async throws {
+    for body in ["[]", "null"] {
+        let transport = MockTransport(responder: { _ in jsonResponse(body) })
+        #expect(try await DockerClient(transport: transport).listCheckpoints(containerID: "web").isEmpty)
+    }
+}
+
+@Test(arguments: [(false, true), (true, false)])
+func createCheckpointSendsExitFlag(leaveRunning: Bool, exit: Bool) async throws {
+    let transport = MockTransport(responder: { _ in jsonResponse("", status: 201) })
+    let client = DockerClient(transport: transport)
+    try await client.createCheckpoint(containerID: "web", name: "c1", leaveRunning: leaveRunning)
+    let request = try #require(await transport.last)
+    #expect(request.method == .post)
+    #expect(request.path == "/v1.47/containers/web/checkpoints")
+    #expect(request.headers["Content-Type"] == "application/json")
+    let body = try #require(request.body)
+    let sent = try JSONDecoder().decode(CheckpointCreateRequest.self, from: body)
+    #expect(sent == CheckpointCreateRequest(checkpointID: "c1", exit: exit))
+    let object = try JSONSerialization.jsonObject(with: body) as? [String: Any] ?? [:]
+    #expect(Set(object.keys) == ["CheckpointID", "Exit"])
+}
+
+@Test func createCheckpointWithoutCRIUThrowsDaemonMessage() async throws {
+    let message = #"Cannot checkpoint container web: runc did not terminate successfully: exit status 1: CRIU version check failed: exec: \"criu\": executable file not found in $PATH path= /var/run/docker/containerd/daemon/io.containerd.runtime.v2.task/moby/4c4d/criu-dump.log: unknown"#
+    let transport = MockTransport(responder: { _ in jsonResponse(#"{"message":"\#(message)"}"#, status: 500) })
+    let client = DockerClient(transport: transport)
+    do {
+        try await client.createCheckpoint(containerID: "web", name: "c1")
+        Issue.record("expected an API error")
+    } catch let DockerError.apiError(status, text) {
+        #expect(status == 500)
+        #expect(text.contains(#"exec: "criu": executable file not found"#))
+    }
+}
+
+@Test func deleteCheckpointAndStartFromCheckpoint() async throws {
+    let transport = MockTransport(responder: { _ in jsonResponse("", status: 204) })
+    let client = DockerClient(transport: transport)
+    try await client.deleteCheckpoint(containerID: "web", name: "c1")
+    #expect(await transport.last?.method == .delete)
+    #expect(await transport.last?.path == "/v1.47/containers/web/checkpoints/c1")
+    try await client.startContainer(id: "web", fromCheckpoint: "c1")
+    let start = try #require(await transport.last)
+    #expect(start.method == .post)
+    #expect(start.path == "/v1.47/containers/web/start")
+    #expect(start.query == [URLQueryItem(name: "checkpoint", value: "c1")])
+}
+
+@Test(arguments: [
+    (404, #"{"message":"No such container: gantry-checkpoint-probe"}"#),
+    (501, #"{"message":"This experimental feature is disabled by default. Start the Docker daemon in experimental mode in order to enable it."}"#),
+    (200, "[]")
+])
+func probeCheckpointEndpointReturnsStatus(status: Int, body: String) async throws {
+    let transport = MockTransport(responder: { _ in jsonResponse(body, status: status) })
+    let client = DockerClient(transport: transport)
+    #expect(try await client.probeCheckpointEndpoint() == status)
+    #expect(await transport.last?.path == "/v1.47/containers/gantry-checkpoint-probe/checkpoints")
+}
+
+@Test func systemInfoDecodesExperimentalBuild() throws {
+    let on = try JSONDecoder().decode(SystemInfo.self, from: Data(#"{"ExperimentalBuild":true}"#.utf8))
+    let off = try JSONDecoder().decode(SystemInfo.self, from: Data(#"{"ExperimentalBuild":false}"#.utf8))
+    let missing = try JSONDecoder().decode(SystemInfo.self, from: Data("{}".utf8))
+    #expect(on.experimentalBuild)
+    #expect(!off.experimentalBuild)
+    #expect(!missing.experimentalBuild)
+}
