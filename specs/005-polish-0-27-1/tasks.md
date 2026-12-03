@@ -42,13 +42,14 @@ description: "Task list for the polish fixes of 0.27.1"
 ## Phase 5: User Story 2 - Clear time labels (P2)
 
 - [x] T010 [P] [US2] Add `StatsTimeAxis` (step from the sample span, at most 4 labels) with tests in Packages/AppCore/Sources/AppCore/StatsTimeAxis.swift and Packages/AppCore/Tests/AppCoreTests/StatsTimeAxisTests.swift; use it in `TimeAxis` in App/Views/Containers/StatsView.swift (ticks on round clock times, labels at the edges anchored inward, `chartXScale` on the sample span, `hour().minute()` for steps of 1 min or more)
-- [ ] T011 [US2] Live check: snapshots of Stats at the minimum, medium and wide window width, with 10 s and 1 min of samples (SC-002)
+- [x] T011 [US2] Live check: snapshots of Stats at the minimum, medium and wide window width, with 10 s and 1 min of samples (SC-002)
 
 ## Phase 6: Polish
 
 - [x] T012 Run `swift test` for AppCore with `--scratch-path /Volumes/SanDisk2Tb/builds/gantry/polish-0-27-1/AppCore` and `scripts/check-localization.py`
 - [x] T013 Remove the `gfix-` test containers and the Debug app process
 - [x] T016 Make `slowWaitShowsAHintThenFinishes` in Packages/AppCore/Tests/AppCoreTests/DiskAccessGateTests.swift deterministic: the probe blocks until the gate reports the slow wait (on a busy CI runner the 30 ms timer ran after the 0.3 s probe, so no hint came and the test failed)
+- [x] T017 Add the Debug link `debug/window?width=&height=` (content size of the main window, `width=0` gives the minimum) in Packages/AppCore/Sources/AppCore/AppLink.swift and App/AppLinks/AppLinkHandler.swift, with a parser test in AppLinkTests and a line in docs/automation.md, so that T011 needs no clicks
 - [x] T014 Open the pull request `fix: polish accessibility, charts, links and gantry-ctl for 0.27.1`
 
 ## Dependencies
@@ -65,3 +66,4 @@ description: "Task list for the polish fixes of 0.27.1"
 - T009 (SC-003): palette, `open/containers`, state: 10/10 closed the palette and showed Containers. A `palette` link and the `appearance` and `snapshot` links kept the palette open. `settings` closed it and opened Settings.
 - T015: `state` answered after each of the 10 navigations from Dashboard to Containers. Before the fix, it stopped after the first one.
 - T011 (SC-002): the first snapshots showed no label at 10 s. At 1 min, they showed one label. That result caused the tick and anchor change in T010. The screen was locked before the snapshots of the new build.
+- T011, 2026-12-02 (Debug build of main, `debug/window` from T017, container `ghyg-web` with load): at 10 s of samples the CPU and Memory charts show one time label at the medium width (1400 pt). At 1 min they show three labels at the minimum width (1160 pt), and two labels at the wide width (1800 pt), where the four cards are in one row. No label is cut. Snapshots: /Volumes/SanDisk2Tb/builds/gantry-031/hygiene/shots/005-*.png.

@@ -69,6 +69,10 @@ enum AppLinkHandler {
             #if DEBUG
             NotificationCenter.default.post(name: .gantryDebugContainerTab, object: name)
             #endif
+        case .windowSize(let width, let height):
+            #if DEBUG
+            resizeWindow(width: width, height: height)
+            #endif
         }
     }
 
@@ -83,6 +87,18 @@ enum AppLinkHandler {
         guard let rep = view.bitmapImageRepForCachingDisplay(in: view.bounds) else { return }
         view.cacheDisplay(in: view.bounds, to: rep)
         try? rep.representation(using: .png, properties: [:])?.write(to: url)
+    }
+
+    /// Sets the content size of the main window; `width=0` gives the minimum width.
+    private static func resizeWindow(width: Int, height: Int?) {
+        guard let window = AppLinkTarget.window else { return }
+        let minimum = window.contentMinSize
+        let current = window.contentLayoutRect.size
+        let size = NSSize(
+            width: max(CGFloat(width), minimum.width),
+            height: max(height.map { CGFloat($0) } ?? current.height, minimum.height)
+        )
+        window.setContentSize(size)
     }
     #endif
 }

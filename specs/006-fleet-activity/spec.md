@@ -5,7 +5,7 @@
 
 **Created**: 2026-11-14
 
-**Status**: Draft
+**Status**: Implemented
 
 **Input**: User description: "Fleet activity table: one sortable table of all running containers across all connected hosts (Docker and Apple container): host, name, image, CPU %, memory, network IO, block IO, uptime. Sort by any column, filter by host and text, live refresh with the existing stats sampling, open a row to the container. Reachable from the sidebar and the ⌘K palette. Handle unreachable hosts in the existing error model. Data aggregation and sorting logic in AppCore with tests. An MCP tool for the same snapshot if it is small."
 

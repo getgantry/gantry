@@ -5,7 +5,7 @@
 
 **Created**: 2026-11-21
 
-**Status**: Implemented
+**Status**: Implemented (the GUI check of the tree layout and the Commit sheet is open, see tasks.md T021)
 
 **Input**: User description: "Show the file changes of a container, and commit it as an image. A Changes view in the container detail lists the files that the container added, changed and deleted compared to its image (Docker `GET /containers/{id}/changes`), as a tree or a flat list, with a filter by kind, a search field and the count of each kind. The action Commit as Image… opens a sheet with repository, tag, optional message and author, and Pause during commit (default on), with Docker `POST /commit`, and refreshes the image list. Apple `container`: hide the controls that have no equivalent. A large diff must not freeze the UI. Optional: show the diff in the file browser."
 
