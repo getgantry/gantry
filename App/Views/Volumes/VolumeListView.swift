@@ -237,6 +237,7 @@ struct VolumeListView: View {
             ToolbarItem(placement: .primaryAction) {
                 BulkToolbarMenu(session: session, resource: .volumes, ids: selection, removeAction: $removeAction)
             }
+            .toolbarPriority(.high)
         }
         ToolbarItem(placement: .primaryAction) {
             Button {
@@ -246,6 +247,7 @@ struct VolumeListView: View {
             }
             .keyboardShortcut("n", modifiers: .command)
         }
+        .toolbarPriority(.high)
         ToolbarItem(placement: .primaryAction) {
             Menu {
                 Picker("Sort By", selection: $sort) {
@@ -263,6 +265,7 @@ struct VolumeListView: View {
             }
             .menuIndicator(.hidden)
         }
+        .toolbarPriority(.low)
         ToolbarItem(placement: .primaryAction) {
             Button {
                 Task { await refresh() }
@@ -271,6 +274,7 @@ struct VolumeListView: View {
             }
             .keyboardShortcut("r", modifiers: .command)
         }
+        .toolbarPriority(.low)
         ToolbarItem(placement: .primaryAction) {
             Menu {
                 Button("Import Volume from Archive…") {
@@ -282,6 +286,7 @@ struct VolumeListView: View {
                 Label("More", systemImage: "ellipsis")
             }
         }
+        .toolbarPriority(.low)
     }
 
     private func refresh() async {

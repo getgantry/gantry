@@ -791,20 +791,18 @@ struct ContentView: View {
                 }
             }
         }
-        .safeAreaInset(edge: .bottom) {
-            VStack(spacing: 0) {
-                Divider()
-                Button {
-                    showingAddHost = true
-                } label: {
-                    Label("Add Host…", systemImage: "plus")
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                }
-                .buttonStyle(.plain)
-                .padding(.horizontal, 12)
-                .padding(.vertical, 8)
+        // A bar on the glass sidebar: the system scroll edge effect
+        // replaces the old `.bar` fill and divider.
+        .safeAreaBar(edge: .bottom) {
+            Button {
+                showingAddHost = true
+            } label: {
+                Label("Add Host…", systemImage: "plus")
+                    .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .background(.bar)
+            .buttonStyle(.plain)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 8)
         }
     }
 
@@ -899,7 +897,7 @@ struct ContentView: View {
                     .foregroundStyle(.secondary)
             }
             .padding(28)
-            .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
+            .floatingGlass(in: .rect(cornerRadius: 16))
         }
         .allowsHitTesting(false)
         .ignoresSafeArea()
