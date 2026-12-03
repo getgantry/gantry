@@ -11,6 +11,13 @@ Commit messages — write the commit the way you want the changelog to read.
 Earlier entries were hand-written under **[Unreleased]** and stamped by
 `scripts/release.sh`.
 
+## [0.31.1](https://github.com/getgantry/gantry/compare/v0.31.0...v0.31.1) (2026-12-03)
+
+
+### Fixes
+
+* polish the 0.31 features after the gui checks ([#102](https://github.com/getgantry/gantry/issues/102)) ([b3af532](https://github.com/getgantry/gantry/commit/b3af532eb818114aa5ea29b4d489b147c29902d7))
+
 ## [0.31.0](https://github.com/getgantry/gantry/compare/v0.30.0...v0.31.0) (2026-12-03)
 
 
