@@ -45,13 +45,11 @@ The app:
 - Principle II: the queue, the timing and the policy are in AppCore. Tests use a manual
   clock, so they do not wait. Views only call the queue.
 - Principle III: no new tool. Docker and Apple hosts use the same remove calls as today.
-- Principle IV: **deviation, justified.** The principle asks for the shared confirmation on
-  every destructive action. An eligible remove now shows no dialog; the 6 s undo window
-  replaces it. Gantry sends nothing to the host before the wait ends, so an undo loses
+- Principle IV: covered by constitution v1.0.1 (the note on an undo window). An eligible
+  remove shows no dialog; the 6 s undo window replaces it. Gantry sends nothing to the host before the wait ends, so an undo loses
   nothing. Touch ID still runs when the user turned it on. Every remove that stops a
   container, needs Force or touches an item in use keeps the dialog. The setting gives back
-  the dialog for all removes. The owner decides in the PR review whether the constitution
-  gets a PATCH note for this.
+  the dialog for all removes.
 - Principle V: the new strings are in the App catalog in 28 languages.
 
 ## Decisions
