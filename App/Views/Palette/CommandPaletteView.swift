@@ -13,6 +13,8 @@ struct PaletteChoice {
 struct CommandPaletteView: View {
     let items: [PaletteItem]
     let recents: [String]
+    /// Whether the typed text gets an "Ask Gantry" row at the end.
+    var showsAsk = false
     @Binding var choice: PaletteChoice?
 
     @Environment(\.dismiss) private var dismiss
@@ -24,7 +26,9 @@ struct CommandPaletteView: View {
     @FocusState private var fieldFocused: Bool
 
     private var results: [PaletteItem] {
-        PaletteRanker.rank(items, query: query, recents: recents)
+        let ranked = PaletteRanker.rank(items, query: query, recents: recents)
+        guard showsAsk, let ask = AskPalette.item(for: query) else { return ranked }
+        return ranked + [ask]
     }
 
     var body: some View {
