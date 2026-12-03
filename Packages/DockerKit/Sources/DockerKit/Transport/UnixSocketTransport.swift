@@ -68,30 +68,50 @@ public final class UnixSocketTransport: DockerTransport, Sendable {
             throw DockerError.connectionFailed(String(describing: error))
         }
 
+        // The body sequence of AsyncHTTPClient reads the socket on demand, so
+        // a full queue also stops the reads from the socket.
         let body = response.body
-        let bytes = AsyncThrowingStream<Data, Error> { continuation in
-            let task = Task {
-                do {
-                    for try await buffer in body {
-                        continuation.yield(Data(buffer.readableBytesView))
-                    }
-                    continuation.finish()
-                } catch is CancellationError {
-                    continuation.finish(throwing: DockerError.cancelled)
-                } catch {
-                    continuation.finish(throwing: error)
+        let queue = BoundedByteQueue()
+        let task = Task {
+            do {
+                for try await buffer in body {
+                    try await queue.send(Data(buffer.readableBytesView))
                 }
-            }
-            continuation.onTermination = { _ in
-                task.cancel()
+                await queue.finish()
+            } catch is CancellationError {
+                await queue.finish(throwing: DockerError.cancelled)
+            } catch {
+                await queue.finish(throwing: error)
             }
         }
+        let bytes = queue.stream(onClose: { task.cancel() })
 
         return DockerByteStream(
             status: Int(response.status.code),
             headers: Self.headerDictionary(response.headers),
             bytes: bytes
         )
+    }
+
+    public func upload(_ request: DockerRequest, body: AsyncThrowingStream<Data, Error>) async throws -> DockerResponse {
+        var httpRequest = try makeRequest(request)
+        // AsyncHTTPClient asks for the next element only when it can send it.
+        httpRequest.body = .stream(body.map { ByteBuffer(bytes: $0) }, length: .unknown)
+        do {
+            let response = try await client.execute(httpRequest, timeout: .hours(24))
+            let buffer = try await response.body.collect(upTo: Self.maxBodyBytes)
+            return DockerResponse(
+                status: Int(response.status.code),
+                headers: Self.headerDictionary(response.headers),
+                body: Data(buffer.readableBytesView)
+            )
+        } catch let error as DockerError {
+            throw error
+        } catch is CancellationError {
+            throw DockerError.cancelled
+        } catch {
+            throw DockerError.connectionFailed(String(describing: error))
+        }
     }
 
     public func hijack(_ request: DockerRequest) async throws -> DockerHijackedConnection {

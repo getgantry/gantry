@@ -40,6 +40,10 @@ extension Notification.Name {
     /// does the navigating — this only chooses what the pane shows on arrival.
     static let gantryOpenDebugShell = Notification.Name("gantryOpenDebugShell")
 
+    /// File > Move from Docker Desktop or OrbStack, and the dashboard card.
+    /// ContentView shows the assistant.
+    static let gantryShowMigration = Notification.Name("gantryShowMigration")
+
     /// View > Command Palette (⌘K). ContentView shows the palette.
     static let gantryShowPalette = Notification.Name("gantryShowPalette")
 

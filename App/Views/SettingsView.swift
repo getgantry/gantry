@@ -17,6 +17,9 @@ struct SettingsView: View {
             Tab("Apple", systemImage: "apple.logo", value: SettingsTab.apple.rawValue) {
                 AppleSettingsView()
             }
+            Tab("Backups", systemImage: "clock.arrow.circlepath", value: SettingsTab.backups.rawValue) {
+                BackupSettingsView()
+            }
             Tab("Secrets", systemImage: "key", value: SettingsTab.secrets.rawValue) {
                 SecretsSettingsView()
             }
@@ -43,6 +46,7 @@ private struct GeneralSettings: View {
     @AppStorage(ContainerNotifier.preferenceKey) private var notifyContainerEvents = true
     @AppStorage(GantryNotification.actionsPreferenceKey) private var notificationActions = true
     @AppStorage(BiometricGate.preferenceKey) private var requireBiometrics = false
+    @AppStorage(PendingRemovalQueue.preferenceKey) private var undoableRemovals = true
     @AppStorage(TerminalTheme.preferenceKey) private var terminalTheme = "system"
 
     /// Working copy of the local host's socket override, committed on Enter or
@@ -156,6 +160,16 @@ private struct GeneralSettings: View {
                 Text("Security")
             } footer: {
                 Text("Require Touch ID (or your login password) before removing a container or deleting a host.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+
+            Section {
+                Toggle("Allow Undo after a remove", isOn: $undoableRemovals)
+            } header: {
+                Text("Undo")
+            } footer: {
+                Text("Gantry waits 6 seconds before it removes a stopped container, or an image, volume or network that is not in use. Until then, choose Undo or press ⌘Z. When this is off, Gantry asks for a confirmation and removes at once.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }

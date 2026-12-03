@@ -22,6 +22,9 @@ public final class AppModel {
     /// The builds that Gantry started, on every host.
     public let buildHistory: BuildHistoryStore
 
+    /// Removes that wait for an undo (spec 023).
+    public let pendingRemovals = PendingRemovalQueue()
+
     /// The Kubernetes section; it is not bound to a host.
     public let kubernetes = KubernetesBrowser()
 

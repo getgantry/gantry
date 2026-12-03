@@ -81,8 +81,15 @@ struct GantryApp: App {
                 CheckForUpdatesView(updater: updaterController.updater)
             }
 
+            CommandGroup(after: .importExport) {
+                Button("Move from Docker Desktop or OrbStack…") {
+                    NotificationCenter.default.post(name: .gantryShowMigration, object: nil)
+                }
+            }
+
             SectionCommands(openComposeFile: openComposeFile, openDockerfile: openDockerfile)
             LogCommands()
+            DiagnosticsCommands()
         }
 
         // Standalone host shell windows (one per open request).
@@ -150,9 +157,13 @@ struct GantryApp: App {
     private func configureNotifications() {
         guard !notificationsConfigured else { return }
         notificationsConfigured = true
+        appDelegate.pendingRemovals = model.pendingRemovals
         ContainerNotifier.shared.start()
         SystemIntegration.shared.attach(model)
         DiskMountWatcher.shared.start(model: model)
+        BackupSchedulerHost.start(model: model) { alert in
+            ContainerNotifier.shared.presentBackupFailure(alert)
+        }
         model.containerAlertHandler = { alert in
             ContainerNotifier.shared.present(alert)
         }
