@@ -20,6 +20,12 @@ public struct ContainerStatsSample: Sendable, Hashable, Identifiable, Decodable 
     public let memoryPercent: Double
     public let networkRxBytes: Int64
     public let networkTxBytes: Int64
+    /// Packets, drops and errors over all interfaces; nil fields when the
+    /// host does not report them (apple/container 1.7.1).
+    public let networkPackets: NetworkPacketCounters
+    /// Per-protocol counters. Docker never sends them; the Apple transport
+    /// adds them under `network_protocols` when the CLI reports them.
+    public let networkProtocols: NetworkProtocolStats?
     public let blockReadBytes: Int64
     public let blockWriteBytes: Int64
     public let pids: Int
@@ -70,12 +76,21 @@ public struct ContainerStatsSample: Sendable, Hashable, Identifiable, Decodable 
         let networks = try c.decodeIfPresent([String: NetworkStats].self, forKey: .networks) ?? [:]
         var rx: Int64 = 0
         var tx: Int64 = 0
+        var packets = NetworkPacketCounters()
         for stats in networks.values {
             rx += stats.rxBytes
             tx += stats.txBytes
+            packets.rxPackets = NetworkPacketCounters.sum(packets.rxPackets, stats.rxPackets)
+            packets.txPackets = NetworkPacketCounters.sum(packets.txPackets, stats.txPackets)
+            packets.rxDropped = NetworkPacketCounters.sum(packets.rxDropped, stats.rxDropped)
+            packets.txDropped = NetworkPacketCounters.sum(packets.txDropped, stats.txDropped)
+            packets.rxErrors = NetworkPacketCounters.sum(packets.rxErrors, stats.rxErrors)
+            packets.txErrors = NetworkPacketCounters.sum(packets.txErrors, stats.txErrors)
         }
         networkRxBytes = rx
         networkTxBytes = tx
+        networkPackets = packets
+        networkProtocols = try? c.decodeIfPresent(NetworkProtocolStats.self, forKey: .networkProtocols)
 
         // Block IO — sum Read/Write service bytes.
         let blkio = try c.decodeIfPresent(BlkioStats.self, forKey: .blkioStats) ?? BlkioStats()
@@ -102,6 +117,7 @@ public struct ContainerStatsSample: Sendable, Hashable, Identifiable, Decodable 
         case precpuStats = "precpu_stats"
         case memoryStats = "memory_stats"
         case networks
+        case networkProtocols = "network_protocols"
         case blkioStats = "blkio_stats"
         case pidsStats = "pids_stats"
     }
@@ -170,14 +186,29 @@ public struct ContainerStatsSample: Sendable, Hashable, Identifiable, Decodable 
     private struct NetworkStats: Decodable {
         var rxBytes: Int64 = 0
         var txBytes: Int64 = 0
+        var rxPackets: Int64?
+        var txPackets: Int64?
+        var rxDropped: Int64?
+        var txDropped: Int64?
+        var rxErrors: Int64?
+        var txErrors: Int64?
         enum CodingKeys: String, CodingKey {
             case rxBytes = "rx_bytes"
             case txBytes = "tx_bytes"
+            case rxPackets = "rx_packets", txPackets = "tx_packets"
+            case rxDropped = "rx_dropped", txDropped = "tx_dropped"
+            case rxErrors = "rx_errors", txErrors = "tx_errors"
         }
         init(from decoder: Decoder) throws {
             let c = try decoder.container(keyedBy: CodingKeys.self)
             rxBytes = try c.decodeIfPresent(Int64.self, forKey: .rxBytes) ?? 0
             txBytes = try c.decodeIfPresent(Int64.self, forKey: .txBytes) ?? 0
+            rxPackets = try c.decodeIfPresent(Int64.self, forKey: .rxPackets)
+            txPackets = try c.decodeIfPresent(Int64.self, forKey: .txPackets)
+            rxDropped = try c.decodeIfPresent(Int64.self, forKey: .rxDropped)
+            txDropped = try c.decodeIfPresent(Int64.self, forKey: .txDropped)
+            rxErrors = try c.decodeIfPresent(Int64.self, forKey: .rxErrors)
+            txErrors = try c.decodeIfPresent(Int64.self, forKey: .txErrors)
         }
     }
 

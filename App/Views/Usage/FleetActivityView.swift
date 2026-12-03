@@ -16,7 +16,10 @@ struct FleetActivityView: View {
         let rows = FleetActivity.sorted(filter.apply(snapshot.rows), using: sortOrder)
         VStack(spacing: 0) {
             UnavailableHostsBar(hosts: snapshot.unavailableHosts)
-            FleetActivityTable(rows: rows, sortOrder: $sortOrder, selection: $selection, openRow: openRow)
+            FleetActivityTable(
+                rows: rows, columns: PacketColumns(snapshot),
+                sortOrder: $sortOrder, selection: $selection, openRow: openRow
+            )
                 .overlay { emptyState(snapshot: snapshot, visible: rows) }
         }
         .navigationTitle("Resource Usage")
@@ -67,8 +70,20 @@ struct FleetActivityView: View {
 
 // MARK: - Table
 
+/// The packet and drop columns show only when a host reports them (spec 028).
+private struct PacketColumns: Equatable {
+    var packets: Bool
+    var drops: Bool
+
+    init(_ snapshot: FleetActivity.Snapshot) {
+        packets = snapshot.showsPackets
+        drops = snapshot.showsDrops
+    }
+}
+
 private struct FleetActivityTable: View {
     let rows: [FleetActivity.Row]
+    let columns: PacketColumns
     @Binding var sortOrder: [FleetActivity.Comparator]
     @Binding var selection: Set<FleetActivity.Row.ID>
     let openRow: (FleetActivity.Row, _ stats: Bool) -> Void
@@ -77,6 +92,8 @@ private struct FleetActivityTable: View {
         Table(rows, selection: $selection, sortOrder: $sortOrder) {
             textColumns
             metricColumns
+            packetColumns
+            tailColumns
         }
         .contextMenu(forSelectionType: FleetActivity.Row.ID.self) { ids in
             if let row = row(for: ids) {
@@ -126,6 +143,30 @@ private struct FleetActivityTable: View {
             RateCell(kind: .disk, load: row.load)
         }
         .width(min: 120, ideal: 140)
+    }
+
+    @TableColumnBuilder<FleetActivity.Row, FleetActivity.Comparator>
+    private var packetColumns: some TableColumnContent<FleetActivity.Row, FleetActivity.Comparator> {
+        if columns.packets {
+            TableColumn("Packets", sortUsing: FleetActivity.Comparator(.packets)) { row in
+                PacketCell(load: row.load)
+            }
+            .width(min: 130, ideal: 160)
+        }
+        if columns.drops {
+            TableColumn("Dropped", sortUsing: FleetActivity.Comparator(.drops)) { row in
+                MetricCell(
+                    title: String(localized: "Dropped"), value: row.dropRate.map(PacketFormat.rate),
+                    missing: PacketFormat.missing(row.load)
+                )
+                    .help("Dropped packets per second")
+            }
+            .width(min: 60, ideal: 72)
+        }
+    }
+
+    @TableColumnBuilder<FleetActivity.Row, FleetActivity.Comparator>
+    private var tailColumns: some TableColumnContent<FleetActivity.Row, FleetActivity.Comparator> {
         TableColumn("Uptime", sortUsing: FleetActivity.Comparator(.uptime)) { row in
             MetricCell(title: String(localized: "Uptime"), value: row.uptime.map(ActivityFormat.uptime))
         }
@@ -176,6 +217,8 @@ private struct TruncatedText: View {
 private struct MetricCell: View {
     let title: String
     let value: String?
+    /// The VoiceOver value of the dash.
+    var missing = String(localized: "No samples yet")
 
     var body: some View {
         Text(value ?? "—")
@@ -184,7 +227,7 @@ private struct MetricCell: View {
             .frame(maxWidth: .infinity, alignment: .trailing)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(title)
-            .accessibilityValue(value ?? String(localized: "No samples yet"))
+            .accessibilityValue(value ?? missing)
     }
 }
 
@@ -228,6 +271,33 @@ private struct RateCell: View {
         case .network: return String(localized: "Received \(a), sent \(b)")
         case .disk: return String(localized: "Read \(a), written \(b)")
         }
+    }
+}
+
+/// Packets per second, received and sent; a dash for a host without packet counters.
+private struct PacketCell: View {
+    let load: ContainerLoadPoint?
+
+    var body: some View {
+        Group {
+            if let load, load.packetRate != nil {
+                let received = PacketFormat.rate(load.packetInRate)
+                let sent = PacketFormat.rate(load.packetOutRate)
+                HStack(spacing: Spacing.xs) {
+                    Label(received, systemImage: "arrow.down")
+                    Label(sent, systemImage: "arrow.up")
+                }
+                .labelStyle(CompactRateLabelStyle())
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(String(localized: "Packets"))
+                .accessibilityValue(String(localized: "Received \(received), sent \(sent)"))
+            } else {
+                MetricCell(title: String(localized: "Packets"), value: nil, missing: PacketFormat.missing(load))
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .trailing)
     }
 }
 

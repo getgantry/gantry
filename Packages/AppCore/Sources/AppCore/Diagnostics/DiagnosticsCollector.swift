@@ -139,8 +139,9 @@ public enum DiagnosticsCollector {
             let task = Task { once.resume(await work()) }
             Task {
                 try? await Task.sleep(for: timeout)
-                task.cancel()
+                // Resume first: a cancelled work can finish at once and win the race.
                 once.resume(nil)
+                task.cancel()
             }
         }
     }
