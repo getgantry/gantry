@@ -94,6 +94,7 @@ struct GantryApp: App {
                 }
             }
 
+            RemoveSelectionCommands()
             SectionCommands(openComposeFile: openComposeFile, openDockerfile: openDockerfile)
             LogCommands()
             DiagnosticsCommands()

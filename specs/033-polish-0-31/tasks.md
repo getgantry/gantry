@@ -49,9 +49,10 @@ description: "Task list for the polish fixes of the 0.31 features"
 
 ## Phase 6: User Story 5 - Command-Delete removes the selection (P3)
 
-- [x] T012 [P] [US5] Add `onKeyPress(.delete)` with the Command modifier to `DeleteCommand` in App/Views/Shared/DestructiveConfirmation.swift
-- [ ] T013 [US5] Live check: select a test container, press Command-Delete, see the undo toast; Undo restores it
-  - Fail, GUI check 2026-12-03: a real Command-Delete (System Events, key code 51 with Command) on the selected container `g33-del` does nothing. The plain Delete key in the same list opens the remove alert. Thus `onKeyPress(.delete)` in `DeleteCommand` does not get the key from the list. A fix is necessary.
+- [x] T012 [P] [US5] Add Edit > Remove with `.keyboardShortcut(.delete, modifiers: .command)` (`RemoveSelectionCommands`). It calls the remove action of the focused list through the focused value `removeSelection`, which `DeleteCommand` sets in App/Views/Shared/DestructiveConfirmation.swift. The first fix with `onKeyPress(.delete)` did not get the key from the list.
+- [x] T013 [US5] Live check: select a test container, press Command-Delete, see the undo toast; Undo restores it
+  - GUI check 2026-12-03, polish/shots/13-cmd-delete-running.png, 13-cmd-delete-undo.png, 13-cmd-delete-after-undo.png. Real key events (System Events, key code 51 with Command). On the running `g33-del`, Command-Delete opens the same remove alert as Delete. On the stopped `g33-del`, it shows "Removed g33-del" with Undo, and Undo puts the row back. In the search field, Command-Delete clears the text, Edit > Remove is off, and nothing is removed.
+  - The first fix with `onKeyPress(.delete)` failed this check: the list did not get the key.
 
 ## Phase 7: User Story 6 - A memory limit works on a container without limits (P2)
 

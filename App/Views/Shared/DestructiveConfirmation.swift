@@ -92,23 +92,40 @@ private struct DeleteCommand: ViewModifier {
     func body(content: Content) -> some View {
         if let handler {
             #if DEBUG
-            withCommandDelete(content.onDeleteCommand(perform: handler), handler)
+            content.onDeleteCommand(perform: handler)
+                .focusedValue(\.removeSelection, RemoveSelectionAction(perform: handler))
                 .onReceive(NotificationCenter.default.publisher(for: .gantryDebugDelete)) { _ in handler() }
             #else
-            withCommandDelete(content.onDeleteCommand(perform: handler), handler)
+            content.onDeleteCommand(perform: handler)
+                .focusedValue(\.removeSelection, RemoveSelectionAction(perform: handler))
             #endif
         } else {
             content
         }
     }
+}
 
-    /// Command-Delete removes too, as in Finder and Mail. Only the focused
-    /// list gets the key, so a text field keeps Command-Delete for its text.
-    private func withCommandDelete(_ view: some View, _ handler: @escaping () -> Void) -> some View {
-        view.onKeyPress(.delete, phases: .down) { press in
-            guard press.modifiers == .command else { return .ignored }
-            handler()
-            return .handled
+/// The remove action of the list that has focus. A list does not get
+/// Command-Delete as a key press, so Edit > Remove takes it.
+struct RemoveSelectionAction {
+    let perform: () -> Void
+}
+
+extension FocusedValues {
+    @Entry var removeSelection: RemoveSelectionAction?
+}
+
+/// Edit > Remove (Command-Delete), as in Finder and Mail. The item is off
+/// while no list with a remove action has focus, so a text field keeps
+/// Command-Delete for its text.
+struct RemoveSelectionCommands: Commands {
+    @FocusedValue(\.removeSelection) private var removeSelection
+
+    var body: some Commands {
+        CommandGroup(after: .pasteboard) {
+            Button("Remove") { removeSelection?.perform() }
+                .keyboardShortcut(.delete, modifiers: .command)
+                .disabled(removeSelection == nil)
         }
     }
 }
