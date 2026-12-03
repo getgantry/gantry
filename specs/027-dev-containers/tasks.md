@@ -31,4 +31,5 @@
 - [x] T018 Live: a `build.dockerfile` example with `build.args` on this Mac
 - [ ] T019 Live: local Docker host. Open: this Mac has no Docker. The Docker path of the runner (create, labels, exec output, `remoteEnv`, reuse) passed on nettop (Docker 29.6.2) over SSH with the project folder on nettop (`LiveDevContainerDockerTests`). The check did not open "Open in VS Code". VS Code on this Mac cannot reach that engine
 - [x] T020 Live UI check through `scripts/gantry-ctl` and `debug/devcontainer` on an Apple host: the sheet before Start, after Start, after a second Start (reuse), light and dark mode. The operation shows in `debug/activity`. Screenshots are in `/Volumes/SanDisk2Tb/builds/gantry-031/devcontainers/shots/`
-- [ ] T021 Live: menu item, folder drop on the window and the Dock icon, and the Open Terminal button. Open: the screen stayed locked during the run. Clicks and drags need an unlocked screen
+- [x] T021 Live: menu item, folder drop on the window and the Dock icon, and the Open Terminal button. Open: the screen stayed locked during the run. Clicks and drags need an unlocked screen
+  - GUI check 2026-12-03, gui-checks/shots/027/01-open-panel.png to 07-dock-drop.png: menu item and Shift+Cmd+O, Start, Open Terminal, folder drop on the window. The Dock drop opened a second window; spec 033 fixes it.

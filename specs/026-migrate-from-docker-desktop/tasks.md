@@ -41,7 +41,8 @@
 - [x] T017 `swift test` of AppCore and DockerKit pass. The app builds with `xcodebuild`. CI (ci.yml) does not run on this stacked PR, so these checks ran on this Mac
 - [x] T018 Live: the assistant with a fixture home shows the found tools (screenshot in `/Volumes/SanDisk2Tb/builds/gantry-031/migrate/shots/`)
 - [x] T019 Live: copy `gantry-migtest/alpine:1` and the volume `gantry-migtest-vol` from `nettop.local` into this Mac. The image runs, the volume checksum matches and the source does not change. Then remove the test data on both sides
-- [ ] T020 Live: Add Hosts in step 1 adds a host from a fixture context, and a second run shows "Already added". Open: the screen was locked during the work, so no click was possible. Unit tests cover the duplicate check (`MigrationHostPlanTests`)
+- [x] T020 Live: Add Hosts in step 1 adds a host from a fixture context, and a second run shows "Already added". Open: the screen was locked during the work, so no click was possible. Unit tests cover the duplicate check (`MigrationHostPlanTests`)
+  - GUI check 2026-12-03, gui-checks/shots/026/02-step-hosts.png to 05-second-run.png: Add Hosts adds OrbStack, a second run shows "Already added as OrbStack". Spec 033 adds Cancel.
 
 ## Phase 7: Fixes from the live checks
 

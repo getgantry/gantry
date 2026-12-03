@@ -3,7 +3,7 @@
 
 **Feature Branch**: `feat/model-runner`
 **Created**: 2026-12-02
-**Status**: Implemented. Open: live check on a Docker Engine host with DMR, and UI clicks (see tasks.md T020, T021)
+**Status**: Implemented. The UI clicks passed on 2026-12-03 (T021). Open: the live check on a Docker Engine host with DMR (tasks.md T020).
 **Input**: User description: "A Models section for Docker hosts with Docker Model Runner (DMR):
 detect it, show local models, pull with progress in Activity, remove, run a short prompt
 in a test panel through the OpenAI-compatible endpoint, show the endpoint URL to copy.

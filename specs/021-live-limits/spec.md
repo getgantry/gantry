@@ -5,7 +5,7 @@
 
 **Created**: 2026-11-21
 
-**Status**: Implemented (the UI check of the sheet is open, see tasks.md T018)
+**Status**: Implemented. The GUI check of the sheet passed on 2026-12-03 (tasks.md T018).
 
 **Input**: User description: "Change the CPU, memory and restart policy of a running container. Docker: `POST /containers/{id}/update`, no restart, show the daemon errors in the sheet. Apple `container`: if the CLI cannot change a running container, offer Apply and Recreate with a confirmation. Validate the values. Refresh the detail and the stats after the change."
 

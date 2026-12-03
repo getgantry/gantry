@@ -5,7 +5,7 @@
 
 **Created**: 2026-12-03
 
-**Status**: Implemented; live checks T015 to T018 open
+**Status**: Implemented. The live checks T015 to T017 passed on 2026-12-03. Open: T018 needs macOS 26.0.
 
 **Input**: User description: "The Xcode 27 / macOS 27 design pass that is still not done (research report item 14 and spec 003 hig-design-pass). With the Xcode 27 SDK, Liquid Glass cannot be turned off: check every window, sheet, toolbar, sidebar, inspector, palette, menu bar extra and widget in light and dark mode for contrast, clipped text, double backgrounds and custom backgrounds that fight glass. Use system materials and `glassEffect`/`GlassEffectContainer` only where custom chrome is needed, `.visibilityPriority` for toolbar items where the API exists, and the new sidebar behavior. Keep macOS 26 working: gate 27-only APIs with `#available`. Take before/after screenshots with gantry-ctl for each main section and attach a summary table in the PR. Keep changes in views only."
 

@@ -33,6 +33,7 @@
 
 - [x] T015 Add 13 strings in 28 languages to `App/Localizable.xcstrings`; `python3 scripts/check-localization.py` shows 0 problems
 - [x] T016 Check the Resource Usage columns in a running Debug build with `nettop.local` (Docker 29.6.2) and the Apple host: the "Packets" column shows packet rates for the Docker rows (for example 365 pkt/s for a container that runs `ping` and `wget`).
-- [ ] T019 Check the "Network Packets" card in the Stats tab of a running Debug build. Open: the card is below the four charts, `gantry-ctl` cannot scroll, and the screen was locked, so `orca computer` could not scroll. The snapshot shows the Stats tab of the Docker container above the card.
+- [x] T019 Check the "Network Packets" card in the Stats tab of a running Debug build. Open: the card is below the four charts, `gantry-ctl` cannot scroll, and the screen was locked, so `orca computer` could not scroll. The snapshot shows the Stats tab of the Docker container above the card.
+  - GUI check 2026-12-03, gui-checks/shots/028/01-stats-card.png: Network Packets card of a nettop container.
 - [x] T017 Run the DockerKit, AppCore and GantryMCP test suites; build the app
 - [ ] T018 When an apple/container release reports the fields: copy a live entry into the fixtures, check the key names in `AppleContainerJSON+Network.swift`, and check the card on an Apple host. Open: no CLI release has the fields (1.7.1 and main at c1eda3d).

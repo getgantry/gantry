@@ -37,5 +37,6 @@
 - [x] T018 `xcodebuild` Debug build of the app
 - [x] T019 SC-001 and SC-002 live on nettop (Docker 29.6.2) with `diff-` test objects; removed after. SC-002 was checked with the exact `POST /commit` query that the unit test asserts, not through the sheet
 - [x] T020 Check the Changes tab (flat list, counts, row limit), the Files badges and the Apple host (no tab, Overview fallback) in the running Debug app through `scripts/gantry-ctl` and the new `debug/tab` link
-- [ ] T021 Check the tree layout and the Commit sheet in the running app: `gantry-ctl` cannot switch the layout or open the sheet, and the GUI was not in scope. Unit tests cover the tree; the sheet is not checked by hand
+- [x] T021 Check the tree layout and the Commit sheet in the running app: `gantry-ctl` cannot switch the layout or open the sheet, and the GUI was not in scope. Unit tests cover the tree; the sheet is not checked by hand
+  - GUI check 2026-12-03, gui-checks/shots/018/01-changes-list.png to 06-after-commit.png: List and Tree layouts, Commit to Image sheet, commit made the image on nettop.
   - 2026-12-02: still open; the screen of the Mac was locked on 2026-12-02, so `orca computer` could not click, and no link switches the layout or opens the sheet

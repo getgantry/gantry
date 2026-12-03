@@ -40,7 +40,8 @@
 - [x] T019 SC-003: import of that file into a new volume on the Apple host, same checksums
 - [x] T020 SC-004: copy from the Apple host to `nettop.local`, same checksums; also `nettop.local` to Apple. A 300 MB copy over SSH raised the memory of Gantry by about 21 MB
 - [x] T021 Import into a volume with files is refused and the volume does not change (Apple and `nettop.local`)
-- [ ] T022 Look at the menu items and sheets on the screen. Not done: the screen of this Mac was locked during the work, so no clicks were possible. The menu bar Activity row was checked with `debug/menubar` (shots in `/Volumes/SanDisk2Tb/builds/gantry-031/volume-clone/shots/`)
+- [x] T022 Look at the menu items and sheets on the screen. Not done: the screen of this Mac was locked during the work, so no clicks were possible. The menu bar Activity row was checked with `debug/menubar` (shots in `/Volumes/SanDisk2Tb/builds/gantry-031/volume-clone/shots/`)
+  - GUI check 2026-12-03, gui-checks/shots/022/02-context-menu.png to 11-after-import.png: context menu, Clone, Export as .tar.gz, Copy to Another Host (nettop), Import.
 - [x] T023 Cancel: the operation stops, the target volume made by it is removed, and no helper stays (Apple and Docker). Fix found in the live check: stopping the `container run` process does not stop its VM, so a cancel also runs `container delete --force <helper>` from a detached task
 - [x] T024 Add the debug link `debug/volume` (clone, export, import, copy) for checks without the sheets, with tests in AppLinkTests.swift and a line in docs/automation.md
 - [ ] T025 Live check of the streamed upload over a local Docker socket (`UnixSocketTransport.upload`). Not done: this Mac has no Docker; the SSH path was checked on `nettop.local`

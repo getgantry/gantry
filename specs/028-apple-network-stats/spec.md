@@ -5,7 +5,7 @@
 
 **Created**: 2026-12-02
 
-**Status**: Implemented. The Apple UI stays hidden because apple/container 1.7.1 does not report the fields (see Context). The UI check in a running Debug build is open (tasks.md T016).
+**Status**: Implemented. The Apple UI stays hidden because apple/container 1.7.1 does not report the fields (see Context). The UI check of the Docker card passed on 2026-12-03 (tasks.md T019).
 
 **Input**: User description: "apple/containerization merged per-protocol network stats, dropped-packet counters and IPv6 counting (#963, #964, #969). Check what apple/container 1.7.1 `container stats --format json` gives. If the fields are there, show them in the container Stats tab for Apple hosts and in the fleet Resource Usage table, with decoding tolerant of missing fields. If 1.7.1 does not expose them yet, ship the decoder with fixtures built from the upstream source types behind a capability check and keep the UI hidden until the fields arrive. Also check Docker hosts' network stats show the same fields where the Engine gives them."
 
