@@ -67,8 +67,7 @@ public final class LocalDomainsController {
     @ObservationIgnored private var https: LocalDomainProxy?
     @ObservationIgnored private var applyTask: Task<Void, Never>?
     @ObservationIgnored private var refreshTask: Task<Void, Never>?
-    /// Apple containers already inspected for their IP.
-    @ObservationIgnored private var inspected: Set<LocalDomainContainerKey> = []
+    @ObservationIgnored private var addresses = LocalDomainAddressTracker()
 
     public init(defaults: UserDefaults = .standard, store: any LocalCertificateStore = KeychainLocalCertificateStore()) {
         self.defaults = defaults
@@ -183,7 +182,7 @@ public final class LocalDomainsController {
         if let port = wantHTTP, http == nil {
             httpState = .starting
             do {
-                let proxy = try await LocalDomainProxy.start(port: port, lookup: lookup)
+                let proxy = try await LocalDomainProxy.start(port: port, lookup: lookup, reresolve: reresolver)
                 http = proxy
                 httpState = .running(port: proxy.port)
             } catch {
@@ -203,7 +202,7 @@ public final class LocalDomainsController {
             do {
                 let authority = authority
                 let context = try await Task.detached { try authority.makeServerContext() }.value
-                let proxy = try await LocalDomainProxy.start(port: port, tls: context, lookup: lookup)
+                let proxy = try await LocalDomainProxy.start(port: port, tls: context, lookup: lookup, reresolve: reresolver)
                 https = proxy
                 httpsState = .running(port: proxy.port)
             } catch {
@@ -227,6 +226,23 @@ public final class LocalDomainsController {
     private var lookup: LocalDomainProxy.Lookup {
         let routes = routes
         return { host in routes.withLock { $0.route(forHostHeader: host)?.upstream } }
+    }
+
+    private var reresolver: LocalDomainProxy.Reresolve {
+        { [weak self] host in await self?.reresolve(hostHeader: host) }
+    }
+
+    /// The upstream did not answer: an Apple container may run again under
+    /// the same name with a new IP. Inspect it now and return the new route.
+    func reresolve(hostHeader host: String) async -> LocalDomainUpstream? {
+        guard let route = table.route(forHostHeader: host),
+              let session = sessions().first(where: { $0.id == route.key.hostID }),
+              session.host.isAppleContainer else { return nil }
+        guard let container = session.containers.first(where: { $0.id == route.key.containerID }) else { return nil }
+        _ = await session.details(for: container.id)
+        addresses.markInspected(route.key, created: container.created)
+        refresh()
+        return table.route(forHostHeader: host)?.upstream
     }
 
     /// Port 0 asks the system for a free port, so any port serves it.
@@ -254,12 +270,15 @@ public final class LocalDomainsController {
     /// Rebuilds the table from the running containers of all hosts.
     public func refresh() {
         var candidates: [LocalDomainCandidate] = []
+        var running: Set<LocalDomainContainerKey> = []
         for session in sessions() {
             for container in session.containers where container.state.isRunning {
+                running.insert(key(for: container, in: session))
                 guard let candidate = candidate(for: container, in: session) else { continue }
                 candidates.append(candidate)
             }
         }
+        addresses.keep(only: running)
         setTable(LocalDomainRouting.table(candidates))
     }
 
@@ -267,11 +286,14 @@ public final class LocalDomainsController {
         let key = key(for: container, in: session)
         let host = session.host
         if host.isAppleContainer {
-            let ip = session.containerIP(for: container)
-            if ip == nil, !inspected.contains(key) {
-                // The list has no IP: one inspect fills the cache.
-                inspected.insert(key)
-                Task { _ = await session.details(for: container.id) }
+            let (ip, inspect) = addresses.resolve(
+                key, created: container.created, cachedIP: session.containerIP(for: container)
+            )
+            if inspect {
+                Task { [weak self] in
+                    _ = await session.details(for: container.id)
+                    self?.refresh()
+                }
             }
             return LocalDomainCandidate(
                 key: key, source: .apple, name: container.displayName,
