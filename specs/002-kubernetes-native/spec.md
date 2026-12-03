@@ -5,7 +5,7 @@
 
 **Created**: 2026-11-07
 
-**Status**: In Progress (implementation started before spec-kit adoption on 2026-11-07)
+**Status**: Implemented (all tasks done, see tasks.md)
 
 **Input**: User description: "Replace kubectl with a native Kubernetes API client. A cluster made by `container cluster create` must be browsable and fully usable right after creation, with no other tool." Source brief: `/Volumes/SanDisk2Tb/builds/gantry-027/k8snative.md`.
 

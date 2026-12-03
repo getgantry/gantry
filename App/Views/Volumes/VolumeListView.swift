@@ -39,6 +39,8 @@ struct VolumeListView: View {
     @State private var pruneConfirm = false
     @State private var pruneOutcome: PruneOutcome?
     @State private var volumeMove: VolumeMove?
+    @State private var backupDraft: BackupSchedule?
+    @State private var copyRequest: VolumeCopyRequest?
     @AppStorage("volumeSort") private var sort: VolumeSort = .name
     @AppStorage("volumeSortAscending") private var ascending = true
 
@@ -99,12 +101,41 @@ struct VolumeListView: View {
                 Label("Copy Name", systemImage: "doc.on.doc")
             }
             if session.usesLocalPaths { storageItems(name) }
+            copyItems(name)
+            Button {
+                backupDraft = BackupSchedule(
+                    hostID: session.host.id, hostName: session.host.name, volume: name, folder: ""
+                )
+            } label: {
+                Label("Back Up on a Schedule…", systemImage: "clock.arrow.circlepath")
+            }
             Divider()
             Button(role: .destructive) {
                 removeAction = .removeVolume(name: name, containers: session.containers, engine: .init(session.host))
             } label: {
                 Label("Remove…", systemImage: "trash")
             }
+        }
+    }
+
+    /// Clone, export and copy: on every host kind, the data comes through Gantry.
+    @ViewBuilder
+    private func copyItems(_ name: String) -> some View {
+        Divider()
+        Button {
+            copyRequest = .clone(source: name)
+        } label: {
+            Label("Clone…", systemImage: "plus.square.on.square")
+        }
+        Button {
+            VolumeCopyActions.export(session: session, volume: name)
+        } label: {
+            Label("Export as .tar.gz…", systemImage: "archivebox")
+        }
+        Button {
+            copyRequest = .copy(source: name)
+        } label: {
+            Label("Copy to Another Host…", systemImage: "arrow.left.arrow.right")
         }
     }
 
@@ -169,6 +200,8 @@ struct VolumeListView: View {
         .sheet(item: $volumeMove) { move in
             VolumeTransferSheet(session: session, move: move)
         }
+        .sheet(item: $backupDraft) { BackupScheduleSheet(initial: $0) }
+        .sheet(item: $copyRequest) { VolumeCopySheet(session: session, request: $0) }
         .confirmationDialog(
             "Prune Unused Volumes?",
             isPresented: $pruneConfirm,
@@ -238,6 +271,10 @@ struct VolumeListView: View {
         }
         ToolbarItem(placement: .primaryAction) {
             Menu {
+                Button("Import Volume from Archive…") {
+                    VolumeCopyActions.chooseArchiveAndImport(session: session) { copyRequest = $0 }
+                }
+                Divider()
                 Button("Prune Unused Volumes…") { pruneConfirm = true }
             } label: {
                 Label("More", systemImage: "ellipsis")

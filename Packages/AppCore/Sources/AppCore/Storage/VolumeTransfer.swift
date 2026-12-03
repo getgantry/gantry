@@ -38,8 +38,9 @@ public struct HelperJob: Sendable, Equatable {
     public var arguments: [String] = []
 
     /// The `container run` arguments for an apple host.
-    public func appleArguments(name: String) -> [String] {
-        var result = ["run", "--rm", "--name", name]
+    /// With `interactive`, stdin of the CLI goes to the script (`-i`).
+    public func appleArguments(name: String, interactive: Bool = false) -> [String] {
+        var result = ["run", "--rm"] + (interactive ? ["-i"] : []) + ["--name", name]
         for mount in mounts { result += ["-v", mount.spec] }
         result += [image, "sh", "-c", script, "sh"] + arguments
         return result
@@ -89,6 +90,36 @@ public enum VolumeTransferPlan {
             script: "tar -cf \"/out/$1\" -C /from .",
             arguments: [fileName]
         )
+    }
+
+    /// Writes the volume as a tar to stdout. Gantry reads the stream, so the
+    /// helper needs no mount of a folder on this Mac.
+    public static func streamOut(_ volume: VolumeEndpoint) -> HelperJob {
+        HelperJob(mounts: [.init(source: volume.mountSource, target: "/from", readOnly: true)], script: "tar -cf - -C /from .")
+    }
+
+    /// The import script: exit 3 when `/to` holds names other than
+    /// `lost+found`, else unpack the tar from stdin (`$1` is `z` for gzip).
+    static let streamInScript =
+        "if ls -A /to | grep -qv '^lost+found$'; then exit 3; fi; tar -x${1}f - -C /to"
+
+    /// Unpacks a tar from stdin into an empty volume (Apple hosts).
+    public static func streamIn(into volume: VolumeEndpoint, gzip: Bool) -> HelperJob {
+        HelperJob(
+            mounts: [.init(source: volume.mountSource, target: "/to", readOnly: false)],
+            script: streamInScript,
+            arguments: [gzip ? "z" : ""]
+        )
+    }
+
+    /// The helper of a Docker import: the volume at `/to`, never started.
+    public static func dockerTarget(_ volume: VolumeEndpoint) -> HelperJob {
+        HelperJob(mounts: [.init(source: volume.mountSource, target: "/to", readOnly: false)], script: "true")
+    }
+
+    /// `<volume>-<yyyyMMdd-HHmmss>.tar.gz`, the default name of an export.
+    public static func compressedArchiveName(for volume: String, date: Date = Date()) -> String {
+        archiveName(for: volume, date: date) + ".gz"
     }
 
     /// Unpacks the tar archive at `file` into the volume.
@@ -148,6 +179,23 @@ public enum VolumeTransferPlan {
             parts[0] = new.mountSource
             return parts.joined(separator: ":")
         }
+    }
+}
+
+/// Names of new volumes.
+public enum VolumeCopyNames {
+    /// The rule of Docker for volume names: `[a-zA-Z0-9][a-zA-Z0-9_.-]*`.
+    public static func isValid(_ name: String) -> Bool {
+        name.range(of: #"^[A-Za-z0-9][A-Za-z0-9_.-]*$"#, options: .regularExpression) != nil
+    }
+
+    /// "<name>-copy", or "<name>-copy-2" and so on when that is taken.
+    public static func suggestion(for name: String, taken: Set<String>) -> String {
+        let base = name + "-copy"
+        guard taken.contains(base) else { return base }
+        var index = 2
+        while taken.contains("\(base)-\(index)") { index += 1 }
+        return "\(base)-\(index)"
     }
 }
 

@@ -5,7 +5,7 @@
 
 **Created**: 2026-11-07
 
-**Status**: In Progress (implementation started before spec-kit adoption on 2026-11-07)
+**Status**: Implemented. Open: the GUI check of the DNS editor sheet and the Clusters notice (tasks.md T035).
 
 **Input**: User description: "Full support for apple/container 1.7.1. Main already supports the 1.7 cluster changes (PR #50). Add: a clear message when the cluster services are not installed or not running, an editor for the DNS defaults in config.toml, the new CPU utilization value in stats, a check that the kernel recommendation follows the CLI, and a review of every other 1.6.1 to 1.7.1 change." Source brief: `/Volumes/SanDisk2Tb/builds/gantry-027/ac171.md`. Context: `ac17.md` and `ac17/REPORT.md` in the same folder.
 

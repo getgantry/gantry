@@ -30,6 +30,6 @@
 - [x] T014 `swift test` for DockerKit (366 tests) and AppCore (949 tests)
 - [x] T015 Debug build of the app with `xcodebuild`
 - [x] T016 Live: Docker Hub search and tags, ghcr.io tags with an anonymous token, Docker Hub registry tags (`LiveImageSearchTests`, `GANTRY_SRCH_LIVE=1`)
-- [ ] T017 Live: Engine search and pull with `platform` on nettop (`GANTRY_SRCH_LIVE_DOCKER_SOCKET`). Open: nettop has no default route on 2026-11-21. The Engine reply in the fixture is from nettop earlier that day; the DNS error from nettop maps to "Registry Not Reachable" in a unit test.
+- [x] T017 Live: Engine search and pull with `platform` on nettop (`GANTRY_SRCH_LIVE_DOCKER_SOCKET`). Done 2026-12-02 (Engine 29.6.2): `liveDockerEngineSearchAndPlatformPull` passed, 5 results, `hello-world:latest` pulled with `linux/amd64` and removed; the host's own `hello-world` image was saved before and loaded again after.
 - [x] T018 Live: `container image pull --platform linux/arm64` stores one variant, with no flag all variants (SC-002); the pull from the shared operation on Apple stores one variant and shows in `debug/activity`
 - [x] T019 Live UI check through `scripts/gantry-ctl`: Docker Hub results and tags, other registry tags, no results, access denied, dark mode (Apple host only)

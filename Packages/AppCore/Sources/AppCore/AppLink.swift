@@ -10,6 +10,9 @@ public enum AppLink: Equatable, Sendable {
     case open(target: String, host: String?, item: String?)
     case palette
     case settings
+    /// The "Move from Docker Desktop or OrbStack" assistant, at a step:
+    /// `hosts` (default), `copy` or `compose`.
+    case migrate(step: String)
     /// Debug builds only: write a PNG of the main window to an absolute path.
     case snapshot(path: String)
     /// Debug builds only: write the window state (selection, sheets) as JSON.
@@ -35,6 +38,20 @@ public enum AppLink: Equatable, Sendable {
     case containerTab(String)
     /// Debug builds only: collect a diagnostics report and write the zip.
     case debugDiagnostics(path: String, options: DiagnosticsRedactionOptions)
+    /// Debug builds only: set the content size of the main window in points.
+    /// The window's minimum size still applies; a missing height keeps it.
+    case windowSize(width: Int, height: Int?)
+    /// Debug builds only: clone, export, import or copy a volume without the
+    /// sheet. `file` is the archive for export and import; `target` the host of a copy.
+    case debugVolume(action: VolumeDebugAction, volume: String, name: String?, host: String?, target: String?, file: String?)
+
+    /// Debug builds only: copy images and volumes from `host` to the Apple
+    /// host `target` as the assistant does, without the sheet.
+    case debugMigrate(host: String?, target: String?, images: [String], volumes: [String])
+
+    public enum VolumeDebugAction: String, Sendable, Hashable {
+        case clone, export, `import`, copy
+    }
 
     public enum ComposeDebugAction: String, Sendable, Hashable {
         case down, pull
@@ -43,9 +60,10 @@ public enum AppLink: Equatable, Sendable {
     /// Debug links keep the palette, so a script can take a snapshot of it.
     public var closesPalette: Bool {
         switch self {
-        case .open, .settings: true
-        case .palette, .snapshot, .state, .appearance, .activity, .menuBarSnapshot, .debugPull,
-             .cancelNewestOperation, .debugCompose, .debugImageSearch, .containerTab, .debugDiagnostics: false
+        case .open, .settings, .migrate: true
+        case .palette, .debugMigrate, .snapshot, .state, .appearance, .activity, .menuBarSnapshot, .debugPull,
+             .cancelNewestOperation, .debugCompose, .debugImageSearch, .containerTab, .windowSize,
+             .debugVolume, .debugDiagnostics: false
         }
     }
 
@@ -76,6 +94,10 @@ public enum AppLink: Equatable, Sendable {
             return .palette
         case "settings":
             return .settings
+        case "migrate":
+            let step = query["step"] ?? "hosts"
+            guard ["hosts", "copy", "compose"].contains(step) else { return nil }
+            return .migrate(step: step)
         case "debug":
             switch path.first {
             case "snapshot":
@@ -101,6 +123,11 @@ public enum AppLink: Equatable, Sendable {
             case "tab":
                 guard let name = nonEmpty(query["name"]?.lowercased()) else { return nil }
                 return .containerTab(name)
+            case "window":
+                guard let width = query["width"].flatMap(Int.init), width >= 0 else { return nil }
+                let height = query["height"].flatMap(Int.init)
+                if let height, height < 0 { return nil }
+                return .windowSize(width: width, height: height)
             case "compose":
                 guard let action = query["action"].flatMap(ComposeDebugAction.init(rawValue:)),
                       let project = nonEmpty(query["project"]) else { return nil }
@@ -117,12 +144,32 @@ public enum AppLink: Equatable, Sendable {
                     maskIPAddresses: query["ips"]?.lowercased() == "mask"
                 )
                 return .debugDiagnostics(path: file, options: options)
+            case "volume":
+                guard let action = query["action"].flatMap(VolumeDebugAction.init(rawValue:)),
+                      let volume = nonEmpty(query["volume"]) else { return nil }
+                let file = nonEmpty(query["file"])
+                if action == .export || action == .import, file?.hasPrefix("/") != true { return nil }
+                return .debugVolume(
+                    action: action, volume: volume, name: nonEmpty(query["name"]),
+                    host: nonEmpty(query["host"]), target: nonEmpty(query["target"]), file: file
+                )
+            case "migrate":
+                let images = list(query["images"]), volumes = list(query["volumes"])
+                guard !images.isEmpty || !volumes.isEmpty else { return nil }
+                return .debugMigrate(
+                    host: nonEmpty(query["host"]), target: nonEmpty(query["target"]), images: images, volumes: volumes
+                )
             default:
                 return nil
             }
         default:
             return nil
         }
+    }
+
+    /// A comma-separated query value as a list without empty items.
+    static func list(_ value: String?) -> [String] {
+        (value ?? "").split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
     }
 
     /// Accepts any letter case and `files` / `host-files` for `hostFiles`.

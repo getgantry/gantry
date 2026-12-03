@@ -5,7 +5,7 @@
 
 **Created**: 2026-11-09
 
-**Status**: Draft
+**Status**: Implemented and checked live
 
 **Input**: User description: "Fix four defects found while making the 0.27.0 marketing screenshots: the Explain button has no accessibility label, the time labels of the memory chart overlap, a gantry:// link leaves the command palette open, and gantry-ctl can find its own shell instead of the app. Target release 0.27.1."
 

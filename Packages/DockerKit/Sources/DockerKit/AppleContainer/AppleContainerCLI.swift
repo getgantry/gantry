@@ -121,7 +121,7 @@ public struct AppleContainerProcessRunner: AppleContainerCLIRunning {
 
     /// The CLI talks XPC to container-apiserver; the inherited environment
     /// (for HOME), `NO_COLOR` and the chosen data root are all it needs.
-    static var environment: [String: String] {
+    public static var environment: [String: String] {
         ["NO_COLOR": "1"].merging(AppleDataRootStore.shared.load().cliEnvironment) { _, new in new }
     }
 
