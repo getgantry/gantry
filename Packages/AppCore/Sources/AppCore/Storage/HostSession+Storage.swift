@@ -93,17 +93,17 @@ extension HostSession {
     public func runHelperJob(_ job: HelperJob, purpose: String) async throws {
         let name = HelperJob.containerName(purpose)
         if host.isAppleContainer {
-            _ = try await AppleContainerControl.runContainer(job.appleArguments(name: name), cliOverride: storageCLIOverride)
+            do {
+                _ = try await AppleContainerControl.runContainer(job.appleArguments(name: name), cliOverride: storageCLIOverride)
+            } catch {
+                let disk = job.mounts.map(\.source).first { StoragePaths.volumeMountPoint(of: $0) != nil }
+                let text = (error as? LocalizedError)?.errorDescription ?? "\(error)"
+                if let access = DiskAccessExplanation.message(for: text, path: disk) { throw OperationFailure(access) }
+                throw error
+            }
             return
         }
-        guard let client else { throw DockerError.connectionFailed(String(localized: "Not connected", bundle: .module)) }
-        let id: String
-        do {
-            id = try await client.createContainer(config: job.dockerRequest(name: name), name: name)
-        } catch DockerError.apiError(status: 404, _) {
-            for try await _ in try await pullImage(reference: job.image) {}
-            id = try await client.createContainer(config: job.dockerRequest(name: name), name: name)
-        }
+        let (client, id) = try await createDockerHelper(job, name: name)
         do {
             try await client.startContainer(id: id)
             let code = try await client.waitContainer(id: id)
@@ -118,6 +118,27 @@ extension HostSession {
             throw error
         }
         try? await client.removeContainer(id: id, force: true)
+    }
+
+    /// Starts a helper that writes the volume as a tar to stdout, for an
+    /// Apple host. Gantry reads it with ``ArchiveReading/next()``.
+    func appleArchiveReader(_ volume: VolumeEndpoint, purpose: String) throws -> AppleArchiveReader {
+        guard let cli = AppleContainerControl.cliPath(override: storageCLIOverride) else { throw AppleControlError.cliNotFound }
+        let job = VolumeTransferPlan.streamOut(volume)
+        let name = HelperJob.containerName(purpose)
+        return try AppleArchiveReader(cli: cli, arguments: job.appleArguments(name: name), containerName: name)
+    }
+
+    /// Creates (does not start) a helper container on a Docker host. Pulls
+    /// the helper image when the engine does not have it.
+    func createDockerHelper(_ job: HelperJob, name: String) async throws -> (DockerClient, String) {
+        guard let client else { throw DockerError.connectionFailed(String(localized: "Not connected", bundle: .module)) }
+        do {
+            return (client, try await client.createContainer(config: job.dockerRequest(name: name), name: name))
+        } catch DockerError.apiError(status: 404, _) {
+            for try await _ in try await pullImage(reference: job.image) {}
+            return (client, try await client.createContainer(config: job.dockerRequest(name: name), name: name))
+        }
     }
 
     // MARK: - Volumes

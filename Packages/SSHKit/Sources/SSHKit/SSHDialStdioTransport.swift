@@ -121,28 +121,14 @@ public actor SSHDialStdioTransport: DockerTransport {
         }
 
         // Parse until the response head arrives, buffering any early body bytes
-        // that came in the same chunk.
+        // that came in the same chunk. A small response can also end there.
         var parser = HTTP1ResponseParser()
-        var head: (status: Int, headers: [String: String])?
-        var earlyBodies: [Data] = []
+        var start = StreamHead()
         let inbound = tunnel.inbound
 
         do {
-            outer: for try await chunk in inbound {
-                let events = try parser.ingest(chunk)
-                for event in events {
-                    switch event {
-                    case .head(let status, let headers):
-                        head = (status, headers)
-                    case .body(let data):
-                        earlyBodies.append(data)
-                    case .end:
-                        // Response completed before we returned: still hand back
-                        // a stream that yields the buffered bodies then finishes.
-                        break outer
-                    }
-                }
-                if head != nil { break }
+            for try await chunk in inbound {
+                if start.consume(try parser.ingest(chunk)) { break }
             }
         } catch {
             streamTunnels[id] = nil
@@ -151,7 +137,7 @@ public actor SSHDialStdioTransport: DockerTransport {
             throw mapped
         }
 
-        guard let head else {
+        guard let head = start.head else {
             streamTunnels[id] = nil
             let detail = await tunnel.stderrTail()
             await tunnel.close()
@@ -160,21 +146,72 @@ public actor SSHDialStdioTransport: DockerTransport {
             )
         }
 
-        let bytes = AsyncThrowingStream<Data, Error> { continuation in
-            for body in earlyBodies where !body.isEmpty {
-                continuation.yield(body)
+        let earlyBodies = start.bodies
+        if start.ended {
+            // Nothing more comes on this tunnel: finish now, or the pump waits forever.
+            streamTunnels[id] = nil
+            await tunnel.close()
+            let bytes = AsyncThrowingStream<Data, Error> { continuation in
+                for body in earlyBodies where !body.isEmpty { continuation.yield(body) }
+                continuation.finish()
             }
-            let pump = Task {
-                await self.pumpStream(tunnel: tunnel, parser: parser, continuation: continuation)
-                self.removeStreamTunnel(id)
-            }
-            continuation.onTermination = { _ in
-                pump.cancel()
-                Task { await self.closeStreamTunnel(id) }
-            }
+            return DockerByteStream(status: head.status, headers: head.headers, bytes: bytes)
         }
 
+        let bytes = boundedStream(id: id, tunnel: tunnel, parser: parser, earlyBodies: earlyBodies)
+
         return DockerByteStream(status: head.status, headers: head.headers, bytes: bytes)
+    }
+
+    /// Sends the body in chunks on its own tunnel. Each tunnel write waits
+    /// for the SSH channel, so a slow link slows the body source.
+    public func upload(_ request: DockerRequest, body: AsyncThrowingStream<Data, Error>) async throws -> DockerResponse {
+        let tunnel = try await openTunnel()
+        let id = UUID()
+        streamTunnels[id] = tunnel
+        do {
+            try await tunnel.write(HTTP1RequestSerializer.serializeChunkedHead(request))
+            for try await chunk in body where !chunk.isEmpty {
+                try await tunnel.write(HTTP1ChunkEncoder.chunk(chunk))
+            }
+            try await tunnel.write(HTTP1ChunkEncoder.end)
+            let response = try await Self.readResponse(from: tunnel.inbound)
+            await closeStreamTunnel(id)
+            guard let response else {
+                throw DockerError.connectionFailed("no response from remote daemon")
+            }
+            return response
+        } catch {
+            await closeStreamTunnel(id)
+            if error is CancellationError { throw DockerError.cancelled }
+            if error is DockerError { throw error }
+            throw await mapTunnelError(error, on: tunnel)
+        }
+    }
+
+    /// Reads one buffered response; nil when the tunnel ends before a head.
+    static func readResponse(from inbound: AsyncStream<Data>) async throws -> DockerResponse? {
+        var parser = HTTP1ResponseParser()
+        var status: Int?
+        var headers: [String: String] = [:]
+        var body = Data()
+        func apply(_ events: [HTTP1ResponseParser.Event]) -> Bool {
+            for event in events {
+                switch event {
+                case .head(let code, let values): status = code; headers = values
+                case .body(let data): body.append(data)
+                case .end: return true
+                }
+            }
+            return false
+        }
+        var ended = false
+        for await chunk in inbound where apply(try parser.ingest(chunk)) {
+            ended = true
+            break
+        }
+        if !ended, status != nil { _ = apply(try parser.finish()) }
+        return status.map { DockerResponse(status: $0, headers: headers, body: body) }
     }
 
     public func hijack(_ request: DockerRequest) async throws -> DockerHijackedConnection {
@@ -255,19 +292,7 @@ public actor SSHDialStdioTransport: DockerTransport {
             throw DockerError.apiError(status: head.status, message: text)
         }
 
-        let bytes = AsyncThrowingStream<Data, Error> { continuation in
-            for body in earlyBodies where !body.isEmpty {
-                continuation.yield(body)
-            }
-            let pump = Task {
-                await self.pumpStream(tunnel: tunnel, parser: parser, continuation: continuation)
-                self.removeStreamTunnel(id)
-            }
-            continuation.onTermination = { _ in
-                pump.cancel()
-                Task { await self.closeStreamTunnel(id) }
-            }
-        }
+        let bytes = boundedStream(id: id, tunnel: tunnel, parser: parser, earlyBodies: earlyBodies)
 
         return DockerHijackedConnection(
             status: head.status,
@@ -387,14 +412,36 @@ public actor SSHDialStdioTransport: DockerTransport {
 
     // MARK: - Stream pump
 
+    /// The body of a streamed response through a bounded queue. While the
+    /// queue is full, the pump stops reading the tunnel, and the tunnel stops
+    /// reading the SSH channel.
+    private nonisolated func boundedStream(
+        id: UUID,
+        tunnel: Tunnel,
+        parser: HTTP1ResponseParser,
+        earlyBodies: [Data]
+    ) -> AsyncThrowingStream<Data, Error> {
+        let queue = BoundedByteQueue()
+        let pump = Task {
+            await self.pumpStream(tunnel: tunnel, parser: parser, earlyBodies: earlyBodies, into: queue)
+            await self.removeStreamTunnel(id)
+        }
+        return queue.stream(onClose: {
+            pump.cancel()
+            Task { await self.closeStreamTunnel(id) }
+        })
+    }
+
     private func pumpStream(
         tunnel: Tunnel,
         parser: HTTP1ResponseParser,
-        continuation: AsyncThrowingStream<Data, Error>.Continuation
+        earlyBodies: [Data],
+        into queue: BoundedByteQueue
     ) async {
         var parser = parser
         let inbound = tunnel.inbound
         do {
+            for body in earlyBodies { try await queue.send(body) }
             for try await chunk in inbound {
                 let events = try parser.ingest(chunk)
                 for event in events {
@@ -404,18 +451,18 @@ public actor SSHDialStdioTransport: DockerTransport {
                         // keep-alive reuse, which streams never do.
                         break
                     case .body(let data):
-                        if !data.isEmpty { continuation.yield(data) }
+                        try await queue.send(data)
                     case .end:
-                        continuation.finish()
+                        await queue.finish()
                         return
                     }
                 }
             }
-            continuation.finish()
+            await queue.finish()
         } catch is CancellationError {
-            continuation.finish(throwing: DockerError.cancelled)
+            await queue.finish(throwing: DockerError.cancelled)
         } catch {
-            continuation.finish(throwing: await mapTunnelError(error, on: tunnel))
+            await queue.finish(throwing: await mapTunnelError(error, on: tunnel))
         }
     }
 
@@ -565,6 +612,7 @@ final class Tunnel: Sendable {
     }
 
     let inbound: AsyncStream<Data>
+    private let queue: BoundedByteQueue
     private let outboundContinuation: AsyncStream<WriteItem>.Continuation
     private let diagnostics = Diagnostics()
     private let shutdown = Shutdown()
@@ -575,9 +623,10 @@ final class Tunnel: Sendable {
         let shutdown = self.shutdown
         let clientBox = SSHClientBox(client: client)
 
-        let (inboundStream, inboundContinuation) = AsyncStream<Data>.makeStream()
+        let queue = BoundedByteQueue()
         let (outboundStream, outboundContinuation) = AsyncStream<WriteItem>.makeStream()
-        self.inbound = inboundStream
+        self.queue = queue
+        self.inbound = AsyncStream { try? await queue.next() }
         self.outboundContinuation = outboundContinuation
 
         self.task = Task {
@@ -603,28 +652,34 @@ final class Tunnel: Sendable {
                     }
                     defer { writerTask.cancel() }
 
+                    // Read the channel on demand: a byte that is not read does
+                    // not return its SSH window, so the remote side waits.
+                    let channel = await Self.readOnDemand(outbound)
+
                     do {
                         for try await output in inbound {
                             switch output {
                             case .stdout(let buffer):
-                                inboundContinuation.yield(Data(buffer.readableBytesView))
+                                // Waits while the queue is full.
+                                try? await queue.send(Data(buffer.readableBytesView))
                             case .stderr(let buffer):
                                 await diagnostics.append(Data(buffer.readableBytesView))
                             }
+                            channel?.read()
                         }
                         // Remote closed stdout: end the byte stream, then keep
                         // the closure alive until `close()` releases the latch
                         // so a late reader still drains buffered bytes.
-                        inboundContinuation.finish()
+                        await queue.finish()
                         await shutdown.wait()
                     } catch {
                         // Remote non-zero exit surfaces here (CommandFailed).
-                        inboundContinuation.finish()
+                        await queue.finish()
                         throw error
                     }
                 }
             } catch {
-                inboundContinuation.finish()
+                await queue.finish()
             }
             // Fail any writes still queued after the channel is gone.
             outboundContinuation.finish()
@@ -654,8 +709,27 @@ final class Tunnel: Sendable {
         // returns and the SSH channel closes; cancel the backing task as a
         // backstop in case the closure is blocked on inbound iteration.
         outboundContinuation.finish()
+        await queue.close()
         await shutdown.release()
         task.cancel()
+    }
+
+    /// Turns off auto-read on the exec channel and asks for the first read.
+    /// Citadel keeps the channel of `TTYStdinWriter` internal, so it is found
+    /// by reflection. Without it, the tunnel reads as before.
+    static func readOnDemand(_ writer: TTYStdinWriter) async -> Channel? {
+        guard let channel = channel(of: writer) else { return nil }
+        do {
+            try await channel.setOption(ChannelOptions.autoRead, value: false).get()
+        } catch {
+            return nil
+        }
+        channel.read()
+        return channel
+    }
+
+    static func channel(of writer: TTYStdinWriter) -> Channel? {
+        Mirror(reflecting: writer).descendant("channel") as? Channel
     }
 }
 
@@ -698,5 +772,27 @@ private actor Shutdown {
         released = true
         continuation?.resume()
         continuation = nil
+    }
+}
+
+/// The start of a streamed response: the head, the body bytes that came with
+/// it, and whether the response already ended in those first chunks.
+struct StreamHead: Sendable {
+    var head: (status: Int, headers: [String: String])?
+    var bodies: [Data] = []
+    var ended = false
+
+    /// Takes the events of one chunk. True when the caller can stop reading.
+    mutating func consume(_ events: [HTTP1ResponseParser.Event]) -> Bool {
+        for event in events {
+            switch event {
+            case .head(let status, let headers): head = (status, headers)
+            case .body(let data): bodies.append(data)
+            case .end:
+                ended = true
+                return true
+            }
+        }
+        return head != nil
     }
 }

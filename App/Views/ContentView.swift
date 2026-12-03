@@ -190,6 +190,9 @@ struct ContentView: View {
     /// `onChange(of: selection)` handler clears `detailSelection` otherwise).
     @State private var pendingDetailSelection: DetailSelection?
     @State private var showingAddHost = false
+    /// The "Move from Docker Desktop or OrbStack" assistant (spec 026).
+    /// The step it opens at; nil when it is closed.
+    @State private var migrationRequest: MigrationStep?
     @State private var hostRemoval: DestructiveAction?
     /// A Compose file opened from Finder/menu, awaiting the Compose Up sheet.
     @State private var composeRequest: ComposeFileRequest?
@@ -201,6 +204,7 @@ struct ContentView: View {
     /// apple/container setup is presented only with a status payload.
     @State private var containerSetupRequest: ContainerSetupRequest?
     @State private var showingPalette = false
+    @State private var showingDiagnostics = false
     /// The window of this ContentView; links act only on the target window.
     @State private var hostWindow: NSWindow?
     /// The palette result to run once the palette sheet has closed.
@@ -300,6 +304,21 @@ struct ContentView: View {
         }
         .sheet(isPresented: $showingAddHost) {
             AddHostSheet()
+        }
+        .sheet(isPresented: $showingDiagnostics) {
+            DiagnosticsSheet()
+                .environment(model)
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .gantryShowDiagnostics)) { _ in
+            guard hostWindow == nil || hostWindow === AppLinkTarget.window else { return }
+            showingDiagnostics = true
+        }
+        .sheet(item: $migrationRequest) { step in
+            MigrationAssistantSheet(step: step)
+                .environment(model)
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .gantryShowMigration)) { _ in
+            migrationRequest = .hosts
         }
         .sheet(item: $composeRequest) { request in
             ComposeUpSheet(fileURL: request.url)
@@ -408,6 +427,8 @@ struct ContentView: View {
                 "selection": selection.map { String(describing: $0) } ?? "none",
                 "detail": detailSelection.map { String(describing: $0) } ?? "none",
                 "palette": String(showingPalette),
+                "diagnostics": String(showingDiagnostics),
+                "migration": migrationRequest.map { String(describing: $0) } ?? "none",
                 "hosts": model.sessions.map { "\($0.host.name)=\($0.id)" }.joined(separator: ", "),
             ]
             let data = try? JSONSerialization.data(withJSONObject: state, options: [.prettyPrinted, .sortedKeys])
@@ -811,8 +832,11 @@ struct ContentView: View {
             showingPalette = true
         case .settings:
             openSettings()
+        case .migrate(let step):
+            migrationRequest = MigrationStep(name: step)
         case .snapshot, .appearance, .state, .activity, .menuBarSnapshot, .debugPull, .cancelNewestOperation,
-             .debugCompose, .debugImageSearch, .containerTab, .responderAction:
+             .debugCompose, .debugImageSearch, .containerTab, .windowSize,
+             .debugVolume, .debugMigrate, .debugDiagnostics, .responderAction:
             break
         }
     }

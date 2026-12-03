@@ -5,7 +5,7 @@
 
 **Created**: 2026-11-07
 
-**Status**: In Progress (implementation started before spec-kit adoption on 2026-11-07)
+**Status**: Implemented. Open: the GUI check of the disk banner and the sheets (tasks.md T042).
 
 **Input**: User description: "Make external drives easy. Keep volumes, containers and images on an external disk, move them there and back, and stay safe when a disk is unplugged. Apple container hosts first, then Docker hosts where it makes sense." Source brief: `/Volumes/SanDisk2Tb/builds/gantry-027/storage.md`.
 

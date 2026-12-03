@@ -20,7 +20,7 @@ extension Notification.Name {
 enum AppLinkHandler {
     static func handle(_ link: AppLink) {
         switch link {
-        case .open, .palette, .settings:
+        case .open, .palette, .settings, .migrate:
             PendingAppLinks.add(link)
             // Cold launch: no window yet; ContentView drains the link on appear.
             NotificationCenter.default.post(name: .gantryOpenLink, object: link)
@@ -80,6 +80,22 @@ enum AppLinkHandler {
             default: NotificationCenter.default.post(name: .gantryDebugDelete, object: nil)
             }
             #endif
+        case .debugDiagnostics(let path, let options):
+            #if DEBUG
+            DebugActivity.writeDiagnostics(to: URL(fileURLWithPath: path), options: options)
+            #endif
+        case .windowSize(let width, let height):
+            #if DEBUG
+            resizeWindow(width: width, height: height)
+            #endif
+        case .debugVolume(let action, let volume, let name, let host, let target, let file):
+            #if DEBUG
+            DebugActivity.runVolume(action, volume: volume, name: name, host: host, target: target, file: file)
+            #endif
+        case .debugMigrate(let host, let target, let images, let volumes):
+            #if DEBUG
+            DebugActivity.runMigration(host: host, target: target, images: images, volumes: volumes)
+            #endif
         }
     }
 
@@ -87,13 +103,35 @@ enum AppLinkHandler {
     /// Draws the main window, title bar included, into a PNG. It needs no
     /// screen recording permission, and other windows do not cover it.
     private static func snapshot(to url: URL) {
-        guard let window = AppLinkTarget.window, let view = window.contentView?.superview ?? window.contentView else { return }
+        guard let window = AppLinkTarget.window else { return }
+        draw(window, to: url)
+        // An open sheet is its own window: it goes to "<name>-sheet.png".
+        if let sheet = window.attachedSheet {
+            let name = url.deletingPathExtension().lastPathComponent + "-sheet.png"
+            draw(sheet, to: url.deletingLastPathComponent().appendingPathComponent(name))
+        }
+    }
+
+    private static func draw(_ window: NSWindow, to url: URL) {
+        guard let view = window.contentView?.superview ?? window.contentView else { return }
         // A locked screen or a covered window skips drawing; force it first.
         view.layoutSubtreeIfNeeded()
         window.display()
         guard let rep = view.bitmapImageRepForCachingDisplay(in: view.bounds) else { return }
         view.cacheDisplay(in: view.bounds, to: rep)
         try? rep.representation(using: .png, properties: [:])?.write(to: url)
+    }
+
+    /// Sets the content size of the main window; `width=0` gives the minimum width.
+    private static func resizeWindow(width: Int, height: Int?) {
+        guard let window = AppLinkTarget.window else { return }
+        let minimum = window.contentMinSize
+        let current = window.contentLayoutRect.size
+        let size = NSSize(
+            width: max(CGFloat(width), minimum.width),
+            height: max(height.map { CGFloat($0) } ?? current.height, minimum.height)
+        )
+        window.setContentSize(size)
     }
     #endif
 }
@@ -278,6 +316,42 @@ enum DebugActivity {
         }
     }
 
+    /// Collects a diagnostics report as the sheet does and writes the zip.
+    /// A `.png` path gets a picture of the sheet with that report instead.
+    static func writeDiagnostics(to url: URL, options: DiagnosticsRedactionOptions) {
+        guard let model = LiveFleet.model else { return }
+        Task {
+            let snapshot = await DiagnosticsCollector.collect(model: model)
+            guard url.pathExtension.lowercased() == "png" else {
+                let report = DiagnosticsReport(snapshot: snapshot, options: options)
+                try? report.zipData().write(to: url, options: .atomic)
+                return
+            }
+            let sheet = DiagnosticsSheet(snapshot: snapshot, options: options).environment(model)
+            await snapshotOffScreen(sheet, size: NSSize(width: 820, height: 600), to: url)
+        }
+    }
+
+    /// Draws a view in a borderless window off screen into a PNG.
+    private static func snapshotOffScreen(_ view: some View, size: NSSize, to url: URL) async {
+        let hosting = NSHostingView(rootView: view.background(Color(nsColor: .windowBackgroundColor)))
+        hosting.frame = NSRect(origin: .zero, size: size)
+        let window = NSWindow(
+            contentRect: NSRect(x: -10_000, y: -10_000, width: size.width, height: size.height),
+            styleMask: [.borderless], backing: .buffered, defer: false
+        )
+        window.contentView = hosting
+        window.orderFrontRegardless()
+        try? await Task.sleep(for: .milliseconds(700))
+        hosting.layoutSubtreeIfNeeded()
+        window.display()
+        if let rep = hosting.bitmapImageRepForCachingDisplay(in: hosting.bounds) {
+            hosting.cacheDisplay(in: hosting.bounds, to: rep)
+            try? rep.representation(using: .png, properties: [:])?.write(to: url)
+        }
+        window.orderOut(nil)
+    }
+
     /// Runs Compose down or Compose pull as the group header buttons do,
     /// without the confirmation.
     static func runCompose(_ action: AppLink.ComposeDebugAction, project: String, host: String?) {
@@ -297,6 +371,39 @@ enum DebugActivity {
               let session = model.session(id: hostID) else { return }
         // The same path as Pull in the Search Images sheet: host platform, Activity, menu bar.
         ImagePullOperation.start(reference: reference, platform: session.pullPlatform, session: session)
+    }
+
+    /// The copies of the move assistant, without the sheet. Without `target`
+    /// the first Apple host is the target.
+    static func runMigration(host: String?, target: String?, images: [String], volumes: [String]) {
+        guard let model = LiveFleet.model else { return }
+        let hosts = model.sessions.map { ($0.id, $0.host.name) }
+        guard let sourceID = AppLink.resolveHost(host, in: hosts), let source = model.session(id: sourceID) else { return }
+        let targetSession = target.flatMap { AppLink.resolveHost($0, in: hosts) }.flatMap(model.session(id:))
+            ?? model.sessions.first { $0.host.isAppleContainer }
+        guard let targetSession else { return }
+        MigrationActions.copy(images: images, volumes: volumes, from: source, to: targetSession)
+    }
+
+    /// The same operations as the volume sheets, without the sheets.
+    static func runVolume(
+        _ action: AppLink.VolumeDebugAction, volume: String, name: String?, host: String?, target: String?, file: String?
+    ) {
+        guard let model = LiveFleet.model else { return }
+        let hosts = model.sessions.map { ($0.id, $0.host.name) }
+        guard let hostID = AppLink.resolveHost(host, in: hosts), let session = model.session(id: hostID) else { return }
+        switch action {
+        case .clone:
+            VolumeCopyActions.clone(session: session, source: volume, as: name ?? volume + "-copy")
+        case .export:
+            VolumeCopyActions.export(session: session, volume: volume, to: URL(fileURLWithPath: file ?? ""))
+        case .import:
+            VolumeCopyActions.importArchive(session: session, file: URL(fileURLWithPath: file ?? ""), into: name ?? volume)
+        case .copy:
+            guard let targetID = AppLink.resolveHost(target, in: hosts), targetID != hostID,
+                  let other = model.session(id: targetID) else { return }
+            VolumeCopyActions.copy(session: session, source: volume, to: other, as: name ?? volume)
+        }
     }
 }
 #endif

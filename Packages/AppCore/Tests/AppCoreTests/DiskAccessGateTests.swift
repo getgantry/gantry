@@ -126,7 +126,9 @@ struct DiskAccessGateTests {
     }
 
     @Test func folderCheckShowsTheHintWhenTheProbeIsSlow() async {
-        let gate = DiskAccessGate(probe: FakeProbe(delay: 1), timeout: .milliseconds(20))
+        let probe = GatedProbe()
+        defer { probe.release() }
+        let gate = DiskAccessGate(probe: probe, timeout: .milliseconds(20))
         let check = await StorageCheckLoader.folderVolume(path: "/Volumes/Slow/vols", gate: gate)
         #expect(check.issues == [.waitingForPermission("Slow")])
         #expect(!check.isAllowed)
@@ -135,7 +137,9 @@ struct DiskAccessGateTests {
     }
 
     @Test func bindCheckShowsTheHintWhenTheProbeIsSlow() async {
-        let gate = DiskAccessGate(probe: FakeProbe(delay: 1), timeout: .milliseconds(20))
+        let probe = GatedProbe()
+        defer { probe.release() }
+        let gate = DiskAccessGate(probe: probe, timeout: .milliseconds(20))
         let findings = await StorageCheckLoader.bindMounts(
             paths: ["/Volumes/Slow/a", "/Users/me/b"], presence: DiskPresence(mounted: ["/Volumes/Slow"]), gate: gate
         )
@@ -148,7 +152,9 @@ struct DiskAccessGateTests {
         defer { try? FileManager.default.removeItem(at: url.deletingLastPathComponent()) }
         let store = AppleDataRootStore(fileURL: url)
         try store.save(AppleDataRoot(path: "/Volumes/Slow/com.apple.container"))
-        let gate = DiskAccessGate(probe: FakeProbe(delay: 1), timeout: .milliseconds(20))
+        let probe = GatedProbe()
+        defer { probe.release() }
+        let gate = DiskAccessGate(probe: probe, timeout: .milliseconds(20))
         let overview = await StorageOverview.load(serviceRoot: nil, store: store, gate: gate)
         #expect(overview.permissionPending == "Slow")
         #expect(overview.usage == nil && overview.disk == nil)

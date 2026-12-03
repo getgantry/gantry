@@ -5,7 +5,7 @@
 
 **Created**: 2026-11-07
 
-**Status**: In Progress (implementation started before spec-kit adoption on 2026-11-07)
+**Status**: Implemented. Open: the appearance check with Reduce Transparency and Increase Contrast (tasks.md T030).
 
 **Input**: User description: "The UI looks empty. Make it follow Apple's Human Interface Guidelines for macOS 26 and 27 (Liquid Glass). Use the space with live charts, richer cards, rows and detail panes. Never truncate toolbar text. Add the Kubernetes section to the command palette." Source brief: `/Volumes/SanDisk2Tb/builds/gantry-027/hig.md`. Audit: `/Volumes/SanDisk2Tb/builds/gantry-027/hig/SPEC.md`.
 

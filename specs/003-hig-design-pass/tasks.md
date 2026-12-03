@@ -53,7 +53,8 @@ description: "Task list for the Apple HIG and Liquid Glass design pass"
 - [x] T010 [US1] Rebuild the host cards as an adaptive grid with charts, state bar, top containers and quick actions in App/Views/Dashboard/FleetDashboardView.swift
 - [x] T011 [US1] Add the Recent Activity card from `OperationCenter` in App/Views/Dashboard/FleetDashboardView.swift
 - [x] T012 [US1] Add the four metric chart cards, stat tiles, Top Containers and the disk and facts layout in App/Views/HostOverviewView.swift
-- [ ] T013 [US1] Check VoiceOver labels and values of the charts
+- [x] T013 [US1] Check VoiceOver labels and values of the charts
+  - 2026-12-02, Debug build, AXUIElement reader: on the Overview each metric card is one element with a name and a value ("CPU", "0.0%, Avg 117% · Peak 213%"; Memory, Network, Disk I/O the same). On the Dashboard the host card is "Host Apple Container, connected" and each metric row reads, for example, "CPU, of 8 CPUs, 0%, Peak 27% of capacity"; the sparklines are hidden. Not part of US1: in the container Stats tab, the label "Memory usage …" is also given to the title and the value text of the Memory card, so VoiceOver reads it three times.
 
 ---
 
@@ -102,6 +103,7 @@ description: "Task list for the Apple HIG and Liquid Glass design pass"
 ## Phase 8: Polish & Cross-Cutting Concerns
 
 - [ ] T030 Check light mode, dark mode, Reduce Transparency and Increase Contrast in every section
+  - Open: Reduce Transparency and Increase Contrast are system settings of the shared Mac, and the check must not change them. Light and dark snapshots of System, Storage, Containers and Stats were taken on 2026-12-02, but not of every section.
 - [x] T031 Check that no `glassEffect` is on content and that macOS 27 APIs are behind `#available`
 - [x] T032 [P] Write the list of new string keys to /Volumes/SanDisk2Tb/builds/gantry-027/hig/new-strings.txt
 - [x] T033 Translate the new strings into all supported UI languages and run scripts/check-localization.py
