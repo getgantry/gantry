@@ -96,6 +96,10 @@ enum AppLinkHandler {
             #if DEBUG
             DebugActivity.runMigration(host: host, target: target, images: images, volumes: volumes)
             #endif
+        case .debugDevContainer(let path, let host, let start, let shot):
+            #if DEBUG
+            DebugActivity.openDevContainer(path: path, host: host, start: start, shot: shot)
+            #endif
         }
     }
 

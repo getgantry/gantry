@@ -58,6 +58,9 @@ public enum AppLink: Equatable, Sendable {
     public enum VolumeDebugAction: String, Sendable, Hashable {
         case clone, export, `import`, copy
     }
+    /// Debug builds only: open the dev container sheet for a folder. With
+    /// `start`, run it on `host`; with `shot`, write a PNG of the sheet.
+    case debugDevContainer(path: String, host: String?, start: Bool, shot: String?)
 
     public enum ComposeDebugAction: String, Sendable, Hashable {
         case down, pull
@@ -69,7 +72,8 @@ public enum AppLink: Equatable, Sendable {
         case .open, .settings, .migrate: true
         case .palette, .debugMigrate, .snapshot, .state, .appearance, .activity, .menuBarSnapshot, .debugPull,
              .cancelNewestOperation, .debugCompose, .debugImageSearch, .containerTab, .windowSize,
-             .debugVolume, .debugDiagnostics, .responderAction: false
+             .debugVolume, .debugDiagnostics, .responderAction,
+             .debugDevContainer: false
         }
     }
 
@@ -167,6 +171,13 @@ public enum AppLink: Equatable, Sendable {
                 guard !images.isEmpty || !volumes.isEmpty else { return nil }
                 return .debugMigrate(
                     host: nonEmpty(query["host"]), target: nonEmpty(query["target"]), images: images, volumes: volumes
+                )
+            case "devcontainer":
+                guard let folder = query["path"], folder.hasPrefix("/") else { return nil }
+                let shot = query["shot"]
+                if let shot, !shot.hasPrefix("/") { return nil }
+                return .debugDevContainer(
+                    path: folder, host: nonEmpty(query["host"]), start: query["start"] == "1", shot: shot
                 )
             default:
                 return nil

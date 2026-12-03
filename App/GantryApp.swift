@@ -75,8 +75,11 @@ struct GantryApp: App {
         }, defaultValue: { .main })
         .defaultSize(width: 1180, height: 740)
         .commands {
-            // Gantry is not a document-based app; drop "New" from the File menu.
-            CommandGroup(replacing: .newItem) {}
+            // Gantry is not a document-based app: "New" gives way to the dev container opener.
+            CommandGroup(replacing: .newItem) {
+                Button("Open Dev Container…") { DevContainerOpen.choose() }
+                    .keyboardShortcut("o", modifiers: [.command, .shift])
+            }
 
             CommandGroup(after: .appInfo) {
                 CheckForUpdatesView(updater: updaterController.updater)
