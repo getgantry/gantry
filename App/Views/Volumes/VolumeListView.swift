@@ -32,6 +32,7 @@ enum VolumeSort: String, CaseIterable, Identifiable {
 struct VolumeListView: View {
     @Bindable var session: HostSession
     @Binding var selection: Set<String>
+    @Environment(AppModel.self) private var model
 
     @State private var searchText = ""
     @State private var removeAction: DestructiveAction?
@@ -49,11 +50,12 @@ struct VolumeListView: View {
     /// around as `df` results stream in.
     private var displayed: [Volume] {
         let base: [Volume]
+        let volumes = model.pendingRemovals.visible(session.volumes, hostID: session.id, resource: .volumes, id: \.name)
         if searchText.isEmpty {
-            base = session.volumes
+            base = volumes
         } else {
             let needle = searchText.lowercased()
-            base = session.volumes.filter {
+            base = volumes.filter {
                 $0.name.lowercased().contains(needle) || $0.driver.lowercased().contains(needle)
             }
         }

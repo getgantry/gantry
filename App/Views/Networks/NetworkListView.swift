@@ -6,6 +6,7 @@ import DockerKit
 struct NetworkListView: View {
     @Bindable var session: HostSession
     @Binding var selection: Set<String>
+    @Environment(AppModel.self) private var model
 
     @State private var searchText = ""
     @State private var removeAction: DestructiveAction?
@@ -17,9 +18,10 @@ struct NetworkListView: View {
     private static let builtIns = BulkPlan.builtInNetworks
 
     private var filtered: [NetworkResource] {
-        guard !searchText.isEmpty else { return session.networks }
+        let networks = model.pendingRemovals.visible(session.networks, hostID: session.id, resource: .networks, id: \.id)
+        guard !searchText.isEmpty else { return networks }
         let needle = searchText.lowercased()
-        return session.networks.filter {
+        return networks.filter {
             $0.name.lowercased().contains(needle) || $0.driver.lowercased().contains(needle)
         }
     }

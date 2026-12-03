@@ -60,7 +60,8 @@ extension View {
         onDelete: (() -> DestructiveAction?)? = nil,
         single: @escaping @MainActor (DestructiveAction, _ force: Bool) async -> Void
     ) -> some View {
-        destructiveConfirmation(action, onDelete: onDelete) { action, force in
+        let deferral = RemovalDeferral(session: session, resource: resource)
+        return destructiveConfirmation(action, onDelete: onDelete, deferral: deferral) { action, force in
             if action.targets.count > 1 {
                 session.runBulk(.remove(force: force), on: resource, ids: Set(action.targets))
             } else {
@@ -87,7 +88,7 @@ struct BulkSummaryView: View {
         }
         .padding(20)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .destructiveConfirmation($removeAction) { action, force in
+        .destructiveConfirmation($removeAction, deferral: RemovalDeferral(session: session, resource: resource)) { action, force in
             session.runBulk(.remove(force: force), on: resource, ids: Set(action.targets))
         }
     }

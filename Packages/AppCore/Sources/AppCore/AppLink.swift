@@ -36,6 +36,12 @@ public enum AppLink: Equatable, Sendable {
     /// Debug builds only: select a tab of the open container detail by its
     /// name in lower case, for example `changes`.
     case containerTab(String)
+    /// Debug builds only: `delete` (the Delete key of the list with a
+    /// selection), `undo` or `redo` (Edit > Undo / Redo of the window).
+    case responderAction(String)
+
+    /// The responder actions that `debug/action?name=` accepts.
+    public static let responderActions: Set<String> = ["delete", "undo", "redo"]
     /// Debug builds only: collect a diagnostics report and write the zip.
     case debugDiagnostics(path: String, options: DiagnosticsRedactionOptions)
     /// Debug builds only: set the content size of the main window in points.
@@ -63,7 +69,7 @@ public enum AppLink: Equatable, Sendable {
         case .open, .settings, .migrate: true
         case .palette, .debugMigrate, .snapshot, .state, .appearance, .activity, .menuBarSnapshot, .debugPull,
              .cancelNewestOperation, .debugCompose, .debugImageSearch, .containerTab, .windowSize,
-             .debugVolume, .debugDiagnostics: false
+             .debugVolume, .debugDiagnostics, .responderAction: false
         }
     }
 
@@ -123,6 +129,9 @@ public enum AppLink: Equatable, Sendable {
             case "tab":
                 guard let name = nonEmpty(query["name"]?.lowercased()) else { return nil }
                 return .containerTab(name)
+            case "action":
+                guard let name = query["name"], responderActions.contains(name) else { return nil }
+                return .responderAction(name)
             case "window":
                 guard let width = query["width"].flatMap(Int.init), width >= 0 else { return nil }
                 let height = query["height"].flatMap(Int.init)

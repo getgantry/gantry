@@ -139,6 +139,18 @@ enum DetailSelection: Hashable {
         }
     }
 
+    /// The list of a container, image, volume or network selection.
+    var bulkResource: BulkResource? {
+        switch self {
+        case .container: .containers
+        case .image: .images
+        case .volume: .volumes
+        case .network: .networks
+        case .many(let resource, _): resource
+        case .machine, .cluster, .appleSystem: nil
+        }
+    }
+
     /// One id gives the plain detail, several give the summary, none clears.
     static func from(_ ids: Set<String>, resource: BulkResource) -> DetailSelection? {
         if ids.count > 1 { return .many(resource, ids) }
@@ -251,6 +263,9 @@ struct ContentView: View {
     private func withSelectionTracking(_ content: some View) -> some View {
         content
         .navigationTitle("Gantry")
+        .overlay(alignment: .bottom) { PendingRemovalToast(queue: model.pendingRemovals) }
+        // A remove that waits for an undo runs when the window closes.
+        .onDisappear { Task { await model.pendingRemovals.commitAll() } }
         .focusedSceneValue(\.gantrySection, focusedSection)
         .onChange(of: selection) {
             // Switching host or section clears the stale detail selection —
@@ -532,10 +547,18 @@ struct ContentView: View {
 
     /// Ids of the items in the list that owns the detail selection; used to
     /// notice that the selected item was removed.
+    /// The ids of the detail's list; items that wait for a remove count as gone.
     private var liveDetailIDs: [String] {
         guard let hostID = selection?.hostSelection?.hostID,
               let session = model.session(id: hostID),
               let detailSelection else { return [] }
+        let ids = allDetailIDs(detailSelection, in: session)
+        guard let resource = detailSelection.bulkResource else { return ids }
+        let hidden = model.pendingRemovals.hiddenIDs(hostID: hostID, resource: resource)
+        return hidden.isEmpty ? ids : ids.filter { !hidden.contains($0) }
+    }
+
+    private func allDetailIDs(_ detailSelection: DetailSelection, in session: HostSession) -> [String] {
         switch detailSelection {
         case .container: return session.containers.map(\.id)
         case .image: return session.images.map(\.id)
@@ -813,7 +836,7 @@ struct ContentView: View {
             migrationRequest = MigrationStep(name: step)
         case .snapshot, .appearance, .state, .activity, .menuBarSnapshot, .debugPull, .cancelNewestOperation,
              .debugCompose, .debugImageSearch, .containerTab, .windowSize,
-             .debugVolume, .debugMigrate, .debugDiagnostics:
+             .debugVolume, .debugMigrate, .debugDiagnostics, .responderAction:
             break
         }
     }
