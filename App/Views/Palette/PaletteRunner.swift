@@ -13,6 +13,7 @@ enum PaletteCommand: String, CaseIterable {
     case reconnect
     case hostTerminal
     case checkImageUpdates
+    case askGantry
 
     var title: String {
         switch self {
@@ -25,6 +26,7 @@ enum PaletteCommand: String, CaseIterable {
         case .reconnect: String(localized: "Reconnect")
         case .hostTerminal: String(localized: "Open Host Terminal")
         case .checkImageUpdates: String(localized: "Check for Image Updates")
+        case .askGantry: String(localized: "Ask Gantry…")
         }
     }
 
@@ -39,6 +41,7 @@ enum PaletteCommand: String, CaseIterable {
         case .reconnect: "arrow.triangle.2.circlepath"
         case .hostTerminal: "terminal"
         case .checkImageUpdates: "arrow.triangle.2.circlepath.circle"
+        case .askGantry: "apple.intelligence"
         }
     }
 
@@ -50,6 +53,7 @@ enum PaletteCommand: String, CaseIterable {
         case .refreshAll: ["reload"]
         case .settings: ["preferences"]
         case .checkImageUpdates: ["registry", "digest", "newer", "upgrade"]
+        case .askGantry: ["ai", "apple intelligence", "question", "assistant"]
         default: []
         }
     }
@@ -74,7 +78,9 @@ enum PaletteSource {
     static let usageTarget = "usage"
 
     static func items(model: AppModel) -> [PaletteItem] {
-        var items = [PaletteCommand.addHost, .refreshAll, .settings].map { $0.item() }
+        var commands: [PaletteCommand] = [.addHost, .refreshAll, .settings]
+        if AskSettings.isEnabled { commands.append(.askGantry) }
+        var items = commands.map { $0.item() }
         items.append(PaletteItem(kind: .section, title: String(localized: "Dashboard"), target: "dashboard",
                                  systemImage: "square.grid.2x2"))
         items.append(PaletteItem(kind: .section, title: String(localized: "Resource Usage"), target: usageTarget,
@@ -129,9 +135,15 @@ struct PaletteRunner {
     let showAddHost: () -> Void
     let openSettings: () -> Void
     let openHostTerminal: (UUID) -> Void
+    /// Opens Ask Gantry with a question; empty opens the window only.
+    let openAsk: (String) -> Void
     let confirm: (DestructiveAction, UUID) -> Void
 
     func run(_ item: PaletteItem, _ action: PaletteAction) {
+        if let question = AskPalette.question(of: item) {
+            openAsk(question)
+            return
+        }
         if item.kind == .command {
             runCommand(item)
             return
@@ -193,6 +205,8 @@ struct PaletteRunner {
             if let session { openHostTerminal(session.host.id) }
         case .checkImageUpdates:
             if let session { Task { await session.checkImageUpdates(force: true) } }
+        case .askGantry:
+            openAsk("")
         }
     }
 
@@ -297,5 +311,24 @@ struct PaletteRunner {
             default: break
             }
         }
+    }
+}
+
+/// The "Ask Gantry" row of the palette: the typed text as a question.
+enum AskPalette {
+    static let prefix = "ask:"
+
+    static func item(for query: String) -> PaletteItem? {
+        let text = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !text.isEmpty else { return nil }
+        return PaletteItem(
+            kind: .command, title: String(localized: "Ask Gantry: “\(text)”"), target: prefix + text,
+            systemImage: "apple.intelligence"
+        )
+    }
+
+    static func question(of item: PaletteItem) -> String? {
+        guard item.kind == .command, item.target.hasPrefix(prefix) else { return nil }
+        return String(item.target.dropFirst(prefix.count))
     }
 }
