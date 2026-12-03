@@ -4,9 +4,9 @@ import AppCore
 import DockerKit
 
 struct ContainerListView: View {
+    @Environment(AppModel.self) private var model
     @Bindable var session: HostSession
     @Binding var selection: Set<String>
-    @Environment(AppModel.self) private var model
 
     @State private var searchText = ""
     @State private var filter: StateFilter = .all
@@ -278,7 +278,8 @@ struct ContainerListView: View {
             hostArchitecture: session.info?.architecture ?? "",
             history: container.state.isRunning ? session.containerLoadHistory.history(container.id) : [],
             cpuCapacity: Double(max(session.info?.ncpu ?? 1, 1)) * 100,
-            updateAvailable: session.imageUpdateStatus(for: container) == .updateAvailable
+            updateAvailable: session.imageUpdateStatus(for: container) == .updateAvailable,
+            localDomain: model.localDomains.url(for: container, in: session)
         )
         .tag(container.id)
     }
@@ -470,6 +471,8 @@ private struct ContainerRow: View {
     let history: [ContainerLoadPoint]
     let cpuCapacity: Double
     var updateAvailable = false
+    /// The `*.gantry.localhost` URL, when the feature is on.
+    var localDomain: URL?
 
     /// Published ports, deduplicated, in a stable order.
     private var publishedPorts: [String] {
@@ -501,6 +504,9 @@ private struct ContainerRow: View {
                         .foregroundStyle(.tertiary)
                         .lineLimit(1)
                     portTags
+                }
+                if let localDomain {
+                    LocalDomainRowLink(url: localDomain)
                 }
             }
 

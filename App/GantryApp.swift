@@ -58,6 +58,7 @@ struct GantryApp: App {
                 // Port-forward listeners must not outlive the app.
                 .onReceive(NotificationCenter.default.publisher(for: NSApplication.willTerminateNotification)) { _ in
                     model.kubernetes.portForwards.stopAll()
+                    model.localDomains.stopAll()
                 }
                 .onChange(of: appearance) { _, newValue in
                     applyAppearance(newValue)

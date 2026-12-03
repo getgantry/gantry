@@ -20,6 +20,9 @@ struct SettingsView: View {
             Tab("Backups", systemImage: "clock.arrow.circlepath", value: SettingsTab.backups.rawValue) {
                 BackupSettingsView()
             }
+            Tab("Domains", systemImage: "globe", value: SettingsTab.domains.rawValue) {
+                LocalDomainsSettingsView()
+            }
             Tab("Secrets", systemImage: "key", value: SettingsTab.secrets.rawValue) {
                 SecretsSettingsView()
             }

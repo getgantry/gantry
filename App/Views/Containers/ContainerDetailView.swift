@@ -318,6 +318,7 @@ private struct ContainerOverview: View {
                         .padding(.top, 40)
                 } else if let details {
                     stateSection(details)
+                    LocalDomainSection(session: session, container: container)
                     AppleAddressSection(session: session, container: container, details: details)
                     PortsSection(
                         session: session,
