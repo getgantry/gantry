@@ -159,6 +159,8 @@ public actor AppleContainerTransport: DockerTransport {
         case (.post, 2, "containers", "create"):
             return try await createContainer(request)
 
+        case (.post, 3, "containers", "start") where Self.query(request, "checkpoint") != nil:
+            throw Self.unsupported("Checkpoints")
         case (.post, 3, "containers", "start"):
             try await cli(["start", id])
             return Self.ok(status: 204)
@@ -223,6 +225,11 @@ public actor AppleContainerTransport: DockerTransport {
             throw Self.unsupported("Restart policies")
         case (.get, 3, "containers", "changes"):
             throw Self.unsupported("File changes of a container")
+        // apple/container has no checkpoint or restore command (1.7.1).
+        case (_, 3, "containers", "checkpoints"):
+            throw Self.unsupported("Checkpoints")
+        case (.delete, 4, "containers", _) where route[2] == "checkpoints":
+            throw Self.unsupported("Checkpoints")
         case (.post, 1, "commit", _):
             return try await commitContainer(request)
         case (.put, 3, "containers", "archive"):

@@ -234,7 +234,11 @@ private func makeConnectedClient() async throws -> (DockerClient, ScriptedCLIRun
         { _ = try await $0.imageHistory(id: "i") },
         { try await $0.connectContainer(networkID: "n", containerID: "c") },
         { _ = try await $0.pruneBuildCache() },
-        { _ = try await $0.containerChanges(id: "c") }
+        { _ = try await $0.containerChanges(id: "c") },
+        { _ = try await $0.listCheckpoints(containerID: "c") },
+        { try await $0.createCheckpoint(containerID: "c", name: "c1") },
+        { try await $0.deleteCheckpoint(containerID: "c", name: "c1") },
+        { try await $0.startContainer(id: "c", fromCheckpoint: "c1") }
     ] {
         do {
             try await operation(client)

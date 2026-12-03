@@ -43,6 +43,8 @@ public struct DestructiveAction: Identifiable, Equatable, Sendable {
         case removeLocalCertificate
         /// Remove a local model of Docker Model Runner (spec 030).
         case removeModel
+        /// Delete a CRIU checkpoint of a container (spec 031).
+        case deleteCheckpoint
     }
 
     /// What else happens when the action runs.
@@ -229,6 +231,11 @@ public struct DestructiveAction: Identifiable, Equatable, Sendable {
     /// Removes a Docker Model Runner model; `targets` holds the reference.
     public static func removeModel(_ model: ModelRunnerModel) -> DestructiveAction {
         DestructiveAction(kind: .removeModel, targets: [model.reference], names: [model.displayName], forceAvailable: true)
+    }
+
+    /// Deletes a checkpoint; `targets` holds the container id and the name.
+    public static func deleteCheckpoint(_ name: String, containerID: String) -> DestructiveAction {
+        DestructiveAction(kind: .deleteCheckpoint, targets: [containerID, name], names: [name])
     }
 
     /// Removes the Gantry build records of a host; `targets` holds the host id.
