@@ -228,6 +228,7 @@ extension OperationKind {
         case .bulk: "checklist"
         case .kubernetes: "cube"
         case .storage: "externaldrive"
+        case .devContainer: "chevron.left.forwardslash.chevron.right"
         case .other: "gearshape"
         }
     }

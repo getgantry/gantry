@@ -48,6 +48,8 @@ scripts/gantry-ctl 'debug/volume?action=clone&volume=db&name=db-copy&host=nettop
 scripts/gantry-ctl 'debug/volume?action=export&volume=db&file=/path/db.tar.gz'      # file: absolute path of the archive (export and import)
 scripts/gantry-ctl 'debug/volume?action=copy&volume=db&host=Apple%20Container&target=nettop'   # copy to another host
 scripts/gantry-ctl 'debug/migrate?host=nettop&target=Apple%20Container&images=alpine:3,redis:7&volumes=db'   # copy images and volumes from a Docker host to an Apple host, as the assistant does
+scripts/gantry-ctl 'debug/devcontainer?path=/abs/project'                  # open the dev container sheet for a folder
+scripts/gantry-ctl 'debug/devcontainer?path=/abs/project&host=Apple%20Container&start=1&shot=/path/devc.png'   # start it, PNG of the sheet when the run ends
 ```
 
 `GANTRY_APP` selects the copy when more than one runs. Its value is a part of the path to the `.app`.

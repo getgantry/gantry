@@ -41,7 +41,8 @@ let package = Package(
                 .product(name: "NIOPosix", package: "swift-nio"),
                 .product(name: "NIOSSL", package: "swift-nio-ssl"),
                 .product(name: "X509", package: "swift-certificates")
-            ]
+            ],
+            resources: [.copy("Fixtures")]
         )
     ]
 )

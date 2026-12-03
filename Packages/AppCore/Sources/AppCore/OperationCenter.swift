@@ -22,6 +22,8 @@ public enum OperationKind: String, Sendable, CaseIterable {
     case kubernetes
     /// Data moves, volume copies and archives.
     case storage
+    /// Opens a project folder as a dev container.
+    case devContainer
     case other
 }
 
