@@ -3,15 +3,13 @@ import Testing
 import DockerKit
 @testable import AppCore
 
-/// A probe that sleeps, fails or blocks until released, and counts calls.
+/// A probe that answers at once (or fails) and counts calls.
 private final class FakeProbe: DiskAccessProbing, @unchecked Sendable {
     private let lock = NSLock()
     private var calls = 0
-    let delay: TimeInterval
     let error: Error?
 
-    init(delay: TimeInterval = 0, error: Error? = nil) {
-        self.delay = delay
+    init(error: Error? = nil) {
         self.error = error
     }
 
@@ -19,18 +17,28 @@ private final class FakeProbe: DiskAccessProbing, @unchecked Sendable {
 
     func probe(_ path: String) throws {
         lock.withLock { calls += 1 }
-        if delay > 0 { Thread.sleep(forTimeInterval: delay) }
         if let error { throw error }
     }
 }
 
-/// A probe that blocks until `release()` (or a 5 s safety limit), so a test
-/// does not depend on when a busy runner schedules the timeout task.
+/// A probe that blocks until `release()`, like a disk while macOS asks for
+/// access. It has no time limit of its own: the gate's time limit is the
+/// only thing that can end the wait, so the result does not depend on when
+/// a busy runner schedules a thread. Release it in a `defer`.
 private final class GatedProbe: DiskAccessProbing, @unchecked Sendable {
     private let gate = DispatchSemaphore(value: 0)
+    private let lock = NSLock()
+    private var finished = false
+    /// Fires when the probe starts to block.
+    let started = OneShot<Void>()
+
     func release() { gate.signal() }
+    var isBlocked: Bool { lock.withLock { !finished } }
+
     func probe(_ path: String) throws {
-        _ = gate.wait(timeout: .now() + 5)
+        started.fire(())
+        gate.wait()
+        lock.withLock { finished = true }
     }
 }
 
@@ -48,9 +56,12 @@ private final class WaitLog: @unchecked Sendable {
 }
 
 struct DiskAccessGateTests {
+    // A gate on `ManualClock()` never reaches its time limit; a gate on
+    // `ImmediateClock()` reaches it as soon as the timer task runs.
+
     @Test func bootDiskPathsNeedNoProbe() async throws {
-        let probe = FakeProbe(delay: 5)
-        let gate = DiskAccessGate(probe: probe, timeout: .milliseconds(20))
+        let probe = FakeProbe()
+        let gate = DiskAccessGate(probe: probe, timeout: .milliseconds(20), clock: ImmediateClock())
         #expect(!gate.needsProbe("/Users/me/data"))
         #expect(await gate.check("/Users/me/data") == .accessible)
         try await gate.waitForAccess(["/Users/me/data"], onSlow: { _ in Issue.record("no wait expected") })
@@ -59,7 +70,7 @@ struct DiskAccessGateTests {
 
     @Test func fastAccessPassesAndIsRemembered() async throws {
         let probe = FakeProbe()
-        let gate = DiskAccessGate(probe: probe, timeout: .seconds(2))
+        let gate = DiskAccessGate(probe: probe, timeout: .seconds(2), clock: ManualClock())
         #expect(await gate.check("/Volumes/Fast/a") == .accessible)
         #expect(!gate.needsProbe("/Volumes/Fast/other"))
         try await gate.waitForAccess(["/Volumes/Fast/b"], onSlow: { _ in Issue.record("no wait expected") })
@@ -68,23 +79,23 @@ struct DiskAccessGateTests {
     }
 
     @Test func slowCheckReportsThePermissionPrompt() async {
-        let gate = DiskAccessGate(probe: FakeProbe(delay: 5), timeout: .milliseconds(30))
-        let clock = ContinuousClock()
-        let start = clock.now
+        let probe = GatedProbe()
+        defer { probe.release() }
+        let gate = DiskAccessGate(probe: probe, timeout: .milliseconds(30), clock: ImmediateClock())
         let state = await gate.check("/Volumes/My Disk/data")
         #expect(state == .waitingForPermission(diskName: "My Disk"))
-        #expect(clock.now - start < .seconds(3), "the check must not wait for the probe")
+        #expect(probe.isBlocked, "the check must not wait for the probe")
         #expect(gate.needsProbe("/Volumes/My Disk/data"))
     }
 
     @Test func failedCheckGivesTheError() async {
-        let gate = DiskAccessGate(probe: FakeProbe(error: ProbeError()), timeout: .seconds(2))
+        let gate = DiskAccessGate(probe: FakeProbe(error: ProbeError()), timeout: .seconds(2), clock: ManualClock())
         if case .failed = await gate.check("/Volumes/Fast/a") {} else { Issue.record("expected a failure") }
     }
 
     @Test func slowWaitShowsAHintThenFinishes() async throws {
         let probe = GatedProbe()
-        let gate = DiskAccessGate(probe: probe, timeout: .milliseconds(30))
+        let gate = DiskAccessGate(probe: probe, timeout: .milliseconds(30), clock: ImmediateClock())
         let log = WaitLog()
         try await gate.waitForAccess(
             ["/Volumes/Fast/a", "/Volumes/Fast/b"],
@@ -95,31 +106,34 @@ struct DiskAccessGateTests {
         #expect(log.slowWaits.first?.diskName == "Fast")
         #expect(log.slowWaits.first?.message.contains("Fast") == true)
         #expect(!gate.needsProbe("/Volumes/Fast/c"))
-        try await Task.sleep(for: .milliseconds(50))
+        // `waitForAccess` calls `onDone` before it returns.
         #expect(log.doneIDs == log.slowWaits.map(\.id))
     }
 
     @Test func cancelEndsTheWaitAtOnce() async throws {
-        let gate = DiskAccessGate(probe: FakeProbe(delay: 6), timeout: .milliseconds(20))
-        let clock = ContinuousClock()
-        let start = clock.now
+        let probe = GatedProbe()
+        defer { probe.release() }
+        let gate = DiskAccessGate(probe: probe, timeout: .milliseconds(20), clock: ImmediateClock())
         await #expect(throws: CancellationError.self) {
             try await gate.waitForAccess(["/Volumes/Slow/a"], onSlow: { wait in wait.cancel() })
         }
-        #expect(clock.now - start < .seconds(3))
+        #expect(probe.isBlocked, "the cancel must not wait for the probe")
         #expect(gate.needsProbe("/Volumes/Slow/a"))
     }
 
     @Test func cancelOfTheTaskEndsTheWait() async throws {
-        let gate = DiskAccessGate(probe: FakeProbe(delay: 2), timeout: .milliseconds(20))
+        let probe = GatedProbe()
+        defer { probe.release() }
+        let gate = DiskAccessGate(probe: probe, timeout: .milliseconds(20), clock: ManualClock())
         let task = Task { try await gate.waitForAccess(["/Volumes/Slow/a"], onSlow: { _ in }) }
-        try await Task.sleep(for: .milliseconds(80))
+        await probe.started.wait()
         task.cancel()
         await #expect(throws: CancellationError.self) { try await task.value }
+        #expect(probe.isBlocked)
     }
 
     @Test func failedWaitThrowsTheProbeError() async {
-        let gate = DiskAccessGate(probe: FakeProbe(error: ProbeError()), timeout: .seconds(2))
+        let gate = DiskAccessGate(probe: FakeProbe(error: ProbeError()), timeout: .seconds(2), clock: ManualClock())
         await #expect(throws: ProbeError.self) {
             try await gate.waitForAccess(["/Volumes/Fast/a"], onSlow: { _ in })
         }
@@ -128,7 +142,7 @@ struct DiskAccessGateTests {
     @Test func folderCheckShowsTheHintWhenTheProbeIsSlow() async {
         let probe = GatedProbe()
         defer { probe.release() }
-        let gate = DiskAccessGate(probe: probe, timeout: .milliseconds(20))
+        let gate = DiskAccessGate(probe: probe, timeout: .milliseconds(20), clock: ImmediateClock())
         let check = await StorageCheckLoader.folderVolume(path: "/Volumes/Slow/vols", gate: gate)
         #expect(check.issues == [.waitingForPermission("Slow")])
         #expect(!check.isAllowed)
@@ -139,7 +153,7 @@ struct DiskAccessGateTests {
     @Test func bindCheckShowsTheHintWhenTheProbeIsSlow() async {
         let probe = GatedProbe()
         defer { probe.release() }
-        let gate = DiskAccessGate(probe: probe, timeout: .milliseconds(20))
+        let gate = DiskAccessGate(probe: probe, timeout: .milliseconds(20), clock: ImmediateClock())
         let findings = await StorageCheckLoader.bindMounts(
             paths: ["/Volumes/Slow/a", "/Users/me/b"], presence: DiskPresence(mounted: ["/Volumes/Slow"]), gate: gate
         )
@@ -154,7 +168,7 @@ struct DiskAccessGateTests {
         try store.save(AppleDataRoot(path: "/Volumes/Slow/com.apple.container"))
         let probe = GatedProbe()
         defer { probe.release() }
-        let gate = DiskAccessGate(probe: probe, timeout: .milliseconds(20))
+        let gate = DiskAccessGate(probe: probe, timeout: .milliseconds(20), clock: ImmediateClock())
         let overview = await StorageOverview.load(serviceRoot: nil, store: store, gate: gate)
         #expect(overview.permissionPending == "Slow")
         #expect(overview.usage == nil && overview.disk == nil)

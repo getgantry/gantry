@@ -732,7 +732,7 @@ struct KubernetesBrowserWatchTests {
     }
 
     private func wait(_ condition: @escaping @MainActor () -> Bool) async throws {
-        for _ in 0..<200 where !condition() { try await Task.sleep(for: .milliseconds(10)) }
+        await waitUntil { condition() }
     }
 
     @Test func watchAppliesEventsAndListsAgainWhenTheVersionIsTooOld() async throws {

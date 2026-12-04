@@ -13,9 +13,7 @@ struct LocalDomainsControllerTests {
     }
 
     func waitFor(_ condition: @MainActor () -> Bool) async {
-        for _ in 0..<200 where !condition() {
-            try? await Task.sleep(for: .milliseconds(10))
-        }
+        await waitUntil { condition() }
     }
 
     @Test func offByDefault() {
