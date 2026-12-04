@@ -32,7 +32,7 @@ final class ManualClock: Clock, Sendable {
     var minimumResolution: Duration { .zero }
     var sleeperCount: Int { state.withLock { $0.sleepers.count } }
 
-    func sleep(until deadline: Instant, tolerance: Duration?) async throws {
+    func sleep(until deadline: Instant, tolerance _: Duration?) async throws {
         let id = UUID()
         try await withTaskCancellationHandler {
             try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, any Error>) in
@@ -79,7 +79,7 @@ struct ImmediateClock: Clock {
     var now: Instant { Instant(offset: .zero) }
     var minimumResolution: Duration { .zero }
 
-    func sleep(until deadline: Instant, tolerance: Duration?) async throws {
+    func sleep(until _: Instant, tolerance _: Duration?) async throws {
         try Task.checkCancellation()
     }
 }
@@ -88,7 +88,7 @@ struct ImmediateClock: Clock {
 /// stops a test that fails, so it is long enough for a stopped CI runner.
 func waitUntil(
     limit: Duration = .seconds(30),
-    isolation: isolated (any Actor)? = #isolation,
+    isolation _: isolated (any Actor)? = #isolation,
     _ condition: () async -> Bool
 ) async {
     let clock = ContinuousClock()

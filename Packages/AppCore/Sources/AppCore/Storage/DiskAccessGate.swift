@@ -135,7 +135,8 @@ public final class DiskAccessGate: @unchecked Sendable {
         guard needsProbe(path) else { return .accessible }
         let race = OneShot<Result<Void, Error>?>()
         startProbe(path, into: race)
-        let timeout = self.timeout, sleep = self.sleep
+        let timeout = self.timeout
+        let sleep = self.sleep
         let timer = Task { try? await sleep(timeout); race.fire(nil) }
         let result = await race.wait()
         timer.cancel()
@@ -173,7 +174,8 @@ public final class DiskAccessGate: @unchecked Sendable {
         let wait = DiskAccessWait(path: path)
         let race = OneShot<Result<Void, Error>?>()
         startProbe(path, into: race)
-        let timeout = self.timeout, sleep = self.sleep
+        let timeout = self.timeout
+        let sleep = self.sleep
         let slow = SlowFlag()
         let timer = Task {
             try await sleep(timeout)
