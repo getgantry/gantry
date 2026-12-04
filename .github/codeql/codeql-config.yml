@@ -1,0 +1,3 @@
+# SwiftPM dependency checkouts (Packages/*/.build) are third-party code.
+paths-ignore:
+  - '**/.build/**'

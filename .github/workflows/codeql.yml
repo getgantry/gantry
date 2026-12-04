@@ -96,6 +96,8 @@ jobs:
         with:
           languages: ${{ matrix.language }}
           build-mode: ${{ matrix.build-mode }}
+          # Excludes the SwiftPM dependency checkouts in Packages/*/.build.
+          config-file: ./.github/codeql/codeql-config.yml
           # No `queries:` — that leaves the default suite, which is what the
           # previous setup ran, so this change alters scheduling and nothing
           # about coverage. `security-extended` is the knob if we ever want
@@ -118,4 +120,28 @@ jobs:
       - name: Perform CodeQL analysis
         uses: github/codeql-action/analyze@v4.37.4
         with:
+          category: /language:${{ matrix.language }}
+          upload: never
+          output: sarif-results
+
+      # CodeQL can skip paths-ignore for Swift, and autobuild puts the
+      # dependency checkouts in Packages/*/.build.
+      - name: Remove results in .build from the SARIF file
+        env:
+          LANGUAGE: ${{ matrix.language }}
+        run: |
+          sarif="sarif-results/${LANGUAGE}.sarif"
+          before=$(jq '[.runs[].results[]?] | length' "$sarif")
+          jq '(.runs[] | select(.results != null) | .results) |= map(select(
+                [.locations[]?.physicalLocation.artifactLocation.uri // ""]
+                | any(test("(^|/)\\.build/")) | not))' \
+            "$sarif" > "$sarif.filtered"
+          mv "$sarif.filtered" "$sarif"
+          after=$(jq '[.runs[].results[]?] | length' "$sarif")
+          echo "Results: $before before, $after after the .build filter"
+
+      - name: Upload SARIF
+        uses: github/codeql-action/upload-sarif@v4.37.4
+        with:
+          sarif_file: sarif-results/${{ matrix.language }}.sarif
           category: /language:${{ matrix.language }}
