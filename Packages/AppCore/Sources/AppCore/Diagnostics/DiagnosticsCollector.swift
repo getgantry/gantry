@@ -75,13 +75,15 @@ public enum DiagnosticsCollector {
         operations: [DiagnosticsSnapshot.Operation],
         probes: any DiagnosticsProbes,
         now: Date = Date(),
-        hostTimeout: Duration = hostTimeout
+        hostTimeout: Duration = hostTimeout,
+        clock: some Clock<Duration> = ContinuousClock()
     ) async -> DiagnosticsSnapshot {
+        let sleep: @Sendable (Duration) async throws -> Void = { try await clock.sleep(for: $0) }
         async let system = probes.system()
         let hosts = await withTaskGroup(of: (Int, DiagnosticsSnapshot.Host).self) { group in
             for (index, target) in targets.enumerated() {
                 group.addTask {
-                    let host = await withTimeout(hostTimeout) { await collectHost(target, probes: probes) }
+                    let host = await withTimeout(hostTimeout, sleep: sleep) { await collectHost(target, probes: probes) }
                     return (index, host ?? timedOut(target, after: hostTimeout))
                 }
             }
@@ -94,7 +96,7 @@ public enum DiagnosticsCollector {
             operations: Array(operations.prefix(DiagnosticsReport.operationLimit))
         )
         let since = now.addingTimeInterval(-logWindow)
-        let log = await withTimeout(logTimeout) { () -> Result<[DiagnosticsSnapshot.LogEntry], OperationFailure> in
+        let log = await withTimeout(logTimeout, sleep: sleep) { () -> Result<[DiagnosticsSnapshot.LogEntry], OperationFailure> in
             do { return .success(try await probes.logEntries(since: since)) }
             catch { return .failure(OperationFailure(error.localizedDescription)) }
         }
@@ -132,13 +134,17 @@ public enum DiagnosticsCollector {
 
     /// Returns nil when `work` takes longer than `timeout`. The work is
     /// cancelled but not awaited, so a stuck call cannot hold the report.
-    static func withTimeout<T: Sendable>(_ timeout: Duration, _ work: @escaping @Sendable () async -> T) async -> T? {
+    static func withTimeout<T: Sendable>(
+        _ timeout: Duration,
+        sleep: @escaping @Sendable (Duration) async throws -> Void,
+        _ work: @escaping @Sendable () async -> T
+    ) async -> T? {
         let once = ResumeOnce<T?>()
         return await withCheckedContinuation { continuation in
             once.set(continuation)
             let task = Task { once.resume(await work()) }
             Task {
-                try? await Task.sleep(for: timeout)
+                try? await sleep(timeout)
                 // Resume first: a cancelled work can finish at once and win the race.
                 once.resume(nil)
                 task.cancel()

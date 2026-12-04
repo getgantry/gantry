@@ -92,12 +92,19 @@ public final class DiskAccessGate: @unchecked Sendable {
 
     public let probe: any DiskAccessProbing
     public let timeout: Duration
+    /// Sleeps on the clock of the gate; tests give a clock they control.
+    private let sleep: @Sendable (Duration) async throws -> Void
     private let lock = NSLock()
     private var granted = Set<String>()
 
-    public init(probe: any DiskAccessProbing = FileSystemDiskAccessProbe(), timeout: Duration = .seconds(5)) {
+    public init(
+        probe: any DiskAccessProbing = FileSystemDiskAccessProbe(),
+        timeout: Duration = .seconds(5),
+        clock: some Clock<Duration> = ContinuousClock()
+    ) {
         self.probe = probe
         self.timeout = timeout
+        self.sleep = { try await clock.sleep(for: $0) }
     }
 
     /// True when `path` needs a probe: on an external disk not yet granted.
@@ -129,7 +136,8 @@ public final class DiskAccessGate: @unchecked Sendable {
         let race = OneShot<Result<Void, Error>?>()
         startProbe(path, into: race)
         let timeout = self.timeout
-        let timer = Task { try? await Task.sleep(for: timeout); race.fire(nil) }
+        let sleep = self.sleep
+        let timer = Task { try? await sleep(timeout); race.fire(nil) }
         let result = await race.wait()
         timer.cancel()
         switch result {
@@ -167,9 +175,10 @@ public final class DiskAccessGate: @unchecked Sendable {
         let race = OneShot<Result<Void, Error>?>()
         startProbe(path, into: race)
         let timeout = self.timeout
+        let sleep = self.sleep
         let slow = SlowFlag()
         let timer = Task {
-            try await Task.sleep(for: timeout)
+            try await sleep(timeout)
             slow.set()
             await onSlow(wait)
             do { try await wait.untilCancelled() } catch { race.fire(.failure(CancellationError())) }
