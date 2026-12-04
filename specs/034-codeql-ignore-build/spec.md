@@ -3,7 +3,7 @@
 
 **Feature Branch**: `ci/codeql-ignore-build`
 **Created**: 2026-12-04
-**Status**: In review
+**Status**: Implemented, in review
 
 ## User Scenarios and Testing
 
