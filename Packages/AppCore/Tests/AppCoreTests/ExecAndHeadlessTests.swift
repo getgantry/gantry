@@ -61,9 +61,7 @@ import Testing
         let (session, writes, _) = await makeSession()
         session.send(Data("abc".utf8))
         session.send(Data("def".utf8))
-        for _ in 0..<300 where await writes.count < 2 {
-            try? await Task.sleep(for: .milliseconds(10))
-        }
+        await waitUntil { await writes.count >= 2 }
         let count = await writes.count
         #expect(count == 2)
         let combined = await writes.combinedString
@@ -78,9 +76,7 @@ import Testing
             Task { await errorBox.recordError(message) }
         }
         session.send(Data("x".utf8))
-        for _ in 0..<300 where await errorBox.errorMessage == nil {
-            try? await Task.sleep(for: .milliseconds(10))
-        }
+        await waitUntil { await errorBox.errorMessage != nil }
         let got = await errorBox.errorMessage
         #expect(got != nil)
         session.terminate()
@@ -96,9 +92,7 @@ import Testing
     @Test func terminateClosesConnection() async {
         let (session, _, closed) = await makeSession()
         session.terminate()
-        for _ in 0..<300 where await !closed.wasClosed {
-            try? await Task.sleep(for: .milliseconds(10))
-        }
+        await waitUntil { await closed.wasClosed }
         #expect(await closed.wasClosed)
     }
 

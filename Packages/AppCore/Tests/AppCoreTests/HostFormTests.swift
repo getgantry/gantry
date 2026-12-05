@@ -100,12 +100,6 @@ private final class ProbeGate {
         for _ in 0..<20 { await Task.yield() }
     }
 
-    private func waitUntil(seconds: Int = 1, _ condition: () -> Bool) async {
-        for _ in 0..<(seconds * 200) where !condition() {
-            try? await Task.sleep(for: .milliseconds(5))
-        }
-    }
-
     @Test func reportsSuccess() async {
         let gate = ProbeGate()
         let test = ConnectionTest(probe: gate.probe)
@@ -168,7 +162,7 @@ private final class ProbeGate {
     @Test func realProbeReportsAMissingSocket() async {
         let test = ConnectionTest()
         test.start(host)
-        await waitUntil(seconds: 30) { test.state != .testing }
+        await waitUntil { test.state != .testing }
         guard case .failed(let message) = test.state else {
             Issue.record("expected a failure, got \(test.state)")
             return

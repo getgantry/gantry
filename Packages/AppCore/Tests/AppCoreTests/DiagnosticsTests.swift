@@ -212,13 +212,13 @@ import Testing
         }
     }
 
-    @Test func collectsHostsInOrderWithATimeLimit() async {
-        let slow = DiagnosticsTarget(
-            host: .init(name: "slow", kind: .localDocker, reachability: .reachable, status: "connected"),
-            docker: {
-                try? await Task.sleep(for: .seconds(30))
-                return DiagnosticsDockerFacts(sections: [])
-            }
+    // The host and log time limits sleep on a test clock: `ManualClock()` never
+    // reaches them, `ImmediateClock()` reaches them at once.
+
+    @Test func collectsHostsInOrder() async {
+        let docker = DiagnosticsTarget(
+            host: .init(name: "local", kind: .localDocker, reachability: .reachable, status: "connected"),
+            docker: { DiagnosticsDockerFacts(sections: [.init("GET /info", "{}")]) }
         )
         let apple = DiagnosticsTarget(
             host: .init(name: "Apple Container", kind: .appleContainer, reachability: .reachable, status: "connected"),
@@ -229,20 +229,36 @@ import Testing
             sshPort: 22,
             docker: { DiagnosticsDockerFacts(sections: [.init("GET /version", "{}")], otherNames: ["box"]) }
         )
-        let clock = ContinuousClock()
-        let start = clock.now
         let snapshot = await DiagnosticsCollector.collect(
-            app: .init(version: "1", build: "2"), targets: [slow, apple, ssh], operations: [],
-            probes: FakeProbes(), hostTimeout: .milliseconds(300)
+            app: .init(version: "1", build: "2"), targets: [docker, apple, ssh], operations: [],
+            probes: FakeProbes(), hostTimeout: .milliseconds(300), clock: ManualClock()
         )
-        #expect(clock.now - start < .seconds(5))
-        #expect(snapshot.hosts.map(\.name) == ["slow", "Apple Container", "nettop"])
-        #expect(snapshot.hosts[0].reachability == .unknown)
-        #expect(snapshot.hosts[0].sections.last?.title == "Time limit")
+        #expect(snapshot.hosts.map(\.name) == ["local", "Apple Container", "nettop"])
+        #expect(snapshot.hosts[0].reachability == .reachable)
+        #expect(snapshot.hosts[0].sections.map(\.title) == ["GET /info"])
         #expect(snapshot.hosts[1].sections.first?.body == "1.7.1 default")
         #expect(snapshot.hosts[2].otherNames == ["box"])
         #expect(snapshot.hosts[2].sections.map(\.title) == ["GET /version", "SSH reachability"])
         #expect(snapshot.logEntries.count == 1)
+    }
+
+    @Test func aHostThatDoesNotAnswerGetsATimeLimit() async {
+        // The host answers only when it is cancelled. Its clock never moves,
+        // so only the time limit of the collector can end the wait.
+        let silent = DiagnosticsTarget(
+            host: .init(name: "slow", kind: .localDocker, reachability: .reachable, status: "connected"),
+            docker: {
+                try? await ManualClock().sleep(for: .seconds(1))
+                return DiagnosticsDockerFacts(sections: [.init("GET /info", "late")])
+            }
+        )
+        let snapshot = await DiagnosticsCollector.collect(
+            app: .init(version: "1", build: "2"), targets: [silent], operations: [],
+            probes: FakeProbes(), hostTimeout: .milliseconds(300), clock: ImmediateClock()
+        )
+        #expect(snapshot.hosts.map(\.name) == ["slow"])
+        #expect(snapshot.hosts[0].reachability == .unknown)
+        #expect(snapshot.hosts[0].sections.map(\.title) == ["Time limit"])
     }
 
     @Test func reportsALogProblem() async {
